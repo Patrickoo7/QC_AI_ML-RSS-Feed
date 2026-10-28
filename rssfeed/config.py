@@ -48,6 +48,14 @@ class Section:
     blurb: str = ""
     kinds: list[str] = field(default_factory=list)
     keywords: Keywords = field(default_factory=lambda: Keywords([]))
+    min_hits: int = 1
+    exclude_keywords: Keywords = field(default_factory=lambda: Keywords([]))
+
+    def matches(self, title: str, body: str) -> bool:
+        """Keyword match: a hit in the title always counts, otherwise the body needs min_hits."""
+        if self.exclude_keywords.matches(f"{title} {body}"):
+            return False
+        return self.keywords.matches(title) or self.keywords.count(body) >= self.min_hits
 
 
 @dataclass
@@ -59,6 +67,7 @@ class Source:
     homepage: str = ""
     weight: float = 0.0
     section: str = ""
+    skip_titles: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -124,7 +133,8 @@ def load_config(path: str | Path) -> Config:
     sections = []
     for s in raw.get("sections") or []:
         s = dict(s)
-        section = Section(**{**s, "keywords": Keywords(s.get("keywords"))})
+        section = Section(**{**s, "keywords": Keywords(s.get("keywords")),
+                             "exclude_keywords": Keywords(s.get("exclude_keywords"))})
         if section.topic != ANY and section.topic not in topics:
             raise ValueError(f"section {section.id!r} has unknown topic {section.topic!r}")
         if set(section.kinds) - KINDS:
