@@ -1,19 +1,35 @@
 settings:
-  title: Test Feed
+  title: Test Briefing
   description: Test description
-  site_url: https://example.github.io/feed
-  max_age_days: 14
-categories:
+  site_url: https://example.github.io/briefing
+  timezone: Asia/Kolkata
+  max_age_days: 3
+  max_items_per_source: 40
+edition:
+  top_picks: 3
+  max_top_per_section: 1
+  max_picks_per_source: 3
+summaries:
+  model: openai/gpt-4o-mini
+  batch_size: 2
+  max_requests: 5
+topics:
   quantum:
-    title: Quantum Computing
-    keywords: [quantum, qubit]
+    keywords: [quantum, qubit, QuEra]
   ai:
-    title: Artificial Intelligence
-    keywords: [AI, LLM, large language model]
-  ml:
-    title: Machine Learning
-    keywords: [machine learning, scaling laws]
+    keywords: [AI, LLM, large language model, machine learning, scaling laws]
+sections:
+  - {id: qec, title: Quantum error correction, topic: quantum, weight: 3, picks: 2,
+     keywords: [error correction, logical qubit, surface code, fault-tolerant]}
+  - {id: industry, title: Industry, topic: any, kinds: [news], weight: 1, picks: 2,
+     keywords: [raises, funding, Series B]}
+  - {id: quantum, title: Quantum computing, topic: quantum, weight: 2, picks: 2}
+  - {id: ai_practice, title: AI in practice, topic: ai, kinds: [news, blog], weight: 1.5, picks: 2,
+     keywords: [how we, built, doctors]}
+  - {id: ai, title: AI advances, topic: ai, weight: 1.5, picks: 2}
 sources:
-  - {name: arXiv quant-ph, url: "https://rss.arxiv.org/rss/quant-ph", category: quantum}
-  - {name: arXiv cs.LG, url: "https://rss.arxiv.org/rss/cs.LG", category: ml}
-  - {name: Magazine, url: "https://example-magazine.org/feed", category: auto}
+  - {name: arXiv quant-ph, url: "https://rss.arxiv.org/rss/quant-ph", kind: paper, topic: quantum}
+  - {name: arXiv cs.LG, url: "https://rss.arxiv.org/rss/cs.LG", kind: paper, topic: ai}
+  - {name: Magazine, url: "https://example-magazine.org/feed", kind: news, topic: auto, weight: 1}
+  - {name: Quantum News, url: "https://example-qnews.com/feed", kind: news, topic: quantum}
+  - {name: AI Blog, url: "https://example-aiblog.com/feed", kind: blog, topic: ai, section: ai_practice}

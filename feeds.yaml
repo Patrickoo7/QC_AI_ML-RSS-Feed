@@ -1,121 +1,236 @@
-# Configuration for the QC / AI / ML feed aggregator.
+# Configuration for the daily QC + AI briefing.
 #
-# Each source has a `category`:
-#   - a category id (quantum, ai, ml): every item from the source goes into that
-#     category, plus any other category whose keywords appear in the item title.
-#   - "auto": the source covers many topics, so an item is kept only if its
-#     title or summary matches at least one category's keywords.
+# Every day the builder fetches all sources, drops anything already shown in an
+# earlier edition, sorts what's left into sections, picks the most relevant
+# items, has them summarised in plain language, and publishes the edition.
 
 settings:
-  title: "QC · AI · ML — Latest Developments"
-  description: "Aggregated news, research and blog posts on quantum computing, artificial intelligence and machine learning."
+  title: "QC · AI Daily Briefing"
+  description: "A daily plain-language briefing on quantum computing and AI: papers, breakthroughs, industry news and lab blogs."
   site_url: "https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/"
-  max_age_days: 14            # drop items older than this
-  max_items_per_source: 40    # newest N entries taken from each source per run
-  max_items_per_feed: 200     # cap on items written to each RSS feed
+  timezone: Asia/Kolkata       # the edition date is "today" in this time zone
+  max_age_days: 3              # only consider items published in the last N days
+  max_items_per_source: 40     # per run, keep the N highest-scoring items from each source
   skip_arxiv_replacements: true  # ignore arXiv "replace" announcements (new versions of old papers)
-  request_timeout: 20
-  user_agent: "QC-AI-ML-RSS-Feed/1.0 (+https://github.com/Patrickoo7/QC_AI_ML-RSS-Feed)"
+  request_timeout: 30
+  user_agent: "QC-AI-Daily-Briefing/1.0 (+https://github.com/Patrickoo7/QC_AI_ML-RSS-Feed)"
 
-categories:
+edition:
+  top_picks: 5                 # "Top 5 today" across all sections
+  max_top_per_section: 2       # keep the top picks varied
+  max_picks_per_source: 3      # no single source dominates the curated part
+  feed_editions: 30            # how many past editions the RSS feed carries
+  seen_retention_days: 120     # how long to remember already-shown items
+
+summaries:
+  enabled: true
+  provider: github-models      # free inside GitHub Actions via GITHUB_TOKEN
+  model: openai/gpt-4o-mini
+  batch_size: 5                # items per request
+  max_requests: 10             # per run; anything beyond falls back to the original abstract
+
+# Which broad topic an item belongs to. Sources with `topic: auto` are kept only
+# if an item matches one of these (the topic with more keyword hits wins).
+# Matching is on whole words and ignores case; ALL-CAPS acronyms are case-sensitive.
+topics:
   quantum:
-    title: Quantum Computing
-    keywords: [quantum, qubit, superconducting qubit, trapped ion, error correction,
-               logical qubit, entanglement, Shor, Grover, NISQ, quantum annealing,
-               photonic, topological qubit, IonQ, Rigetti, D-Wave, Quantinuum, PsiQuantum]
+    keywords: [quantum, qubit, entanglement, superconducting qubit, trapped ion, neutral atom,
+               photonic quantum, NISQ, quantum annealing, IonQ, Rigetti, D-Wave, Quantinuum,
+               PsiQuantum, QuEra, Pasqal, Xanadu, IQM, Atom Computing, Alice & Bob]
   ai:
-    title: Artificial Intelligence
-    keywords: [AI, artificial intelligence, LLM, large language model, language model,
-               GPT, Claude, Gemini, chatbot, agent, agentic, generative AI, AGI,
-               alignment, reasoning model, multimodal, OpenAI, Anthropic, DeepMind]
-  ml:
-    title: Machine Learning
-    keywords: [machine learning, deep learning, neural network, transformer, diffusion model,
-               reinforcement learning, fine-tuning, pretraining, training data, benchmark,
-               representation learning, PyTorch, JAX, dataset, inference,
-               graph neural network, self-supervised]
+    keywords: [AI, artificial intelligence, machine learning, deep learning, neural network,
+               LLM, language model, foundation model, GPT, Claude, Gemini, Llama, chatbot,
+               agent, agentic, generative, transformer, diffusion model, reinforcement learning,
+               OpenAI, Anthropic, DeepMind, Hugging Face, Mistral]
 
+# Sections in priority order: an item goes into the first section that fits.
+#   topic:    quantum, ai or any
+#   kinds:    optional; limit to paper / news / blog
+#   keywords: optional; without keywords the section takes everything left for its topic
+#   weight:   added to the score, so it decides how often a section reaches the Top 5
+#   picks:    how many summarised items the section gets each day
+sections:
+  - id: qec
+    title: Quantum error correction
+    blurb: Making qubits reliable enough for useful computation.
+    topic: quantum
+    weight: 3
+    picks: 3
+    keywords: [error correction, error-correcting, error-corrected, logical qubit, logical error,
+               surface code, fault-tolerant, fault tolerance, fault tolerant, decoder, decoding,
+               magic state, below threshold, stabilizer code, qLDPC, LDPC code, color code,
+               bosonic code, cat qubit, GKP, erasure qubit, quantum memory]
+  - id: industry
+    title: Industry
+    blurb: Funding, launches, partnerships and company milestones.
+    topic: any
+    kinds: [news]
+    weight: 1
+    picks: 3
+    keywords: [funding, raises, raised, Series A, Series B, Series C, seed round, investment,
+               investors, valuation, IPO, SPAC, acquisition, acquires, acquired, merger,
+               partnership, partners with, contract, revenue, layoffs, launches, unveils,
+               roadmap, government, export controls, data center]
+  - id: quantum
+    title: Quantum computing
+    blurb: Breakthroughs, hardware and new research.
+    topic: quantum
+    weight: 2
+    picks: 4
+  - id: ai_practice
+    title: AI in practice
+    blurb: Innovative ways people are putting AI to work.
+    topic: ai
+    kinds: [news, blog]
+    weight: 1.5
+    picks: 3
+    keywords: [use case, using AI, uses AI, with AI, case study, how we, how I, built, building,
+               deploy, deployed, in production, workflow, automate, automation, assistant,
+               copilot, coding, developer, tool, app, prototype, healthcare, hospital, doctors,
+               medicine, drug discovery, biology, science, scientists, education, students,
+               teachers, climate, weather, robot, robotics, farming, accessibility, translation]
+  - id: ai
+    title: AI advances
+    blurb: New models, research results and capabilities.
+    topic: ai
+    weight: 1.5
+    picks: 4
+
+# Sources. kind: paper / news / blog. topic: quantum / ai / auto.
+# weight (optional, default 0) nudges a source's items up the ranking.
+# section (optional) is the source's default section when no keyword section matches earlier.
 sources:
   # --- Quantum computing ---
   - name: arXiv quant-ph
     url: https://rss.arxiv.org/rss/quant-ph
     homepage: https://arxiv.org/list/quant-ph/new
-    category: quantum
+    kind: paper
+    topic: quantum
+  - name: arXiv — quantum error correction
+    url: "https://export.arxiv.org/api/query?search_query=cat:quant-ph+AND+%28abs:%22error+correction%22+OR+abs:%22fault-tolerant%22+OR+abs:%22logical+qubit%22%29&sortBy=submittedDate&sortOrder=descending&max_results=50"
+    homepage: https://arxiv.org/list/quant-ph/new
+    kind: paper
+    topic: quantum
+    weight: 0.5
   - name: The Quantum Insider
     url: https://thequantuminsider.com/feed/
     homepage: https://thequantuminsider.com
-    category: quantum
+    kind: news
+    topic: quantum
+    weight: 0.5
   - name: Quantum Computing Report
     url: https://quantumcomputingreport.com/feed/
     homepage: https://quantumcomputingreport.com
-    category: quantum
+    kind: news
+    topic: quantum
+    weight: 0.5
   - name: Phys.org — Quantum Physics
     url: https://phys.org/rss-feed/physics-news/quantum-physics/
     homepage: https://phys.org/physics-news/quantum-physics/
-    category: quantum
+    kind: news
+    topic: quantum
+  - name: IEEE Spectrum — Quantum Computing
+    url: https://spectrum.ieee.org/feeds/topic/quantum-computing.rss
+    homepage: https://spectrum.ieee.org/topic/computing/quantum-computing/
+    kind: news
+    topic: quantum
+    weight: 0.5
   - name: Shtetl-Optimized (Scott Aaronson)
     url: https://scottaaronson.blog/?feed=rss2
     homepage: https://scottaaronson.blog
-    category: quantum
+    kind: blog
+    topic: quantum
+    weight: 0.5
 
-  # --- Artificial intelligence ---
+  # --- AI research and labs ---
   - name: arXiv cs.AI
     url: https://rss.arxiv.org/rss/cs.AI
     homepage: https://arxiv.org/list/cs.AI/new
-    category: ai
-  - name: OpenAI News
-    url: https://openai.com/news/rss.xml
-    homepage: https://openai.com/news/
-    category: ai
-  - name: Google DeepMind Blog
-    url: https://deepmind.google/blog/rss.xml
-    homepage: https://deepmind.google/discover/blog/
-    category: ai
-  - name: MIT Technology Review — AI
-    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
-    homepage: https://www.technologyreview.com/topic/artificial-intelligence/
-    category: ai
-  - name: MIT News — AI
-    url: https://news.mit.edu/rss/topic/artificial-intelligence2
-    homepage: https://news.mit.edu/topic/artificial-intelligence2
-    category: ai
-  - name: Import AI
-    url: https://importai.substack.com/feed
-    homepage: https://importai.substack.com
-    category: ai
-
-  # --- Machine learning ---
+    kind: paper
+    topic: ai
   - name: arXiv cs.LG
     url: https://rss.arxiv.org/rss/cs.LG
     homepage: https://arxiv.org/list/cs.LG/new
-    category: ml
-  - name: arXiv stat.ML
-    url: https://rss.arxiv.org/rss/stat.ML
-    homepage: https://arxiv.org/list/stat.ML/new
-    category: ml
+    kind: paper
+    topic: ai
+  - name: OpenAI News
+    url: https://openai.com/news/rss.xml
+    homepage: https://openai.com/news/
+    kind: blog
+    topic: ai
+    weight: 1
+  - name: Google DeepMind Blog
+    url: https://deepmind.google/blog/rss.xml
+    homepage: https://deepmind.google/discover/blog/
+    kind: blog
+    topic: ai
+    weight: 1
   - name: Hugging Face Blog
     url: https://huggingface.co/blog/feed.xml
     homepage: https://huggingface.co/blog
-    category: ml
+    kind: blog
+    topic: ai
+    weight: 0.5
   - name: BAIR Blog
     url: https://bair.berkeley.edu/blog/feed.xml
     homepage: https://bair.berkeley.edu/blog/
-    category: ml
-  - name: Lil'Log (Lilian Weng)
-    url: https://lilianweng.github.io/index.xml
-    homepage: https://lilianweng.github.io
-    category: ml
-  - name: Ahead of AI (Sebastian Raschka)
-    url: https://magazine.sebastianraschka.com/feed
-    homepage: https://magazine.sebastianraschka.com
-    category: ml
+    kind: blog
+    topic: ai
+    weight: 0.5
+  - name: Import AI
+    url: https://importai.substack.com/feed
+    homepage: https://importai.substack.com
+    kind: blog
+    topic: ai
+    weight: 0.5
 
-  # --- Broad sources, filtered by keywords ---
+  # --- AI news and practical uses ---
+  - name: MIT Technology Review — AI
+    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
+    homepage: https://www.technologyreview.com/topic/artificial-intelligence/
+    kind: news
+    topic: ai
+    weight: 0.5
+  - name: MIT News — AI
+    url: https://news.mit.edu/rss/topic/artificial-intelligence2
+    homepage: https://news.mit.edu/topic/artificial-intelligence2
+    kind: news
+    topic: ai
+    section: ai_practice
+  - name: TechCrunch — AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    homepage: https://techcrunch.com/category/artificial-intelligence/
+    kind: news
+    topic: ai
+  - name: The Verge — AI
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+    homepage: https://www.theverge.com/ai-artificial-intelligence
+    kind: news
+    topic: ai
+  - name: Simon Willison's Weblog
+    url: https://simonwillison.net/atom/everything/
+    homepage: https://simonwillison.net
+    kind: blog
+    topic: ai
+    section: ai_practice
+    weight: 0.5
+  - name: Latent Space
+    url: https://www.latent.space/feed
+    homepage: https://www.latent.space
+    kind: blog
+    topic: ai
+    section: ai_practice
+
+  # --- Broad sources, kept only when they match a topic ---
   - name: Google Research Blog
     url: https://research.google/blog/rss/
     homepage: https://research.google/blog/
-    category: auto
+    kind: blog
+    topic: auto
+    weight: 1
   - name: Quanta Magazine
     url: https://api.quantamagazine.org/feed/
     homepage: https://www.quantamagazine.org
-    category: auto
+    kind: news
+    topic: auto
+    weight: 1

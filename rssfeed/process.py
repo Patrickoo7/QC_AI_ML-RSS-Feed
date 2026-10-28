@@ -1,4 +1,4 @@
-"""Turn raw feed entries into cleaned, categorised, de-duplicated items."""
+"""Turn raw feed entries into cleaned, topic-tagged, de-duplicated items."""
 
 from __future__ import annotations
 
@@ -12,7 +12,8 @@ from .config import AUTO, Config, Source
 from .fetch import FetchResult
 from .models import Item
 
-SUMMARY_MAX_CHARS = 400
+EXCERPT_MAX_CHARS = 350
+TEXT_MAX_CHARS = 1500
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
@@ -26,7 +27,7 @@ def clean_text(text: str) -> str:
     return _WS_RE.sub(" ", html.unescape(text)).strip()
 
 
-def truncate(text: str, limit: int = SUMMARY_MAX_CHARS) -> str:
+def truncate(text: str, limit: int) -> str:
     if len(text) <= limit:
         return text
     cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:.")
@@ -46,7 +47,7 @@ def normalize_link(url: str) -> str:
     return urlunsplit(("https", host, path, query, ""))
 
 
-def _title_key(title: str) -> str:
+def title_key(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", title.lower())
 
 
@@ -56,6 +57,14 @@ def _entry_date(entry, fallback: datetime) -> datetime:
         if value:
             return datetime.fromtimestamp(calendar.timegm(value), tz=timezone.utc)
     return fallback
+
+
+def _topic(source: Source, text: str, config: Config) -> str | None:
+    if source.topic != AUTO:
+        return source.topic
+    hits = {tid: kw.count(text) for tid, kw in config.topics.items()}
+    best = max(hits, key=lambda t: hits[t])
+    return best if hits[best] else None
 
 
 def entry_to_item(entry, source: Source, config: Config, now: datetime) -> Item | None:
@@ -68,67 +77,41 @@ def entry_to_item(entry, source: Source, config: Config, now: datetime) -> Item 
     if config.settings.skip_arxiv_replacements and announce.startswith("replace"):
         return None
 
-    raw_summary = entry.get("summary") or entry.get("description") or ""
-    summary = _ARXIV_PREFIX_RE.sub("", clean_text(raw_summary))
+    raw = entry.get("summary") or entry.get("description") or ""
+    text = _ARXIV_PREFIX_RE.sub("", clean_text(raw))
+    topic = _topic(source, f"{title} {text}", config)
+    if not topic:
+        return None
 
-    if source.category == AUTO:
-        haystack = f"{title} {summary}"
-        categories = {cid for cid, c in config.categories.items() if c.matches(haystack)}
-        if not categories:
-            return None
-    else:
-        categories = {source.category}
-        categories |= {cid for cid, c in config.categories.items() if c.matches(title)}
-
-    published = min(_entry_date(entry, now), now)  # clamp future-dated entries
     return Item(
         id=normalize_link(link),
         title=title,
         link=link,
-        summary=truncate(summary),
-        published=published,
+        kind=source.kind,
+        topic=topic,
+        published=min(_entry_date(entry, now), now),  # clamp future-dated entries
+        excerpt=truncate(text, EXCERPT_MAX_CHARS),
+        text=truncate(text, TEXT_MAX_CHARS),
         sources=[source.name],
-        categories=categories,
     )
 
 
-def build_items(
-    results: list[FetchResult],
-    config: Config,
-    now: datetime | None = None,
-    previous: list[Item] | None = None,
-) -> list[Item]:
-    """Combine fresh entries with items from the previous build, newest first.
-
-    Carrying previous items forward means a source that is briefly down (or an
-    arXiv listing that has rolled over) does not make its items vanish.
-    """
-    now = now or datetime.now(timezone.utc)
+def collect_items(results: list[FetchResult], config: Config, now: datetime) -> list[Item]:
+    """All recent items from every source, with duplicates merged."""
     cutoff = now - timedelta(days=config.settings.max_age_days)
-
-    fresh: list[Item] = []
-    for result in results:
-        for entry in result.entries[: config.settings.max_items_per_source]:
-            item = entry_to_item(entry, result.source, config, now)
-            if item:
-                fresh.append(item)
-
     by_link: dict[str, Item] = {}
     by_title: dict[str, Item] = {}
-    # Fresh items first so their metadata wins; previous ones only fill gaps.
-    for item in fresh + list(previous or []):
-        if item.published < cutoff:
-            continue
-        item.categories &= config.categories.keys()
-        if not item.categories:
-            continue
-        tkey = _title_key(item.title)
-        existing = by_link.get(item.id) or by_title.get(tkey)
-        if existing:
-            existing.merge(item)
-            continue
-        by_link[item.id] = item
-        if tkey:
-            by_title[tkey] = item
-
-    return sorted(by_link.values(), key=lambda i: i.published, reverse=True)
+    for result in results:
+        for entry in result.entries:
+            item = entry_to_item(entry, result.source, config, now)
+            if not item or item.published < cutoff:
+                continue
+            tkey = title_key(item.title)
+            existing = by_link.get(item.id) or by_title.get(tkey)
+            if existing:
+                existing.merge(item)
+                continue
+            by_link[item.id] = item
+            if tkey:
+                by_title[tkey] = item
+    return list(by_link.values())
