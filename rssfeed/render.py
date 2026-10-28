@@ -13,7 +13,7 @@ from .config import Config
 from .curate import Edition
 from .fetch import FetchResult
 from .models import Item
-from .render_opps import build_opps_rss, render_edition_section, render_feed_section, render_tracker
+from .render_opps import build_opps_rss, render_edition_section, render_feed_section, render_for_me, render_tracker
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 ET.register_namespace("atom", ATOM_NS)
@@ -244,8 +244,11 @@ def write_site(editions: list[Edition], config: Config, results: list[FetchResul
     today = now.astimezone(config.settings.tz).date()
     (out / "opportunities.html").write_text(
         page(config, render_tracker(tracker, opp_cfg, today), "", "QEC opportunities", footer), encoding="utf-8")
+    (out / "for-me.html").write_text(
+        page(config, render_for_me(tracker, opp_cfg, today), "", "For me", footer), encoding="utf-8")
     if tracker and opp_cfg:
         (out / "opportunities.xml").write_bytes(build_opps_rss(tracker, config, opp_cfg, now))
+        (out / "for-me.xml").write_bytes(build_opps_rss(tracker, config, opp_cfg, now, only_for_me=True))
 
     (out / "feed.xml").write_bytes(build_rss(editions, config, now))
     (out / "sources.opml").write_bytes(build_opml(config))

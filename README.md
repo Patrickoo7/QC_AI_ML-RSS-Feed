@@ -35,14 +35,23 @@ Every morning (about 05:47 IST) a GitHub Action collects new research papers, in
   - Opportunities sorted by deadline, with filters for type, QEC only and target-country PhDs.
   - A "Road to a PhD" panel with the estimated application window and the next deadlines.
   - **Interested / Applied / Hide** marks, saved in your browser. Use **Export / Import marks** to move them between devices.
-- **What's new:** new opportunities appear in each daily edition, and in their own feed: `opportunities.xml`.
-- **When opportunities drop off:** when their deadline passes, when they disappear from their board, or after 60 days if they have no deadline.
+- **For me** (`for-me.html`, RSS `for-me.xml`): only the opportunities that fit your plans, grouped as PhD positions, research internships, QEC roles, and programs/scholarships/events. Each has a **For you** badge saying why it fits:
+  - QEC PhDs anywhere
+  - PhDs close to QEC (quantum computing, qubits, quantum control…) in your target countries
+  - research internships anywhere
+  - QEC roles and events
+  - everything on your watchlist
+
+  Each one stays, with the date it was first listed and its deadline, until the deadline passes or it disappears from its board. The "Road to a PhD" panel is on this page.
+- **What's new:** new opportunities appear in each daily edition (ones that fit you first), and in their own feed: `opportunities.xml`.
+- **When opportunities drop off:** when their deadline passes, or when they disappear from their board. A posting with no deadline that nobody has re-listed for 60 days also drops off.
 
 ## Read it
 
 - Today's edition: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/
 - Archive: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/archive.html
 - RSS (add this to any feed reader): https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/feed.xml
+- For me: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/for-me.html (RSS: `for-me.xml`)
 - QEC opportunities: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/opportunities.html (RSS: `opportunities.xml`)
 
 ## One-time setup
