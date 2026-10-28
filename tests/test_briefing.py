@@ -1,0 +1,232 @@
+import json
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+import requests
+
+from rssfeed import __main__ as cli
+from rssfeed import summarize as summarize_mod
+from rssfeed.config import Keywords, load_config
+from rssfeed.curate import build_edition
+from rssfeed.fetch import FetchResult, parse_feed
+from rssfeed.process import collect_items, normalize_link
+from rssfeed.summarize import SummaryCache, summarize
+
+FIXTURES = Path(__file__).parent / "fixtures"
+CONFIG = FIXTURES / "feeds.yaml"
+NOW = datetime(2026, 10, 28, 0, 30, tzinfo=timezone.utc)  # 06:00 IST on 28 Oct
+FIXTURE_FOR = {
+    "arXiv quant-ph": "arxiv_quant_ph.xml",
+    "arXiv cs.LG": "arxiv_cs_lg.xml",
+    "Magazine": "magazine_atom.xml",
+    "Quantum News": "quantum_news.xml",
+    "AI Blog": "ai_blog.xml",
+}
+
+QEC_TITLE = "Below-threshold surface code memory on a superconducting processor"
+QML_TITLE = "Quantum machine learning with variational circuits"
+
+
+def fake_fetch(sources, settings):
+    return [FetchResult(s, parse_feed((FIXTURES / FIXTURE_FOR[s.name]).read_bytes())) for s in sources]
+
+
+@pytest.fixture
+def config():
+    return load_config(CONFIG)
+
+
+@pytest.fixture
+def items(config):
+    return collect_items(fake_fetch(config.sources, config.settings), config, NOW)
+
+
+def by_title(items):
+    return {i.title: i for i in items}
+
+
+# --- matching and cleaning ---
+
+def test_keywords():
+    kw = Keywords(["AI", "LLM", "error correction", "Alice & Bob"])
+    assert kw.matches("A new AI model")
+    assert kw.matches("Benchmarking LLMs")            # plural
+    assert kw.matches("Quantum error-correction? No: error correction.")
+    assert kw.matches("Alice & Bob raises funds")
+    assert not kw.matches("Ai Weiwei opens an exhibition")  # acronyms are case-sensitive
+    assert not kw.matches("They said so")              # whole words only
+
+
+def test_normalize_link():
+    assert normalize_link("http://arxiv.org/abs/2610.05555v2") == "https://arxiv.org/abs/2610.05555"
+    assert normalize_link("https://arxiv.org/pdf/2610.05555v1") == "https://arxiv.org/abs/2610.05555"
+    assert normalize_link("https://www.Example.org/post/?utm_source=rss&id=3#top") == "https://example.org/post?id=3"
+
+
+def test_collect_items(items):
+    found = by_title(items)
+    assert "An old paper, revised" not in found                  # arXiv replacement skipped
+    assert "The Strange Life of Octopuses" not in found          # auto source, off-topic
+    assert "A Decade-Old Article About Qubits" not in found      # older than max_age_days
+    assert found[QEC_TITLE].text.startswith("We demonstrate a logical qubit")  # arXiv prefix stripped
+    assert found[QML_TITLE].sources == ["arXiv quant-ph", "arXiv cs.LG"]       # cross-listing merged
+    assert found["New Large Language Models Learn to Prove Theorems"].topic == "ai"
+    assert found[QEC_TITLE].pdf_link == "https://arxiv.org/pdf/2610.01234"
+
+
+# --- curation ---
+
+def test_sections(config, items):
+    edition = build_edition(items, set(), config, NOW)
+    sections = {i.title: i.section for i in edition.all_items()}
+    assert sections[QEC_TITLE] == "qec"
+    assert sections["QuEra raises $230M Series B to scale neutral-atom machines"] == "industry"
+    assert sections["Record 99.9% two-qubit gate fidelity on a photonic chip"] == "quantum"
+    assert sections[QML_TITLE] == "quantum"
+    assert sections["How we built an AI note-taker that doctors actually use"] == "ai_practice"
+    assert sections["Notes on the latest open-weights LLM release"] == "ai_practice"  # source hint
+    assert sections["Scaling laws for sparse mixture-of-experts"] == "ai"
+    assert sections["New Large Language Models Learn to Prove Theorems"] == "ai"
+
+
+def test_edition_picks(config, items):
+    edition = build_edition(items, set(), config, NOW)
+    assert edition.date == "2026-10-28"
+    assert edition.top[0].title == QEC_TITLE                     # QEC is weighted highest
+    assert len(edition.top) == 3
+    assert len({i.section for i in edition.top}) == 3            # max_top_per_section: 1
+    ids = [i.id for i in edition.all_items()]
+    assert len(ids) == len(set(ids)) == len(items)               # every item exactly once
+    for section in config.sections:
+        assert len(edition.sections.get(section.id, [])) <= section.picks
+
+
+def test_seen_items_are_skipped(config, items):
+    seen = {i.id for i in items if i.title == QEC_TITLE}
+    edition = build_edition(items, seen, config, NOW)
+    assert QEC_TITLE not in by_title(edition.all_items())
+
+
+def test_per_source_cap(config, items):
+    config.settings.max_items_per_source = 1
+    edition = build_edition(items, set(), config, NOW)
+    sources = [i.sources[0] for i in edition.all_items()]
+    assert len(sources) == len(set(sources))
+    assert edition.hidden == len(edition.hidden_ids) == len(items) - len(sources)
+
+
+# --- summaries ---
+
+def test_summarize_success_and_cache(config, items, monkeypatch):
+    calls = []
+
+    def fake_request(batch, settings, token, timeout):
+        calls.append(len(batch))
+        return {str(n): {"id": str(n), "summary": f"Plain {i.title}", "why": "It matters."} for n, i in enumerate(batch)}
+
+    monkeypatch.setattr(summarize_mod, "_request", fake_request)
+    picked = items[:3]
+    cache = SummaryCache()
+    assert summarize(picked, config.summaries, cache, "2026-10-28", token="t") == 3
+    assert calls == [2, 1]                                       # batch_size: 2
+    assert picked[0].summary == f"Plain {picked[0].title}" and picked[0].why == "It matters."
+
+    for i in picked:
+        i.summary = i.why = ""
+    assert summarize(picked, config.summaries, cache, "2026-10-28", token="t") == 3
+    assert calls == [2, 1]                                       # served from cache
+
+
+def test_summarize_falls_back(config, items, monkeypatch):
+    calls = []
+
+    def rate_limited(batch, settings, token, timeout):
+        calls.append(1)
+        resp = requests.Response()
+        resp.status_code = 429
+        raise requests.HTTPError("429", response=resp)
+
+    monkeypatch.setattr(summarize_mod, "_request", rate_limited)
+    assert summarize(items[:4], config.summaries, SummaryCache(), "2026-10-28", token="t") == 0
+    assert calls == [1]                                          # stops after a 429
+    assert all(not i.summary for i in items[:4])
+
+    monkeypatch.setattr(summarize_mod, "_request", lambda *a: pytest.fail("no token, no request"))
+    assert summarize(items[:4], config.summaries, SummaryCache(), "2026-10-28", token="") == 0
+
+
+def test_request_parses_response(config, items, monkeypatch):
+    class Resp:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            content = json.dumps({"items": [{"id": "0", "summary": "S", "why": "W"}, {"id": "1"}]})
+            return {"choices": [{"message": {"content": content}}]}
+
+    sent = {}
+    monkeypatch.setattr(summarize_mod.requests, "post", lambda url, **kw: sent.update(kw) or Resp())
+    results = summarize_mod._request(items[:2], config.summaries, "tok", 5)
+    assert results == {"0": {"id": "0", "summary": "S", "why": "W"}}  # entries without a summary dropped
+    assert sent["headers"]["Authorization"] == "Bearer tok"
+    assert sent["json"]["model"] == "openai/gpt-4o-mini"
+
+
+# --- end to end ---
+
+def run(tmp_path, *extra, now=NOW):
+    return cli.main(["--config", str(CONFIG), "--root", str(tmp_path), "--out", str(tmp_path / "public"),
+                     "--no-ai", *extra], now=now)
+
+
+def test_daily_runs(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "fetch_all", fake_fetch)
+    out = tmp_path / "public"
+
+    assert run(tmp_path) == 0
+    day1 = json.loads((tmp_path / "editions" / "2026-10-28.json").read_text())
+    assert day1["top"][0]["title"] == QEC_TITLE
+    seen = json.loads((tmp_path / "state" / "seen.json").read_text())
+    assert len(seen) == 8 and set(seen.values()) == {"2026-10-28"}
+
+    # Same day again: nothing new is saved.
+    assert run(tmp_path) == 0
+    assert len(list((tmp_path / "editions").glob("*.json"))) == 1
+
+    # Next day, same feeds: everything was already shown, so the edition is empty.
+    assert run(tmp_path, now=NOW + timedelta(days=1)) == 0
+    day2 = json.loads((tmp_path / "editions" / "2026-10-29.json").read_text())
+    assert not day2["top"] and not day2["sections"] and not day2["more"]
+
+    feed = ET.parse(out / "feed.xml").getroot()
+    assert [t.text for t in feed.findall("./channel/item/title")] == [
+        "Briefing — Thursday, 29 October 2026", "Briefing — Wednesday, 28 October 2026"]
+    assert QEC_TITLE in feed.findall("./channel/item/description")[1].text
+
+    assert "Nothing new since the last edition" in (out / "index.html").read_text()
+    archived = (out / "archive" / "2026-10-28.html").read_text()
+    assert QEC_TITLE in archived and "29 Oct →" in archived and "{{" not in archived
+    assert "Wednesday, 28 October 2026" in (out / "archive.html").read_text()
+    assert ET.parse(out / "sources.opml").getroot().tag == "opml"
+    assert json.loads((out / "status.json").read_text())["sources"][0]["error"] is None
+
+
+def test_dry_run_and_rebuild(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "fetch_all", fake_fetch)
+    assert run(tmp_path, "--dry-run") == 0
+    assert not (tmp_path / "state").exists() and not (tmp_path / "editions").exists()
+    assert QEC_TITLE in (tmp_path / "public" / "index.html").read_text()
+
+    assert run(tmp_path) == 0
+    assert run(tmp_path, "--rebuild-today") == 0                 # today's items are eligible again
+    day = json.loads((tmp_path / "editions" / "2026-10-28.json").read_text())
+    assert day["top"][0]["title"] == QEC_TITLE
+
+
+def test_all_sources_failing(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "fetch_all", lambda sources, settings: [FetchResult(s, error="down") for s in sources])
+    assert run(tmp_path) == 1
+    assert not (tmp_path / "editions").exists()
+    assert (tmp_path / "public" / "index.html").exists()

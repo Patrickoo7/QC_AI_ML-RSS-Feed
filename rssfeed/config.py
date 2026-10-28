@@ -1,0 +1,159 @@
+"""Load and validate feeds.yaml."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import yaml
+
+AUTO = "auto"
+ANY = "any"
+KINDS = {"paper", "news", "blog"}
+
+
+class Keywords:
+    """Whole-word keyword matcher. ALL-CAPS acronyms match case-sensitively,
+    so "AI" doesn't match "Ai Weiwei"; a trailing plural "s" is allowed."""
+
+    def __init__(self, words: list[str]):
+        self.words = list(words or [])
+        self.pattern = None
+        if self.words:
+            alternatives = "|".join(
+                f"(?-i:{re.escape(k)})" if k.isupper() else re.escape(k)
+                for k in sorted(self.words, key=len, reverse=True)
+            )
+            self.pattern = re.compile(rf"(?<!\w)(?:{alternatives})s?(?!\w)", re.IGNORECASE)
+
+    def __bool__(self) -> bool:
+        return self.pattern is not None
+
+    def matches(self, text: str) -> bool:
+        return bool(self.pattern and self.pattern.search(text))
+
+    def count(self, text: str) -> int:
+        return len(self.pattern.findall(text)) if self.pattern else 0
+
+
+@dataclass
+class Section:
+    id: str
+    title: str
+    topic: str
+    picks: int = 3
+    weight: float = 0.0
+    blurb: str = ""
+    kinds: list[str] = field(default_factory=list)
+    keywords: Keywords = field(default_factory=lambda: Keywords([]))
+
+
+@dataclass
+class Source:
+    name: str
+    url: str
+    kind: str
+    topic: str
+    homepage: str = ""
+    weight: float = 0.0
+    section: str = ""
+
+
+@dataclass
+class Settings:
+    title: str = "QC · AI Daily Briefing"
+    description: str = ""
+    site_url: str = ""
+    timezone: str = "UTC"
+    max_age_days: int = 3
+    max_items_per_source: int = 40
+    skip_arxiv_replacements: bool = True
+    request_timeout: int = 30
+    user_agent: str = "QC-AI-Daily-Briefing/1.0"
+
+    @property
+    def tz(self) -> ZoneInfo:
+        return ZoneInfo(self.timezone)
+
+
+@dataclass
+class EditionSettings:
+    top_picks: int = 5
+    max_top_per_section: int = 2
+    max_picks_per_source: int = 3
+    feed_editions: int = 30
+    seen_retention_days: int = 120
+
+
+@dataclass
+class SummarySettings:
+    enabled: bool = True
+    provider: str = "github-models"
+    model: str = "openai/gpt-4o-mini"
+    batch_size: int = 5
+    max_requests: int = 10
+
+
+@dataclass
+class Config:
+    settings: Settings
+    edition: EditionSettings
+    summaries: SummarySettings
+    topics: dict[str, Keywords]
+    sections: list[Section]
+    sources: list[Source]
+
+    def section(self, section_id: str) -> Section:
+        return next(s for s in self.sections if s.id == section_id)
+
+
+def load_config(path: str | Path) -> Config:
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+
+    settings = Settings(**(raw.get("settings") or {}))
+    if settings.site_url and not settings.site_url.endswith("/"):
+        settings.site_url += "/"
+    settings.tz  # fail early on an unknown time zone
+
+    topics = {tid: Keywords((t or {}).get("keywords")) for tid, t in (raw.get("topics") or {}).items()}
+    if not topics:
+        raise ValueError("config must define at least one topic")
+
+    sections = []
+    for s in raw.get("sections") or []:
+        s = dict(s)
+        section = Section(**{**s, "keywords": Keywords(s.get("keywords"))})
+        if section.topic != ANY and section.topic not in topics:
+            raise ValueError(f"section {section.id!r} has unknown topic {section.topic!r}")
+        if set(section.kinds) - KINDS:
+            raise ValueError(f"section {section.id!r} has unknown kinds {section.kinds}")
+        sections.append(section)
+    if not sections:
+        raise ValueError("config must define at least one section")
+    section_ids = {s.id for s in sections}
+    if len(section_ids) != len(sections):
+        raise ValueError("section ids must be unique")
+
+    sources = []
+    for s in raw.get("sources") or []:
+        source = Source(**s)
+        if source.topic != AUTO and source.topic not in topics:
+            raise ValueError(f"source {source.name!r} has unknown topic {source.topic!r}")
+        if source.kind not in KINDS:
+            raise ValueError(f"source {source.name!r} has unknown kind {source.kind!r}")
+        if source.section and source.section not in section_ids:
+            raise ValueError(f"source {source.name!r} has unknown section {source.section!r}")
+        sources.append(source)
+    if not sources:
+        raise ValueError("config must define at least one source")
+
+    return Config(
+        settings=settings,
+        edition=EditionSettings(**(raw.get("edition") or {})),
+        summaries=SummarySettings(**(raw.get("summaries") or {})),
+        topics=topics,
+        sections=sections,
+        sources=sources,
+    )
