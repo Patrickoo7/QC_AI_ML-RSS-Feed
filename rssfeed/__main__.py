@@ -26,6 +26,9 @@ def update_opportunities(args, config, store: Store, items, today: str):
     if not opp_cfg:
         return None, None, []
     tracker = opps.Tracker(store.load_opportunities())
+    pruned = tracker.prune(config, opp_cfg)
+    if pruned:
+        log.info("opportunities: dropped %d stored items that no longer pass the filters", pruned)
     postings, boards, statuses, pages = opps.collect(config, opp_cfg, tracker.boards, today)
     postings += opps.from_news(items, config, opp_cfg, today)
 

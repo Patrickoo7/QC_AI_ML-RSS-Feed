@@ -8,7 +8,7 @@ from email.utils import format_datetime
 from html import escape
 
 from .config import Config
-from .opportunities import TYPES, Opportunity, OpportunityConfig, Tracker, road_to_phd
+from .opportunities import TYPES, Opportunity, OpportunityConfig, Tracker, for_me, road_to_phd
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 
@@ -27,6 +27,9 @@ def _countdown(deadline: str, today: date) -> str:
 
 def badges(o: Opportunity, targets: set[str]) -> str:
     out = [f'<span class="b b-type">{escape(TYPES.get(o.type, o.type))}</span>']
+    reason = for_me(o, targets)
+    if reason:
+        out.append(f'<span class="b b-me">For you · {escape(reason)}</span>')
     out.append('<span class="b b-qec">QEC</span>' if o.qec else '<span class="b">Related</span>')
     if o.type == "phd" and o.country in targets:
         out.append('<span class="b b-target">Target country</span>')
@@ -56,7 +59,13 @@ def render_card(o: Opportunity, today: date, targets: set[str], tracker: bool = 
         details.append(f"<span>Stipend: {escape(o.stipend)}</span>")
     if o.eligibility:
         details.append(f"<span>Who can apply: {escape(o.eligibility)}</span>")
-    details.append(f"<span>Source: {escape(o.source)} · found {_date(o.first_seen)}</span>")
+    if o.program:
+        details.append(f"<span>Source: your watchlist · added {_date(o.first_seen)}</span>")
+    else:
+        listed = f"listed since {_date(o.first_seen)}"
+        if o.last_seen != o.first_seen:
+            listed += f", still listed on {_date(o.last_seen)}"
+        details.append(f"<span>Source: {escape(o.source)} · {listed}</span>")
 
     summary = f'<p class="summary">{escape(o.summary)}</p>' if o.summary else ""
     marks = ""
@@ -125,6 +134,11 @@ def _road(cfg: OpportunityConfig, items: list[Opportunity], today: date) -> str:
         + "</div>"
     )
 
+
+IO_BLOCK = ('<div class="io"><p>Your Interested / Applied / Hidden marks are saved in this browser and shared '
+            'by the For me and Opportunities pages. To move them to another device, export here and import there.</p>'
+            '<button id="export">Export marks</button> <button id="import">Import marks</button>'
+            '<input type="file" id="import-file" accept="application/json" hidden></div>')
 
 TRACKER_SCRIPT = """
 <script>
@@ -207,28 +221,64 @@ def render_tracker(tracker: Tracker | None, cfg: OpportunityConfig | None, today
     return (
         f'<div class="edition-head"><p class="date">QEC opportunities</p>'
         f'<p class="stats">{len(items)} open · sorted by deadline · <span id="opp-count"></span></p></div>'
-        + _road(cfg, items, today)
+        + '<p class="blurb">Everything the tracker found. The ones that fit your plans are on '
+          '<a href="for-me.html">For me</a>.</p>'
         + f'<nav class="toc filters">{"".join(chips)}</nav><div class="toggles">{toggles}</div>'
         + (cards or '<p class="empty">No open opportunities yet.</p>')
-        + '<div class="io"><p>Your Interested / Applied / Hidden marks are saved in this browser. '
-          'To move them to another device, export here and import there.</p>'
-          '<button id="export">Export marks</button> <button id="import">Import marks</button>'
-          '<input type="file" id="import-file" accept="application/json" hidden></div>'
-        + TRACKER_SCRIPT
+        + IO_BLOCK + TRACKER_SCRIPT
     )
 
 
-def build_opps_rss(tracker: Tracker, config: Config, cfg: OpportunityConfig, now: datetime) -> bytes:
+FOR_ME_GROUPS = [
+    ("PhD positions", lambda r: "PhD" in r),
+    ("Research internships", lambda r: r == "Research internship"),
+    ("QEC roles", lambda r: r == "QEC role"),
+    ("Programs, scholarships & events", lambda r: True),
+]
+
+
+def render_for_me(tracker: Tracker | None, cfg: OpportunityConfig | None, today: date) -> str:
+    if not tracker or not cfg:
+        return '<p class="empty">The opportunities tracker isn\'t set up (no opportunities.yaml).</p>'
+    targets = set(cfg.target_countries)
+    items = [o for o in tracker.open_items(cfg.target_countries) if for_me(o, targets)]
+    sections, used = [], set()
+    for title, test in FOR_ME_GROUPS:
+        group = [o for o in items if o.id not in used and test(for_me(o, targets))]
+        used |= {o.id for o in group}
+        if group:
+            cards = "".join(render_card(o, today, targets, tracker=True) for o in group)
+            sections.append(f'<section><h2>{escape(title)} ({len(group)})</h2>{cards}</section>')
+    toggles = ('<button class="chip" data-status="interested">☆ Interested</button>'
+               '<button class="chip" data-status="applied">✓ Applied</button>'
+               '<button class="chip" data-toggle="hidden">Hidden</button>')
+    return (
+        f'<div class="edition-head"><p class="date">For me</p>'
+        f'<p class="stats">{len(items)} open opportunities that fit your plans · <span id="opp-count"></span></p></div>'
+        + _road(cfg, items, today)
+        + '<p class="blurb">QEC PhDs anywhere, PhDs close to QEC in your target countries, research internships, '
+          'QEC roles and your watchlist. Each stays here until its deadline passes or it disappears from its '
+          'board, which usually means applications have closed.</p>'
+        + f'<div class="toggles">{toggles}</div>'
+        + ("".join(sections) or '<p class="empty">Nothing that fits yet. New matches appear here daily.</p>')
+        + IO_BLOCK + TRACKER_SCRIPT
+    )
+
+
+def build_opps_rss(tracker: Tracker, config: Config, cfg: OpportunityConfig, now: datetime,
+                   only_for_me: bool = False) -> bytes:
     s = config.settings
-    self_url = s.site_url + "opportunities.xml"
+    page_name = "for-me" if only_for_me else "opportunities"
+    self_url = s.site_url + f"{page_name}.xml"
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = f"{s.title} — QEC opportunities"
-    ET.SubElement(channel, "link").text = s.site_url + "opportunities.html"
+    ET.SubElement(channel, "title").text = f"{s.title} — {'For me' if only_for_me else 'QEC opportunities'}"
+    ET.SubElement(channel, "link").text = s.site_url + f"{page_name}.html"
     ET.SubElement(channel, "description").text = "PhD places, internships, jobs, events and grants in quantum error correction."
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(now)
     ET.SubElement(channel, f"{{{ATOM_NS}}}link", href=self_url, rel="self", type="application/rss+xml")
-    items = sorted(tracker.items.values(), key=lambda o: (o.first_seen, o.title), reverse=True)[:200]
+    pool = [o for o in tracker.items.values() if not only_for_me or for_me(o, cfg.target_countries)]
+    items = sorted(pool, key=lambda o: (o.first_seen, o.title), reverse=True)[:200]
     for o in items:
         el = ET.SubElement(channel, "item")
         prefix = f"[{TYPES.get(o.type, o.type)}{' · QEC' if o.qec else ''}]"
