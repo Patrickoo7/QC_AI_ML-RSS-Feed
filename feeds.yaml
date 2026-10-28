@@ -47,6 +47,8 @@ topics:
 #   topic:    quantum, ai or any
 #   kinds:    optional; limit to paper / news / blog
 #   keywords: optional; without keywords the section takes everything left for its topic
+#   min_hits: optional; a keyword in the title always counts, otherwise the text needs this many hits
+#   exclude_keywords: optional; items mentioning any of these never go in the section
 #   weight:   added to the score, so it decides how often a section reaches the Top 5
 #   picks:    how many summarised items the section gets each day
 sections:
@@ -56,10 +58,14 @@ sections:
     topic: quantum
     weight: 3
     picks: 3
+    min_hits: 2                # a keyword in the title, or at least 2 in the text
+    exclude_keywords: [key distribution, QKD, cryptography, post-quantum, PQC,
+                       code translation, code generation, programming, software]
     keywords: [error correction, error-correcting, error-corrected, logical qubit, logical error,
                surface code, fault-tolerant, fault tolerance, fault tolerant, decoder, decoding,
                magic state, below threshold, stabilizer code, qLDPC, LDPC code, color code,
-               bosonic code, cat qubit, GKP, erasure qubit, quantum memory]
+               bosonic code, cat qubit, GKP, erasure qubit, quantum memory, quantum code,
+               loss code, lattice surgery, syndrome, code distance, threshold theorem]
   - id: industry
     title: Industry
     blurb: Funding, launches, partnerships and company milestones.
@@ -99,6 +105,7 @@ sections:
 # Sources. kind: paper / news / blog. topic: quantum / ai / auto.
 # weight (optional, default 0) nudges a source's items up the ranking.
 # section (optional) is the source's default section when no keyword section matches earlier.
+# skip_titles (optional) drops items whose title starts with any of these.
 sources:
   # --- Quantum computing ---
   - name: arXiv quant-ph
@@ -129,12 +136,6 @@ sources:
     homepage: https://phys.org/physics-news/quantum-physics/
     kind: news
     topic: quantum
-  - name: IEEE Spectrum — Quantum Computing
-    url: https://spectrum.ieee.org/feeds/topic/quantum-computing.rss
-    homepage: https://spectrum.ieee.org/topic/computing/quantum-computing/
-    kind: news
-    topic: quantum
-    weight: 0.5
   - name: Shtetl-Optimized (Scott Aaronson)
     url: https://scottaaronson.blog/?feed=rss2
     homepage: https://scottaaronson.blog
@@ -177,12 +178,6 @@ sources:
     kind: blog
     topic: ai
     weight: 0.5
-  - name: Import AI
-    url: https://importai.substack.com/feed
-    homepage: https://importai.substack.com
-    kind: blog
-    topic: ai
-    weight: 0.5
 
   # --- AI news and practical uses ---
   - name: MIT Technology Review — AI
@@ -214,6 +209,7 @@ sources:
     topic: ai
     section: ai_practice
     weight: 0.5
+    skip_titles: ["Quoting "]    # short quote posts
   - name: Latent Space
     url: https://www.latent.space/feed
     homepage: https://www.latent.space

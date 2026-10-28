@@ -70,7 +70,7 @@ def _topic(source: Source, text: str, config: Config) -> str | None:
 def entry_to_item(entry, source: Source, config: Config, now: datetime) -> Item | None:
     title = clean_text(entry.get("title", ""))
     link = (entry.get("link") or "").strip()
-    if not title or not link:
+    if not title or not link or title.startswith(tuple(source.skip_titles)):
         return None
 
     announce = str(entry.get("arxiv_announce_type", "")).lower()
