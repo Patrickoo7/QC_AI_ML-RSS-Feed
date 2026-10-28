@@ -1,0 +1,19 @@
+settings:
+  title: Test Feed
+  description: Test description
+  site_url: https://example.github.io/feed
+  max_age_days: 14
+categories:
+  quantum:
+    title: Quantum Computing
+    keywords: [quantum, qubit]
+  ai:
+    title: Artificial Intelligence
+    keywords: [AI, LLM, large language model]
+  ml:
+    title: Machine Learning
+    keywords: [machine learning, scaling laws]
+sources:
+  - {name: arXiv quant-ph, url: "https://rss.arxiv.org/rss/quant-ph", category: quantum}
+  - {name: arXiv cs.LG, url: "https://rss.arxiv.org/rss/cs.LG", category: ml}
+  - {name: Magazine, url: "https://example-magazine.org/feed", category: auto}

@@ -1,0 +1,121 @@
+# Configuration for the QC / AI / ML feed aggregator.
+#
+# Each source has a `category`:
+#   - a category id (quantum, ai, ml): every item from the source goes into that
+#     category, plus any other category whose keywords appear in the item title.
+#   - "auto": the source covers many topics, so an item is kept only if its
+#     title or summary matches at least one category's keywords.
+
+settings:
+  title: "QC · AI · ML — Latest Developments"
+  description: "Aggregated news, research and blog posts on quantum computing, artificial intelligence and machine learning."
+  site_url: "https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/"
+  max_age_days: 14            # drop items older than this
+  max_items_per_source: 40    # newest N entries taken from each source per run
+  max_items_per_feed: 200     # cap on items written to each RSS feed
+  skip_arxiv_replacements: true  # ignore arXiv "replace" announcements (new versions of old papers)
+  request_timeout: 20
+  user_agent: "QC-AI-ML-RSS-Feed/1.0 (+https://github.com/Patrickoo7/QC_AI_ML-RSS-Feed)"
+
+categories:
+  quantum:
+    title: Quantum Computing
+    keywords: [quantum, qubit, superconducting qubit, trapped ion, error correction,
+               logical qubit, entanglement, Shor, Grover, NISQ, quantum annealing,
+               photonic, topological qubit, IonQ, Rigetti, D-Wave, Quantinuum, PsiQuantum]
+  ai:
+    title: Artificial Intelligence
+    keywords: [AI, artificial intelligence, LLM, large language model, language model,
+               GPT, Claude, Gemini, chatbot, agent, agentic, generative AI, AGI,
+               alignment, reasoning model, multimodal, OpenAI, Anthropic, DeepMind]
+  ml:
+    title: Machine Learning
+    keywords: [machine learning, deep learning, neural network, transformer, diffusion model,
+               reinforcement learning, fine-tuning, pretraining, training data, benchmark,
+               representation learning, PyTorch, JAX, dataset, inference,
+               graph neural network, self-supervised]
+
+sources:
+  # --- Quantum computing ---
+  - name: arXiv quant-ph
+    url: https://rss.arxiv.org/rss/quant-ph
+    homepage: https://arxiv.org/list/quant-ph/new
+    category: quantum
+  - name: The Quantum Insider
+    url: https://thequantuminsider.com/feed/
+    homepage: https://thequantuminsider.com
+    category: quantum
+  - name: Quantum Computing Report
+    url: https://quantumcomputingreport.com/feed/
+    homepage: https://quantumcomputingreport.com
+    category: quantum
+  - name: Phys.org — Quantum Physics
+    url: https://phys.org/rss-feed/physics-news/quantum-physics/
+    homepage: https://phys.org/physics-news/quantum-physics/
+    category: quantum
+  - name: Shtetl-Optimized (Scott Aaronson)
+    url: https://scottaaronson.blog/?feed=rss2
+    homepage: https://scottaaronson.blog
+    category: quantum
+
+  # --- Artificial intelligence ---
+  - name: arXiv cs.AI
+    url: https://rss.arxiv.org/rss/cs.AI
+    homepage: https://arxiv.org/list/cs.AI/new
+    category: ai
+  - name: OpenAI News
+    url: https://openai.com/news/rss.xml
+    homepage: https://openai.com/news/
+    category: ai
+  - name: Google DeepMind Blog
+    url: https://deepmind.google/blog/rss.xml
+    homepage: https://deepmind.google/discover/blog/
+    category: ai
+  - name: MIT Technology Review — AI
+    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
+    homepage: https://www.technologyreview.com/topic/artificial-intelligence/
+    category: ai
+  - name: MIT News — AI
+    url: https://news.mit.edu/rss/topic/artificial-intelligence2
+    homepage: https://news.mit.edu/topic/artificial-intelligence2
+    category: ai
+  - name: Import AI
+    url: https://importai.substack.com/feed
+    homepage: https://importai.substack.com
+    category: ai
+
+  # --- Machine learning ---
+  - name: arXiv cs.LG
+    url: https://rss.arxiv.org/rss/cs.LG
+    homepage: https://arxiv.org/list/cs.LG/new
+    category: ml
+  - name: arXiv stat.ML
+    url: https://rss.arxiv.org/rss/stat.ML
+    homepage: https://arxiv.org/list/stat.ML/new
+    category: ml
+  - name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
+    homepage: https://huggingface.co/blog
+    category: ml
+  - name: BAIR Blog
+    url: https://bair.berkeley.edu/blog/feed.xml
+    homepage: https://bair.berkeley.edu/blog/
+    category: ml
+  - name: Lil'Log (Lilian Weng)
+    url: https://lilianweng.github.io/index.xml
+    homepage: https://lilianweng.github.io
+    category: ml
+  - name: Ahead of AI (Sebastian Raschka)
+    url: https://magazine.sebastianraschka.com/feed
+    homepage: https://magazine.sebastianraschka.com
+    category: ml
+
+  # --- Broad sources, filtered by keywords ---
+  - name: Google Research Blog
+    url: https://research.google/blog/rss/
+    homepage: https://research.google/blog/
+    category: auto
+  - name: Quanta Magazine
+    url: https://api.quantamagazine.org/feed/
+    homepage: https://www.quantamagazine.org
+    category: auto
