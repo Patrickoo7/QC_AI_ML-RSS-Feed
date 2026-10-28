@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Science Magazine</title>
+  <id>urn:example:magazine</id>
+  <updated>2026-10-27T12:00:00Z</updated>
+  <entry>
+    <title>New Large Language Models Learn to Prove Theorems</title>
+    <link href="https://www.example-magazine.org/llm-theorems/?utm_source=rss&amp;utm_medium=feed"/>
+    <id>urn:example:1</id>
+    <updated>2026-10-26T09:00:00Z</updated>
+    <summary type="html">&lt;p&gt;Researchers trained LLMs to write formal proofs.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>The Strange Life of Octopuses</title>
+    <link href="https://www.example-magazine.org/octopus/"/>
+    <id>urn:example:2</id>
+    <updated>2026-10-26T08:00:00Z</updated>
+    <summary>Marine biology, unrelated to computing.</summary>
+  </entry>
+  <entry>
+    <title>A Decade-Old Article About Qubits</title>
+    <link href="https://www.example-magazine.org/old-qubits/"/>
+    <id>urn:example:3</id>
+    <updated>2016-01-01T08:00:00Z</updated>
+    <summary>Too old to include.</summary>
+  </entry>
+</feed>
