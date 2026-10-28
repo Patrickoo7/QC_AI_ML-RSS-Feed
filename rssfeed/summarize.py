@@ -80,9 +80,26 @@ def _request(batch: list[Item], settings: SummarySettings, token: str, timeout: 
         },
     )
     resp.raise_for_status()
-    content = resp.json()["choices"][0]["message"]["content"]
-    results = json.loads(content).get("items", [])
+    try:
+        content = resp.json()["choices"][0]["message"]["content"] or ""
+    except (ValueError, KeyError, IndexError, TypeError) as exc:
+        raise ValueError(f"unexpected response ({exc}): {resp.text[:300]!r}") from None
+    try:
+        results = parse_json_object(content).get("items", [])
+    except ValueError as exc:
+        raise ValueError(f"model reply isn't JSON ({exc}): {content[:300]!r}") from None
     return {str(r["id"]): r for r in results if isinstance(r, dict) and r.get("summary")}
+
+
+def parse_json_object(text: str) -> dict:
+    """Parse the model's JSON reply, tolerating markdown fences or text around it."""
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError("no JSON object found")
+    data = json.loads(text[start : end + 1])
+    if not isinstance(data, dict):
+        raise ValueError("reply is not a JSON object")
+    return data
 
 
 def summarize(

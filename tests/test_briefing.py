@@ -230,3 +230,49 @@ def test_all_sources_failing(tmp_path, monkeypatch):
     assert run(tmp_path) == 1
     assert not (tmp_path / "editions").exists()
     assert (tmp_path / "public" / "index.html").exists()
+
+
+def test_parse_json_object():
+    from rssfeed.summarize import parse_json_object
+    assert parse_json_object('{"items": []}') == {"items": []}
+    assert parse_json_object('```json\n{"items": [{"id": "0"}]}\n```') == {"items": [{"id": "0"}]}
+    with pytest.raises(ValueError):
+        parse_json_object("Sorry, I can't help with that.")
+
+
+def test_unreadable_reply_is_reported(config, items, monkeypatch):
+    class Resp:
+        status_code = 200
+        text = "<html>oops</html>"
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            raise ValueError("Expecting value: line 1 column 1 (char 0)")
+
+    monkeypatch.setattr(summarize_mod.requests, "post", lambda url, **kw: Resp())
+    with pytest.raises(ValueError, match="oops"):
+        summarize_mod._request(items[:1], config.summaries, "tok", 5)
+
+
+def test_qec_section_is_strict(config, items):
+    from rssfeed.curate import classify
+    from rssfeed.models import Item
+    qkd = Item(id="x", title="Field test of entanglement-based key distribution", link="x", kind="paper",
+               topic="quantum", published=NOW, text="We use error correction and privacy amplification. Fault-tolerant links.")
+    one_hit = Item(id="y", title="A control line multiplexing framework", link="y", kind="paper",
+                   topic="quantum", published=NOW, text="Towards fault-tolerant scalable machines.")
+    two_hits = Item(id="z", title="Faster hardware", link="z", kind="paper", topic="quantum", published=NOW,
+                    text="A new decoder for the surface code.")
+    assert classify(qkd, config) == "quantum"
+    assert classify(one_hit, config) == "quantum"
+    assert classify(two_hits, config) == "qec"
+
+
+def test_skip_titles(config):
+    from rssfeed.process import entry_to_item
+    source = config.sources[-1]
+    source.skip_titles = ["Quoting "]
+    entry = {"title": "Quoting someone about LLMs", "link": "https://example.com/q", "summary": "AI"}
+    assert entry_to_item(entry, source, config, NOW) is None
