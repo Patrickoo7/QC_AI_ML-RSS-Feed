@@ -1,0 +1,82 @@
+name: Daily briefing
+
+on:
+  schedule:
+    - cron: "17 0 * * *"      # 00:17 UTC = 05:47 IST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: build and publish the page, but don't save the edition or mark items as seen"
+        type: boolean
+        default: false
+      rebuild_today:
+        description: "Replace today's edition if it already exists"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths-ignore: ["state/**", "editions/**", "**.md"]
+
+permissions:
+  contents: write    # commit state/ and editions/
+  models: read       # GitHub Models for the plain-language summaries
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-briefing
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - run: python -m pytest -q
+
+      - name: Build edition
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run == true }}
+          REBUILD_TODAY: ${{ inputs.rebuild_today == true }}
+        run: |
+          args="-v --out public"
+          if [ "$DRY_RUN" = "true" ]; then args="$args --dry-run"; fi
+          if [ "$REBUILD_TODAY" = "true" ]; then args="$args --rebuild-today"; fi
+          python -m rssfeed $args
+
+      - name: Save edition and state
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state editions
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+            exit 0
+          fi
+          git commit -m "Edition $(TZ=Asia/Kolkata date +%F)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,56 +1,187 @@
-"""Write the aggregated items out as RSS feeds, JSON, OPML and an HTML page."""
+"""Write the site: today's edition, the archive, the daily RSS feed, OPML and status."""
 
 from __future__ import annotations
 
 import json
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import date, datetime
 from email.utils import format_datetime
 from html import escape
-from itertools import groupby
 from pathlib import Path
 
 from .config import Config
+from .curate import Edition
 from .fetch import FetchResult
 from .models import Item
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 ET.register_namespace("atom", ATOM_NS)
 
-ALL_FEED = "feed.xml"
 TEMPLATE = Path(__file__).with_name("template.html")
+KIND_LABELS = {"paper": "Paper", "news": "News", "blog": "Blog"}
 
 
-def feed_filename(category_id: str | None) -> str:
-    return ALL_FEED if category_id is None else f"feed-{category_id}.xml"
+def pretty_date(day: str) -> str:
+    d = date.fromisoformat(day)
+    return f"{d:%A}, {d.day} {d:%B %Y}"
 
 
-def build_rss(items: list[Item], config: Config, category_id: str | None, now: datetime) -> bytes:
+def short_date(d: date | datetime) -> str:
+    return f"{d.day} {d:%b}"  # strftime's %-d isn't portable to Windows
+
+
+def _links(item: Item) -> str:
+    links = [f'<a href="{escape(item.link)}" target="_blank" rel="noopener">Read →</a>']
+    if item.pdf_link:
+        links.append(f'<a href="{escape(item.pdf_link)}" target="_blank" rel="noopener">PDF</a>')
+    return " ".join(links)
+
+
+def render_card(item: Item, config: Config, show_section: bool = False) -> str:
+    badges = f'<span class="kind kind-{escape(item.kind)}">{KIND_LABELS.get(item.kind, item.kind)}</span>'
+    if show_section and item.section:
+        badges += f'<span class="sec">{escape(config.section(item.section).title)}</span>'
+    if item.summary:
+        body = f'<p class="summary">{escape(item.summary)}</p>'
+        if item.why:
+            body += f'<p class="why"><strong>Why it matters:</strong> {escape(item.why)}</p>'
+    elif item.excerpt:
+        body = f'<p class="summary original"><span class="label">Original summary</span> {escape(item.excerpt)}</p>'
+    else:
+        body = ""
+    return (
+        f'<article class="card"><div class="badges">{badges}</div>'
+        f'<h3><a href="{escape(item.link)}" target="_blank" rel="noopener">{escape(item.title)}</a></h3>'
+        f"{body}"
+        f'<div class="meta"><span>{escape(", ".join(item.sources))}</span>'
+        f'<span>{short_date(item.published)}</span><span class="links">{_links(item)}</span></div></article>'
+    )
+
+
+def render_edition(edition: Edition, config: Config, prev_day: str | None = None, next_day: str | None = None,
+                   archive_prefix: str = "archive/") -> str:
+    parts = []
+    toc = []
+    if edition.top:
+        toc.append('<a href="#top">Top picks</a>')
+        cards = "".join(render_card(i, config, show_section=True) for i in edition.top)
+        parts.append(f'<section id="top"><h2>Top {len(edition.top)} today</h2>{cards}</section>')
+    for section in config.sections:
+        items = edition.sections.get(section.id)
+        if not items:
+            continue
+        toc.append(f'<a href="#{escape(section.id)}">{escape(section.title)}</a>')
+        cards = "".join(render_card(i, config) for i in items)
+        blurb = f'<p class="blurb">{escape(section.blurb)}</p>' if section.blurb else ""
+        parts.append(f'<section id="{escape(section.id)}"><h2>{escape(section.title)}</h2>{blurb}{cards}</section>')
+
+    more_count = sum(len(v) for v in edition.more.values())
+    if more_count:
+        toc.append(f'<a href="#more">Everything else ({more_count})</a>')
+        groups = []
+        for section in config.sections:
+            items = edition.more.get(section.id)
+            if not items:
+                continue
+            rows = "".join(
+                f'<li><a href="{escape(i.link)}" target="_blank" rel="noopener">{escape(i.title)}</a>'
+                f'<span class="src">{KIND_LABELS.get(i.kind, i.kind)} · {escape(", ".join(i.sources))}</span></li>'
+                for i in items
+            )
+            groups.append(f"<details><summary>{escape(section.title)} ({len(items)})</summary><ul>{rows}</ul></details>")
+        parts.append(f'<section id="more"><h2>Everything else today</h2>'
+                     f'<p class="blurb">The rest of today\'s new items, titles and links only.</p>{"".join(groups)}</section>')
+
+    if not parts:
+        parts.append('<p class="empty">Nothing new since the last edition.</p>')
+
+    picked = len(edition.picked())
+    stats = f"{picked} picks · {more_count} more new items"
+    if edition.hidden:
+        stats += f" · {edition.hidden} lower-ranked items skipped"
+    pager = []
+    if prev_day:
+        pager.append(f'<a href="{archive_prefix}{prev_day}.html">← {short_date(date.fromisoformat(prev_day))}</a>')
+    if next_day:
+        pager.append(f'<a href="{archive_prefix}{next_day}.html">{short_date(date.fromisoformat(next_day))} →</a>')
+    head = (
+        f'<div class="edition-head"><p class="date">{pretty_date(edition.date)}</p>'
+        f'<p class="stats">{stats}</p>'
+        + (f'<p class="pager">{" · ".join(pager)}</p>' if pager else "")
+        + "</div>"
+    )
+    nav = f'<nav class="toc">{" ".join(toc)}</nav>' if toc else ""
+    return head + nav + "".join(parts)
+
+
+def render_archive(editions: list[Edition]) -> str:
+    rows = "".join(
+        f'<li><a href="archive/{e.date}.html">{pretty_date(e.date)}</a>'
+        f'<span class="src">{len(e.picked())} picks · {sum(len(v) for v in e.more.values())} more</span></li>'
+        for e in editions
+    )
+    return f'<div class="edition-head"><p class="date">Archive</p></div><ul class="archive">{rows}</ul>' if rows \
+        else '<p class="empty">No editions yet.</p>'
+
+
+def page(config: Config, content: str, root: str, page_title: str, footer: str = "") -> str:
     s = config.settings
-    title = s.title if category_id is None else f"{s.title} — {config.categories[category_id].title}"
-    self_url = s.site_url + feed_filename(category_id)
+    return (
+        TEMPLATE.read_text(encoding="utf-8")
+        .replace("{{title}}", escape(s.title))
+        .replace("{{page_title}}", escape(page_title))
+        .replace("{{description}}", escape(s.description))
+        .replace("{{root}}", root)
+        .replace("{{footer}}", footer)
+        .replace("{{content}}", content)
+    )
 
+
+def render_feed_html(edition: Edition, config: Config) -> str:
+    """A CSS-free version of an edition for feed readers."""
+    def entry(i: Item) -> str:
+        body = f"<p>{escape(i.summary)}</p>" if i.summary else (f"<p><em>Original summary:</em> {escape(i.excerpt)}</p>" if i.excerpt else "")
+        if i.why:
+            body += f"<p><strong>Why it matters:</strong> {escape(i.why)}</p>"
+        pdf = f' · <a href="{escape(i.pdf_link)}">PDF</a>' if i.pdf_link else ""
+        return (f'<li><p><strong><a href="{escape(i.link)}">{escape(i.title)}</a></strong><br>'
+                f"<small>{KIND_LABELS.get(i.kind, i.kind)} · {escape(', '.join(i.sources))}{pdf}</small></p>{body}</li>")
+
+    out = []
+    if edition.top:
+        out.append(f"<h2>Top {len(edition.top)} today</h2><ul>{''.join(entry(i) for i in edition.top)}</ul>")
+    for section in config.sections:
+        items = edition.sections.get(section.id)
+        if items:
+            out.append(f"<h2>{escape(section.title)}</h2><ul>{''.join(entry(i) for i in items)}</ul>")
+    more = sum(len(v) for v in edition.more.values())
+    if more:
+        url = f"{config.settings.site_url}archive/{edition.date}.html#more"
+        out.append(f'<p><a href="{escape(url)}">+ {more} more new items on the web page</a></p>')
+    return "".join(out) or "<p>Nothing new since the last edition.</p>"
+
+
+def build_rss(editions: list[Edition], config: Config, now: datetime) -> bytes:
+    s = config.settings
+    self_url = s.site_url + "feed.xml"
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = title
+    ET.SubElement(channel, "title").text = s.title
     ET.SubElement(channel, "link").text = s.site_url or self_url
-    ET.SubElement(channel, "description").text = s.description or title
+    ET.SubElement(channel, "description").text = s.description or s.title
     ET.SubElement(channel, "language").text = "en"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(now)
     ET.SubElement(channel, "generator").text = "QC_AI_ML-RSS-Feed"
     ET.SubElement(channel, f"{{{ATOM_NS}}}link", href=self_url, rel="self", type="application/rss+xml")
 
-    for item in items[: s.max_items_per_feed]:
+    for edition in editions[: config.edition.feed_editions]:
+        url = f"{s.site_url}archive/{edition.date}.html"
         el = ET.SubElement(channel, "item")
-        ET.SubElement(el, "title").text = item.title
-        ET.SubElement(el, "link").text = item.link
-        ET.SubElement(el, "guid", isPermaLink="false").text = item.id
-        ET.SubElement(el, "pubDate").text = format_datetime(item.published)
-        if item.summary:
-            ET.SubElement(el, "description").text = item.summary
-        for cid in sorted(item.categories):
-            ET.SubElement(el, "category").text = config.categories[cid].title
-        ET.SubElement(el, "source", url=s.site_url + ALL_FEED).text = ", ".join(item.sources)
+        ET.SubElement(el, "title").text = f"Briefing — {pretty_date(edition.date)}"
+        ET.SubElement(el, "link").text = url
+        ET.SubElement(el, "guid", isPermaLink="true").text = url
+        ET.SubElement(el, "pubDate").text = format_datetime(edition.generated)
+        ET.SubElement(el, "description").text = render_feed_html(edition, config)
 
     ET.indent(rss)
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
@@ -68,84 +199,39 @@ def build_opml(config: Config) -> bytes:
     return ET.tostring(opml, encoding="utf-8", xml_declaration=True)
 
 
-def _render_item(item: Item, config: Config) -> str:
-    cats = sorted(item.categories)
-    tags = "".join(
-        f'<span class="tag tag-{escape(c)}">{escape(config.categories[c].title)}</span>' for c in cats
-    )
-    summary = f'<p class="summary">{escape(item.summary)}</p>' if item.summary else ""
-    return (
-        f'<li class="item" data-cats="{escape(" ".join(cats))}">'
-        f'<a class="title" href="{escape(item.link)}" target="_blank" rel="noopener">{escape(item.title)}</a>'
-        f'<div class="meta">{tags}<span class="src">{escape(", ".join(item.sources))}</span>'
-        f'<time datetime="{item.published.isoformat()}">{item.published:%H:%M} UTC</time></div>'
-        f"{summary}</li>"
-    )
+def write_site(editions: list[Edition], config: Config, results: list[FetchResult], out_dir: str | Path,
+               now: datetime) -> None:
+    """Render the whole site from the editions (newest first)."""
+    out = Path(out_dir)
+    (out / "archive").mkdir(parents=True, exist_ok=True)
 
-
-def build_html(items: list[Item], config: Config, results: list[FetchResult], now: datetime) -> str:
-    s = config.settings
-    days = []
-    for day, group in groupby(items, key=lambda i: i.published.date()):
-        rendered = "".join(_render_item(i, config) for i in group)
-        days.append(f'<section class="day"><h2>{day:%A, %d %B %Y}</h2><ul>{rendered}</ul></section>')
-
-    tabs = ['<button class="tab active" data-cat="">All</button>'] + [
-        f'<button class="tab" data-cat="{escape(cid)}">{escape(c.title)}</button>'
-        for cid, c in config.categories.items()
-    ]
-    feeds = [f'<a href="{ALL_FEED}">All</a>'] + [
-        f'<a href="{feed_filename(cid)}">{escape(c.title)}</a>' for cid, c in config.categories.items()
-    ]
-    alt_links = "\n".join(
-        f'<link rel="alternate" type="application/rss+xml" title="{escape(t)}" href="{f}">'
-        for t, f in [(s.title, ALL_FEED)]
-        + [(f"{s.title} — {c.title}", feed_filename(cid)) for cid, c in config.categories.items()]
-    )
     failed = [r.source.name for r in results if r.error]
     status = f"{len(results) - len(failed)}/{len(results)} sources fetched"
     if failed:
         status += " · unavailable: " + ", ".join(escape(n) for n in failed)
+    footer = f"Built {short_date(now)} {now:%Y, %H:%M} UTC · {status}"
 
-    return (
-        TEMPLATE.read_text(encoding="utf-8")
-        .replace("{{title}}", escape(s.title))
-        .replace("{{description}}", escape(s.description))
-        .replace("{{alt_links}}", alt_links)
-        .replace("{{tabs}}", "".join(tabs))
-        .replace("{{feeds}}", " · ".join(feeds))
-        .replace("{{count}}", str(len(items)))
-        .replace("{{updated}}", f"{now:%d %b %Y, %H:%M} UTC")
-        .replace("{{status}}", status)
-        .replace("{{days}}", "".join(days) or '<p class="empty">No items yet.</p>')
-    )
+    days = [e.date for e in editions]
+    for n, edition in enumerate(editions):
+        prev_day = days[n + 1] if n + 1 < len(days) else None
+        next_day = days[n - 1] if n > 0 else None
+        html = render_edition(edition, config, prev_day, next_day, archive_prefix="")
+        (out / "archive" / f"{edition.date}.html").write_text(
+            page(config, html, "../", pretty_date(edition.date)), encoding="utf-8")
 
+    if editions:
+        latest = editions[0]
+        prev_day = days[1] if len(days) > 1 else None
+        index = render_edition(latest, config, prev_day, None, archive_prefix="archive/")
+    else:
+        index = '<p class="empty">The first edition hasn\'t been built yet.</p>'
+    (out / "index.html").write_text(page(config, index, "", "Today", footer), encoding="utf-8")
+    (out / "archive.html").write_text(page(config, render_archive(editions), "", "Archive", footer), encoding="utf-8")
 
-def write_outputs(items: list[Item], config: Config, results: list[FetchResult], out_dir: str | Path, now: datetime) -> None:
-    out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-
-    (out / ALL_FEED).write_bytes(build_rss(items, config, None, now))
-    for cid in config.categories:
-        subset = [i for i in items if cid in i.categories]
-        (out / feed_filename(cid)).write_bytes(build_rss(subset, config, cid, now))
-
-    (out / "items.json").write_text(
-        json.dumps({"updated": now.isoformat(), "items": [i.to_dict() for i in items]}, ensure_ascii=False, indent=1),
-        encoding="utf-8",
-    )
-    (out / "status.json").write_text(
-        json.dumps(
-            {
-                "updated": now.isoformat(),
-                "sources": [
-                    {"name": r.source.name, "url": r.source.url, "entries": len(r.entries), "error": r.error}
-                    for r in results
-                ],
-            },
-            indent=1,
-        ),
-        encoding="utf-8",
-    )
+    (out / "feed.xml").write_bytes(build_rss(editions, config, now))
     (out / "sources.opml").write_bytes(build_opml(config))
-    (out / "index.html").write_text(build_html(items, config, results, now), encoding="utf-8")
+    (out / "status.json").write_text(json.dumps({
+        "updated": now.isoformat(),
+        "sources": [{"name": r.source.name, "url": r.source.url, "entries": len(r.entries), "error": r.error}
+                    for r in results],
+    }, indent=1), encoding="utf-8")

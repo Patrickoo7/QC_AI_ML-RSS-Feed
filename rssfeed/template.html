@@ -3,108 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{title}}</title>
+<title>{{page_title}} · {{title}}</title>
 <meta name="description" content="{{description}}">
-{{alt_links}}
+<link rel="alternate" type="application/rss+xml" title="{{title}}" href="{{root}}feed.xml">
 <style>
   :root {
-    --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --border: #e3e3e0;
-    --accent: #3d5afe; --quantum: #7c3aed; --ai: #0e8a6a; --ml: #c2410c;
+    --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1f; --muted: #66666b; --border: #e3e3e0;
+    --accent: #3d5afe; --paper: #7c3aed; --news: #0e7a5f; --blog: #c2410c; --why-bg: #f1f3ff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #121214; --card: #1b1b1f; --text: #ececf0; --muted: #9a9aa3; --border: #2c2c32;
-      --accent: #8c9eff; --quantum: #b794f6; --ai: #4fd1a5; --ml: #fb923c;
+      --accent: #8c9eff; --paper: #b794f6; --news: #4fd1a5; --blog: #fb923c; --why-bg: #20222e;
     }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
-         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
-  header h1 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: -0.01em; }
-  header p { margin: 0; color: var(--muted); }
-  .subscribe { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
-  .subscribe a { color: var(--accent); text-decoration: none; }
-  .controls { position: sticky; top: 0; z-index: 1; background: var(--bg);
-              display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 12px;
-              border-bottom: 1px solid var(--border); }
-  .tab { border: 1px solid var(--border); background: var(--card); color: var(--text);
-         padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.9rem; }
-  .tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
-  #search { flex: 1 1 180px; min-width: 0; padding: 7px 12px; border-radius: 999px; font: inherit; font-size: 0.9rem;
-            border: 1px solid var(--border); background: var(--card); color: var(--text); }
-  .day h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
-            margin: 28px 0 8px; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  .item { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-          padding: 12px 14px; margin-bottom: 8px; }
-  .title { color: var(--text); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
-  .title:hover { color: var(--accent); }
-  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 4px;
-          font-size: 0.8rem; color: var(--muted); }
-  .tag { font-weight: 600; font-size: 0.72rem; padding: 1px 8px; border-radius: 999px;
-         border: 1px solid currentColor; color: var(--accent); }
-  .tag-quantum { color: var(--quantum); } .tag-ai { color: var(--ai); } .tag-ml { color: var(--ml); }
-  .summary { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); overflow-wrap: anywhere; }
-  .hidden { display: none; }
-  .empty { color: var(--muted); text-align: center; margin-top: 40px; }
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; }
+  .site { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+          padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .site .name { font-weight: 700; color: var(--text); text-decoration: none; }
+  .site nav a { margin-left: 14px; text-decoration: none; font-size: 0.92rem; }
+  .site nav a:first-child { margin-left: 0; }
+  .edition-head { margin: 24px 0 8px; }
+  .edition-head .date { margin: 0; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; }
+  .edition-head .stats, .edition-head .pager { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+  .pager a { text-decoration: none; }
+  .toc { position: sticky; top: 0; z-index: 1; background: var(--bg); display: flex; gap: 6px;
+         overflow-x: auto; padding: 10px 0; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+  .toc a { flex: none; font-size: 0.85rem; text-decoration: none; color: var(--text);
+           border: 1px solid var(--border); background: var(--card); padding: 4px 11px; border-radius: 999px; }
+  section { scroll-margin-top: 56px; }
+  section h2 { font-size: 1.15rem; margin: 30px 0 2px; }
+  .blurb { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
+  section h2 + .card { margin-top: 12px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+          padding: 14px 16px; margin-bottom: 10px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .kind, .sec { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .kind-paper { color: var(--paper); } .kind-news { color: var(--news); } .kind-blog { color: var(--blog); }
+  .sec { color: var(--muted); } .sec::before { content: "· "; }
+  .card h3 { margin: 4px 0 6px; font-size: 1.02rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .card h3 a { color: var(--text); text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); }
+  .summary { margin: 0; }
+  .summary.original { color: var(--muted); font-size: 0.92rem; }
+  .label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+           border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; margin-right: 4px; }
+  .why { margin: 8px 0 0; padding: 8px 10px; background: var(--why-bg); border-radius: 8px; font-size: 0.92rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
+  .meta .links { margin-left: auto; display: flex; gap: 12px; }
+  .meta .links a { text-decoration: none; font-weight: 600; }
+  details { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+  details summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+  details ul, ul.archive { list-style: none; margin: 0; padding: 0 14px 10px; }
+  ul.archive { padding: 0; }
+  details li, ul.archive li { padding: 7px 0; border-top: 1px solid var(--border); font-size: 0.92rem; overflow-wrap: anywhere; }
+  details li a, ul.archive li a { text-decoration: none; }
+  .src { display: block; color: var(--muted); font-size: 0.78rem; }
+  .empty { color: var(--muted); text-align: center; margin-top: 48px; }
   footer { margin-top: 40px; font-size: 0.8rem; color: var(--muted); }
-  footer a { color: var(--accent); }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>{{title}}</h1>
-    <p>{{description}}</p>
-    <div class="subscribe">RSS: {{feeds}} · <a href="sources.opml">OPML of sources</a></div>
+  <header class="site">
+    <a class="name" href="{{root}}index.html">{{title}}</a>
+    <nav><a href="{{root}}index.html">Today</a><a href="{{root}}archive.html">Archive</a><a href="{{root}}feed.xml">RSS</a></nav>
   </header>
-
-  <div class="controls">
-    {{tabs}}
-    <input id="search" type="search" placeholder="Search titles &amp; summaries…" aria-label="Search">
-  </div>
-
-  <main id="items">{{days}}</main>
-  <p id="no-match" class="empty hidden">Nothing matches that filter.</p>
-
-  <footer>
-    {{count}} items · updated {{updated}} · {{status}} ·
-    <a href="items.json">JSON</a> · <a href="status.json">source status</a>
-  </footer>
+  <main>{{content}}</main>
+  <footer>{{footer}}</footer>
 </div>
-<script>
-(() => {
-  const tabs = document.querySelectorAll(".tab");
-  const search = document.getElementById("search");
-  const items = [...document.querySelectorAll(".item")];
-  items.forEach(el => { el._text = el.textContent.toLowerCase(); });
-  let cat = new URLSearchParams(location.search).get("cat") || "";
-
-  function apply() {
-    const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let shown = 0;
-    for (const el of items) {
-      const ok = (!cat || el.dataset.cats.split(" ").includes(cat)) && terms.every(t => el._text.includes(t));
-      el.classList.toggle("hidden", !ok);
-      if (ok) shown++;
-    }
-    document.querySelectorAll(".day").forEach(d =>
-      d.classList.toggle("hidden", !d.querySelector(".item:not(.hidden)")));
-    tabs.forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
-    document.getElementById("no-match").classList.toggle("hidden", shown > 0 || items.length === 0);
-  }
-
-  tabs.forEach(t => t.addEventListener("click", () => {
-    cat = t.dataset.cat;
-    const url = new URL(location);
-    cat ? url.searchParams.set("cat", cat) : url.searchParams.delete("cat");
-    history.replaceState(null, "", url);
-    apply();
-  }));
-  search.addEventListener("input", apply);
-  apply();
-})();
-</script>
 </body>
 </html>
