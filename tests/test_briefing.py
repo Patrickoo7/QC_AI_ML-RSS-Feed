@@ -176,9 +176,9 @@ def test_request_parses_response(config, items, monkeypatch):
 
 # --- end to end ---
 
-def run(tmp_path, *extra, now=NOW):
+def run(tmp_path, *extra, now=NOW, opportunities="none.yaml"):
     return cli.main(["--config", str(CONFIG), "--root", str(tmp_path), "--out", str(tmp_path / "public"),
-                     "--no-ai", *extra], now=now)
+                     "--opportunities", str(FIXTURES / opportunities), "--no-ai", *extra], now=now)
 
 
 def test_daily_runs(tmp_path, monkeypatch):

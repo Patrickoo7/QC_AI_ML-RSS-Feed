@@ -55,11 +55,8 @@ class SummaryCache:
         self.data = {k: v for k, v in self.data.items() if k in keep_ids}
 
 
-def _request(batch: list[Item], settings: SummarySettings, token: str, timeout: int) -> dict[str, dict]:
-    payload_items = [
-        {"id": str(n), "title": i.title, "type": i.kind, "text": i.text or i.excerpt}
-        for n, i in enumerate(batch)
-    ]
+def chat_json(system: str, user: dict, settings: SummarySettings, token: str, timeout: int = 60) -> dict:
+    """One GitHub Models chat call that must answer with a JSON object."""
     resp = requests.post(
         ENDPOINT,
         timeout=timeout,
@@ -74,8 +71,8 @@ def _request(batch: list[Item], settings: SummarySettings, token: str, timeout: 
             "temperature": 0.3,
             "response_format": {"type": "json_object"},
             "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": json.dumps({"items": payload_items}, ensure_ascii=False)},
+                {"role": "system", "content": system},
+                {"role": "user", "content": json.dumps(user, ensure_ascii=False)},
             ],
         },
     )
@@ -85,9 +82,17 @@ def _request(batch: list[Item], settings: SummarySettings, token: str, timeout: 
     except (ValueError, KeyError, IndexError, TypeError) as exc:
         raise ValueError(f"unexpected response ({exc}): {resp.text[:300]!r}") from None
     try:
-        results = parse_json_object(content).get("items", [])
+        return parse_json_object(content)
     except ValueError as exc:
         raise ValueError(f"model reply isn't JSON ({exc}): {content[:300]!r}") from None
+
+
+def _request(batch: list[Item], settings: SummarySettings, token: str, timeout: int) -> dict[str, dict]:
+    payload_items = [
+        {"id": str(n), "title": i.title, "type": i.kind, "text": i.text or i.excerpt}
+        for n, i in enumerate(batch)
+    ]
+    results = chat_json(SYSTEM_PROMPT, {"items": payload_items}, settings, token, timeout).get("items", [])
     return {str(r["id"]): r for r in results if isinstance(r, dict) and r.get("summary")}
 
 

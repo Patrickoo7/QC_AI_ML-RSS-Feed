@@ -16,11 +16,34 @@ Every morning (about 05:47 IST) a GitHub Action collects new research papers, in
 - **No repeats.** An item appears in exactly one edition. Past editions are kept in the archive.
 - **Daily RSS.** `feed.xml` has one entry per day containing the whole edition, so your feed reader keeps track of what you've read.
 
+## QEC opportunities tracker
+
+`opportunities.html` keeps track of quantum error correction opportunities: PhD places, research internships, industry jobs, academic posts, events and grants. It's built around starting a QEC PhD in early 2028, preferably in the Netherlands, Switzerland or nearby.
+
+- **Where opportunities come from** (all set in [`opportunities.yaml`](opportunities.yaml)):
+  - **Listing pages** such as EURAXESS, AcademicTransfer, TU Delft, Quantiki and AcademicJobsOnline. Links that look like postings are picked up.
+  - **Quantum companies' job boards** (Riverlane, QuEra, Alice & Bob, IQM…). Each company's board is found automatically on Greenhouse, Lever, Ashby, Workable or Recruitee. Only QEC roles and research, student or internship roles are kept.
+  - **A watchlist of recurring programs that have no feed** (OIST internship, Swiss Government Excellence Scholarships, IMPRS Munich, QuTech, QOSF…). Each page is checked daily and flagged **Page updated** when its application details change.
+  - **Opportunity-like items in the daily news**, e.g. "… opens PhD positions in QEC".
+- **What each opportunity is tagged with:**
+  - type
+  - **QEC** (QEC keywords) or **Related** (quantum computing generally)
+  - country or **Remote**
+  - **Paid**, when a salary, stipend or funding is mentioned (unpaid posts are dropped)
+  - its deadline, when one can be found
+- **What the tracker shows:**
+  - Opportunities sorted by deadline, with filters for type, QEC only and target-country PhDs.
+  - A "Road to a PhD" panel with the estimated application window and the next deadlines.
+  - **Interested / Applied / Hide** marks, saved in your browser. Use **Export / Import marks** to move them between devices.
+- **What's new:** new opportunities appear in each daily edition, and in their own feed: `opportunities.xml`.
+- **When opportunities drop off:** when their deadline passes, when they disappear from their board, or after 60 days if they have no deadline.
+
 ## Read it
 
 - Today's edition: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/
 - Archive: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/archive.html
 - RSS (add this to any feed reader): https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/feed.xml
+- QEC opportunities: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/opportunities.html (RSS: `opportunities.xml`)
 
 ## One-time setup
 
@@ -46,6 +69,10 @@ fetch sources ─▶ clean + dedupe ─▶ drop already-shown items (state/seen.
 | `rssfeed/curate.py` | Puts each item in a section, scores it and picks the edition |
 | `rssfeed/summarize.py` | Plain-language summaries via GitHub Models, with fallback and caching |
 | `rssfeed/state.py` | `state/seen.json`, `state/summaries.json`, `editions/*.json` |
+| `opportunities.yaml` | QEC opportunity sources: listing pages, companies, watched programs, target countries |
+| `rssfeed/opportunities.py` | Opportunity detection (type, country, paid, deadline, QEC), the tracker, ranking |
+| `rssfeed/jobboards.py` | Company job-board adapters, listing-page link extraction, page change detection |
+| `rssfeed/render_opps.py` | The tracker page, the edition section and `opportunities.xml` |
 | `rssfeed/render.py` | Today's page, archive pages, `feed.xml`, `sources.opml`, `status.json` |
 | `.github/workflows/daily.yml` | The daily schedule, the commit-back step and the Pages deploy |
 

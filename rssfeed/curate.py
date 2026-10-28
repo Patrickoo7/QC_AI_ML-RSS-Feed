@@ -29,6 +29,8 @@ class Edition:
     more: dict[str, list[Item]] = field(default_factory=dict)       # everything else, titles only
     hidden: int = 0                             # low-ranked items left out entirely
     hidden_ids: list[str] = field(default_factory=list, repr=False)  # not stored; marked as seen
+    opportunities: list[dict] = field(default_factory=list)  # new QEC opportunities (Opportunity dicts)
+    opportunities_more: int = 0                              # further new ones, only on the tracker
 
     def picked(self) -> list[Item]:
         return self.top + [i for items in self.sections.values() for i in items]
@@ -44,6 +46,8 @@ class Edition:
             "sections": {k: [i.to_dict() for i in v] for k, v in self.sections.items()},
             "more": {k: [i.to_dict() for i in v] for k, v in self.more.items()},
             "hidden": self.hidden,
+            "opportunities": self.opportunities,
+            "opportunities_more": self.opportunities_more,
         }
 
     @classmethod
@@ -55,6 +59,8 @@ class Edition:
             sections={k: [Item.from_dict(i) for i in v] for k, v in d.get("sections", {}).items()},
             more={k: [Item.from_dict(i) for i in v] for k, v in d.get("more", {}).items()},
             hidden=d.get("hidden", 0),
+            opportunities=d.get("opportunities", []),
+            opportunities_more=d.get("opportunities_more", 0),
         )
 
 

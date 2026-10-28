@@ -13,6 +13,7 @@ from .config import Config
 from .curate import Edition
 from .fetch import FetchResult
 from .models import Item
+from .render_opps import build_opps_rss, render_edition_section, render_feed_section, render_tracker
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 ET.register_namespace("atom", ATOM_NS)
@@ -59,9 +60,10 @@ def render_card(item: Item, config: Config, show_section: bool = False) -> str:
 
 
 def render_edition(edition: Edition, config: Config, prev_day: str | None = None, next_day: str | None = None,
-                   archive_prefix: str = "archive/") -> str:
+                   archive_prefix: str = "archive/", targets: frozenset[str] = frozenset(), root: str = "") -> str:
     parts = []
     toc = []
+    opps = render_edition_section(edition, date.fromisoformat(edition.date), set(targets), root)
     if edition.top:
         toc.append('<a href="#top">Top picks</a>')
         cards = "".join(render_card(i, config, show_section=True) for i in edition.top)
@@ -74,6 +76,13 @@ def render_edition(edition: Edition, config: Config, prev_day: str | None = None
         cards = "".join(render_card(i, config) for i in items)
         blurb = f'<p class="blurb">{escape(section.blurb)}</p>' if section.blurb else ""
         parts.append(f'<section id="{escape(section.id)}"><h2>{escape(section.title)}</h2>{blurb}{cards}</section>')
+        if section.id == "qec" and opps:
+            toc.append('<a href="#opportunities">QEC opportunities</a>')
+            parts.append(opps)
+            opps = ""
+    if opps:  # no QEC picks today: show opportunities right after the top picks
+        toc.insert(1 if edition.top else 0, '<a href="#opportunities">QEC opportunities</a>')
+        parts.insert(1 if edition.top else 0, opps)
 
     more_count = sum(len(v) for v in edition.more.values())
     if more_count:
@@ -154,6 +163,9 @@ def render_feed_html(edition: Edition, config: Config) -> str:
         items = edition.sections.get(section.id)
         if items:
             out.append(f"<h2>{escape(section.title)}</h2><ul>{''.join(entry(i) for i in items)}</ul>")
+    opps = render_feed_section(edition, config.settings.site_url)
+    if opps:
+        out.append(opps)
     more = sum(len(v) for v in edition.more.values())
     if more:
         url = f"{config.settings.site_url}archive/{edition.date}.html#more"
@@ -200,7 +212,7 @@ def build_opml(config: Config) -> bytes:
 
 
 def write_site(editions: list[Edition], config: Config, results: list[FetchResult], out_dir: str | Path,
-               now: datetime) -> None:
+               now: datetime, tracker=None, opp_cfg=None, opp_statuses=()) -> None:
     """Render the whole site from the editions (newest first)."""
     out = Path(out_dir)
     (out / "archive").mkdir(parents=True, exist_ok=True)
@@ -210,23 +222,30 @@ def write_site(editions: list[Edition], config: Config, results: list[FetchResul
     if failed:
         status += " · unavailable: " + ", ".join(escape(n) for n in failed)
     footer = f"Built {short_date(now)} {now:%Y, %H:%M} UTC · {status}"
+    targets = frozenset(opp_cfg.target_countries) if opp_cfg else frozenset()
 
     days = [e.date for e in editions]
     for n, edition in enumerate(editions):
         prev_day = days[n + 1] if n + 1 < len(days) else None
         next_day = days[n - 1] if n > 0 else None
-        html = render_edition(edition, config, prev_day, next_day, archive_prefix="")
+        html = render_edition(edition, config, prev_day, next_day, archive_prefix="", targets=targets, root="../")
         (out / "archive" / f"{edition.date}.html").write_text(
             page(config, html, "../", pretty_date(edition.date)), encoding="utf-8")
 
     if editions:
         latest = editions[0]
         prev_day = days[1] if len(days) > 1 else None
-        index = render_edition(latest, config, prev_day, None, archive_prefix="archive/")
+        index = render_edition(latest, config, prev_day, None, archive_prefix="archive/", targets=targets)
     else:
         index = '<p class="empty">The first edition hasn\'t been built yet.</p>'
     (out / "index.html").write_text(page(config, index, "", "Today", footer), encoding="utf-8")
     (out / "archive.html").write_text(page(config, render_archive(editions), "", "Archive", footer), encoding="utf-8")
+
+    today = now.astimezone(config.settings.tz).date()
+    (out / "opportunities.html").write_text(
+        page(config, render_tracker(tracker, opp_cfg, today), "", "QEC opportunities", footer), encoding="utf-8")
+    if tracker and opp_cfg:
+        (out / "opportunities.xml").write_bytes(build_opps_rss(tracker, config, opp_cfg, now))
 
     (out / "feed.xml").write_bytes(build_rss(editions, config, now))
     (out / "sources.opml").write_bytes(build_opml(config))
@@ -234,4 +253,6 @@ def write_site(editions: list[Edition], config: Config, results: list[FetchResul
         "updated": now.isoformat(),
         "sources": [{"name": r.source.name, "url": r.source.url, "entries": len(r.entries), "error": r.error}
                     for r in results],
+        "opportunity_sources": [{"name": st.name, "kind": st.kind, "url": st.url, "board": st.board,
+                                 "entries": st.entries, "error": st.error} for st in opp_statuses],
     }, indent=1), encoding="utf-8")
