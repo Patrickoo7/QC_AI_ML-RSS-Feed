@@ -1,0 +1,18 @@
+settings:
+  target_start: "2028-01"
+  target_countries: [Netherlands, Switzerland, Germany]
+  expiry_days: 60
+  max_in_edition: 3
+boards:
+  - {name: Test Board, url: "https://board.example/positions", href_contains: /position/, all_quantum: true}
+companies:
+  - {name: QECorp, slugs: [qecorp]}
+  - {name: DownCorp, slugs: [downcorp]}
+watch:
+  - name: OIST Research Internship (Japan)
+    url: https://www.oist.jp/internship
+    type: internship
+    country: Japan
+    deadlines: ["04-15", "10-15"]
+    stipend: "¥2,400 per working day"
+    about: "Paid visiting research internship."

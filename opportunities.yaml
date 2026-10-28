@@ -1,0 +1,122 @@
+# QEC opportunities tracker: what to watch and how to rank it.
+# Edit this file on GitHub to add or remove companies, boards and programs.
+# The tracker page is opportunities.html; new items also appear in the daily edition.
+
+settings:
+  target_start: "2028-01"      # when you want to start your PhD (drives the "Road to a PhD" panel)
+  # PhD positions in these countries rank first and get a "Target country" badge.
+  target_countries: [Netherlands, Switzerland, Germany, Belgium, Luxembourg, Austria, France, Denmark]
+  expiry_days: 60              # drop postings with no known deadline after this many days
+  max_in_edition: 8            # new opportunities shown in each daily edition
+
+# Listing pages. Every link on the page that looks like a posting becomes an opportunity.
+#   href_contains: only links whose URL contains this
+#   all_quantum:   true when every posting on the page is quantum-related (otherwise
+#                  the title must mention quantum)
+#   type:          force a type (phd / internship / academic / job / event / grant)
+boards:
+  - name: EURAXESS — quantum error correction
+    url: https://euraxess.ec.europa.eu/jobs/search?keywords=quantum%20error%20correction
+    href_contains: /jobs/
+    all_quantum: true
+  - name: EURAXESS — quantum computing
+    url: https://euraxess.ec.europa.eu/jobs/search?keywords=quantum%20computing
+    href_contains: /jobs/
+    all_quantum: true
+  - name: AcademicTransfer (Netherlands)
+    url: https://www.academictransfer.com/en/jobs/?q=quantum
+    href_contains: /jobs/
+  - name: TU Delft careers
+    url: https://careers.tudelft.nl/search/?q=quantum
+    href_contains: /job/
+    all_quantum: true
+  - name: Quantiki positions
+    url: https://quantiki.org/positions
+    href_contains: /position/
+    all_quantum: true
+  - name: AcademicJobsOnline — quantum computing
+    url: https://academicjobsonline.org/ajo/QC
+    href_contains: /ajo/jobs/
+    all_quantum: true
+  - name: Quantum Flagship jobs
+    url: https://qt.eu/jobs-quantum-technologies/
+    href_contains: job
+
+# Quantum companies. Their job board is found automatically (Greenhouse, Lever,
+# Ashby, Workable or Recruitee) by trying each name in `slugs`. Only QEC roles and
+# research / student / internship roles are kept.
+companies:
+  - {name: Riverlane, slugs: [riverlane]}
+  - {name: PsiQuantum, slugs: [psiquantum]}
+  - {name: Quantinuum, slugs: [quantinuum]}
+  - {name: QuEra, slugs: [quera, queracomputing]}
+  - {name: Alice & Bob, slugs: [alice-bob, aliceandbob, alicebob]}
+  - {name: IonQ, slugs: [ionq]}
+  - {name: Xanadu, slugs: [xanadu, xanaduai]}
+  - {name: Atom Computing, slugs: [atomcomputing, atom-computing]}
+  - {name: Photonic, slugs: [photonic, photonicinc]}
+  - {name: Q-CTRL, slugs: [q-ctrl, qctrl]}
+  - {name: Pasqal, slugs: [pasqal]}
+  - {name: IQM, slugs: [iqm, iqmquantumcomputers]}
+  - {name: Nord Quantique, slugs: [nordquantique, nord-quantique]}
+  - {name: Oxford Ionics, slugs: [oxfordionics, oxford-ionics]}
+  - {name: Oxford Quantum Circuits, slugs: [oxfordquantumcircuits, oqc]}
+  - {name: Quantum Motion, slugs: [quantummotion, quantum-motion]}
+  - {name: Phasecraft, slugs: [phasecraft]}
+  - {name: Rigetti, slugs: [rigetti]}
+  - {name: Infleqtion, slugs: [infleqtion]}
+  - {name: Quantum Machines, slugs: [quantum-machines, quantummachines]}
+  - {name: Qblox, slugs: [qblox]}
+  - {name: QphoX, slugs: [qphox]}
+  - {name: planqc, slugs: [planqc]}
+  - {name: Zurich Instruments, slugs: [zurich-instruments, zhinst]}
+
+# Recurring programs without a feed. Each is always listed on the tracker. Its page is
+# checked daily and flagged "page updated" when the application details change.
+#   deadlines: yearly deadlines as MM-DD (the next one is shown and counted down)
+watch:
+  - name: OIST Research Internship (Japan)
+    url: https://www.oist.jp/admissions/research-internship/apply-research-internship
+    type: internship
+    country: Japan
+    deadlines: ["04-15", "10-15"]
+    window: "Two rounds a year: apply by 15 April (autumn internship) or 15 October (spring internship)."
+    stipend: "¥2,400 per working day, return flight and housing"
+    eligibility: "Last two years of a bachelor's, any year of a master's, or bachelor's/master's graduates."
+    about: "Paid visiting research internship in an OIST lab in Okinawa."
+  - name: QOSF Quantum Computing Mentorship
+    url: https://qosf.org/qc_mentorship/
+    type: program
+    remote: true
+    window: "Cohorts open a few times a year; check the page."
+    about: "Free remote mentorship: a 3-month project with a quantum researcher. A good way to build a first QEC project before PhD applications."
+  - name: Unitary Foundation microgrants
+    url: https://unitary.foundation/grants/
+    type: grant
+    remote: true
+    window: "Rolling applications."
+    about: "Small grants for open-source quantum projects, e.g. a QEC decoder or simulation tool."
+  - name: Swiss Government Excellence Scholarships
+    url: https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html
+    type: grant
+    country: Switzerland
+    window: "Deadlines are set per country, usually in the autumn before the academic year. Check the India factsheet."
+    about: "Funding for foreign researchers to do a PhD or research stay at a Swiss university."
+  - name: IMPRS for Quantum Science and Technology (Munich)
+    url: https://www.imprs-quantum.mpg.de/
+    type: phd
+    country: Germany
+    window: "Yearly call for PhD applications; check the page."
+    about: "Max Planck graduate school in quantum science and technology (MPQ, LMU, TUM)."
+  - name: QuTech job opportunities (Delft)
+    url: https://qutech.nl/job-opportunities/
+    type: phd
+    country: Netherlands
+    qec: true
+    window: "Positions posted year-round."
+    about: "QuTech (TU Delft & TNO) hosts several QEC theory and experiment groups."
+  - name: IEEE Quantum Week (QCE)
+    url: https://qce.quantum.ieee.org/
+    type: event
+    window: "Calls for papers, workshops and tutorials usually close in spring."
+    about: "Large quantum computing conference with QEC tracks and workshops."

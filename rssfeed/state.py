@@ -2,6 +2,7 @@
 
 state/seen.json        item id -> date it was first shown (so nothing repeats)
 state/summaries.json   cached summaries (so a same-day re-run is free)
+state/opportunities.json  the QEC opportunities tracker
 editions/DATE.json     the permanent record of each day's edition
 """
 
@@ -42,6 +43,13 @@ class Store:
 
     def save_summaries(self, data: dict) -> None:
         self._write(self.state_dir / "summaries.json", data)
+
+    # --- opportunities tracker ---
+    def load_opportunities(self) -> dict:
+        return self._read(self.state_dir / "opportunities.json", {})
+
+    def save_opportunities(self, data: dict) -> None:
+        self._write(self.state_dir / "opportunities.json", data)
 
     # --- editions ---
     def edition_path(self, day: str) -> Path:
