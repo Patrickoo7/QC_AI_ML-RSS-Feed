@@ -40,10 +40,12 @@ TYPE_KEYWORDS = [
                "call for papers", "call for abstracts", "call for talks", "CFP", "seminar series", "hackathon"]),
     ("grant", ["grant", "microgrant", "funding call", "call for proposals", "prize", "challenge", "award",
                "scholarship"]),
-    ("phd", ["PhD", "Ph.D", "doctoral", "doctorate", "doctoral candidate", "promovendus"]),
+    # Internship before PhD: "PhD Research Internship" is an internship for PhD students.
     ("internship", ["intern", "internship", "summer research", "visiting student", "student researcher",
-                    "research student", "working student", "werkstudent", "master thesis", "master's thesis"]),
-    ("academic", ["postdoc", "post-doc", "postdoctoral", "research fellow", "research associate", "faculty",
+                    "research student", "working student", "werkstudent", "master thesis", "master's thesis",
+                    "industrial placement"]),
+    ("phd", ["PhD", "Ph.D", "doctoral", "doctorate", "doctoral candidate", "promovendus"]),
+    ("academic", ["postdoc", "post-doc", "post doc", "postdoctoral", "research fellow", "research associate", "faculty",
                   "professor", "lecturer", "tenure"]),
 ]
 
@@ -52,10 +54,33 @@ ROLE_KEYWORDS = Keywords(["intern", "internship", "PhD", "student", "research sc
                           "theory", "decoder", "decoding", "quantum software", "quantum algorithm", "algorithms",
                           "researcher", "fellow", "fault tolerance", "fault-tolerant"])
 
-OPPORTUNITY_NEWS = Keywords(["hiring", "PhD position", "PhD positions", "internship", "fellowship", "call for",
-                             "applications open", "apply now", "summer school", "winter school", "challenge",
-                             "prize", "grant", "microgrant", "scholarship", "doctoral network", "vacancy",
-                             "vacancies", "job opening", "recruiting"])
+# Titles that are never research roles, whatever else they mention.
+NON_RESEARCH = Keywords(["marketing", "sales", "finance", "financial", "accounting", "accountant", "procurement",
+                         "supply chain", "purchasing", "acheteur", "buyer", "recruiter", "recruiting", "talent",
+                         "HR", "human resources", "people partner", "office", "workplace", "legal", "counsel",
+                         "compliance", "export control", "business development", "partnership", "partnerships",
+                         "community manager", "communication", "communications", "technician", "operations",
+                         "project manager", "programme manager", "program manager", "product manager",
+                         "resume submission", "executive", "assistant", "administrative", "facilities",
+                         "security", "veiligheidskundige", "secretary", "receptionist", "logistics"])
+
+# Kinds of internship that count as research internships for the "For me" tab.
+RESEARCH_INTERNSHIP = Keywords(["research", "researcher", "quantum", "error correction", "QEC", "algorithm",
+                                "algorithms", "theory", "theoretical", "physics", "physicist", "compilation",
+                                "architecture", "decoder", "decoding", "resource estimation", "simulation", "PhD"])
+
+# What makes a PhD "close to QEC" for the target-country rule.
+QC_CLOSE = Keywords(["quantum computing", "quantum computer", "quantum computation", "qubit", "quantum information",
+                     "quantum error", "error correction", "fault-tolerant", "fault tolerance", "quantum algorithm",
+                     "quantum software", "quantum control", "quantum network", "quantum networks", "quantum circuit",
+                     "quantum hardware", "quantum architecture", "superconducting", "spin qubit", "trapped ion",
+                     "neutral atom", "photonic quantum", "quantum codes", "decoder", "QEC"])
+
+# News titles that announce an open opportunity (not just a company receiving a grant).
+OPPORTUNITY_NEWS = Keywords(["PhD position", "PhD positions", "PhD student", "PhD students", "doctoral",
+                             "internship", "fellowship", "call for", "applications open", "now accepting",
+                             "apply", "summer school", "winter school", "scholarship", "vacancy", "vacancies",
+                             "job opening", "hiring", "recruiting", "microgrant"])
 
 PAID = re.compile(r"stipend|salary|salaries|fully[- ]funded|funded position|allowance|paid internship|"
                   r"compensation|remuneration|\bCHF\b|€|\$\d|£\d|¥|per month|per annum|TV-L|E13", re.IGNORECASE)
@@ -131,6 +156,7 @@ class Opportunity:
     updated: str = ""           # date a watched program page last changed
     window: str = ""            # human description of the usual application window
     announced: str = ""         # date of the daily edition that first listed it
+    ai: bool = False            # summary/eligibility came from the AI model
     text: str = field(default="", repr=False)   # not stored
 
     def to_dict(self) -> dict:
@@ -173,13 +199,14 @@ _TYPE_MATCHERS = [(t, Keywords(words)) for t, words in TYPE_KEYWORDS]
 
 
 def detect_type(title: str, text: str = "") -> str:
+    """From the title only: job ads mention "PhD" in their requirements all the time."""
     for t, kw in _TYPE_MATCHERS:
         if kw.matches(title):
             return t
-    for t, kw in _TYPE_MATCHERS:
-        if t in ("phd", "internship", "academic") and kw.count(text) >= 2:
-            return t
     return "job"
+
+
+_LEADING_DATE = re.compile(rf"^(?:{_MON}\.?\s+\d{{1,2}},?\s+\d{{4}}|\d{{1,2}}\s+{_MON}\.?\s+\d{{4}})\s*[-–:|]?\s*", re.I)
 
 
 _COUNTRY_RES = [(country, re.compile(r"(?<!\w)(?:" + "|".join(re.escape(n.strip()) for n in needles) + r")(?!\w)"))
@@ -243,9 +270,14 @@ def is_qec(qec: Section, title: str, text: str) -> bool:
 
 
 def build(title: str, link: str, source: str, text: str, today: str, config: Config, opp: OpportunityConfig,
-          location: str = "", remote: bool = False, kind: str = "") -> Opportunity | None:
-    title = re.sub(r"\s+", " ", title).strip()
-    body = f"{location} {text}"
+          location: str = "", remote: bool = False, kind: str = "", country: str = "",
+          qec_from_text: bool = True) -> Opportunity | None:
+    """One opportunity, or None if it's unpaid.
+
+    qec_from_text=False judges QEC relevance on the title alone: company job ads
+    carry boilerplate about the company's error-corrected qubits.
+    """
+    title = _LEADING_DATE.sub("", re.sub(r"\s+", " ", title).strip())  # some boards prefix the posting date
     if UNPAID.search(f"{title} {text}"):
         return None
     return Opportunity(
@@ -256,14 +288,35 @@ def build(title: str, link: str, source: str, text: str, today: str, config: Con
         type=kind or detect_type(title, text),
         first_seen=today,
         last_seen=today,
-        qec=is_qec(config.section("qec"), title, text),
-        country=detect_country(location, title, text),
+        qec=is_qec(config.section("qec"), title, text if qec_from_text else ""),
+        country=detect_country(location, title) or country or detect_country(text),
         remote=remote or bool(REMOTE.search(location)),
         paid=bool(PAID.search(f"{title} {text}")),
         deadline=detect_deadline(text, date.fromisoformat(today)),
         summary=truncate(text, 280) if text else "",
         text=text,
     )
+
+
+def for_me(o: Opportunity, target_countries) -> str:
+    """Why an opportunity is relevant to the user, or "" if it isn't.
+
+    PhDs: QEC anywhere, or close-to-QEC in a target country. Research internships
+    anywhere. QEC roles and events. Everything on the curated watchlist.
+    """
+    if o.program:
+        return "On your watchlist"
+    if o.type == "phd":
+        if o.qec:
+            return "QEC PhD"
+        if o.country in set(target_countries) and QC_CLOSE.matches(o.title):
+            return f"PhD in {o.country}"
+        return ""
+    if o.type == "internship":
+        return "Research internship" if RESEARCH_INTERNSHIP.matches(o.title) else ""
+    if o.qec and o.type in ("job", "event", "grant"):
+        return {"job": "QEC role", "event": "QEC event", "grant": "QEC grant"}[o.type]
+    return ""
 
 
 # --- collection ---------------------------------------------------------------
@@ -303,13 +356,16 @@ def collect(config: Config, opp: OpportunityConfig, known_boards: dict[str, str]
         status.board, status.entries = board, len(jobs)
         out = []
         for j in jobs:
-            # Company boards list every role; keep QEC ones and research/student roles.
-            if not (qec.matches(j["title"], j["text"]) or ROLE_KEYWORDS.matches(j["title"])):
+            # Company boards list every role; keep QEC and research/student roles, judged on the title.
+            if NON_RESEARCH.matches(j["title"]):
+                continue
+            if not (qec.matches(j["title"], "") or ROLE_KEYWORDS.matches(j["title"])):
                 continue
             o = build(j["title"], j["link"], c["name"], j["text"], today, config, opp,
-                      location=j.get("location", ""), remote=j.get("remote", False))
+                      location=j.get("location", ""), remote=j.get("remote", False), qec_from_text=False)
             if o:
                 o.title = f"{o.title} — {c['name']}"
+                o.summary = ""  # job ads open with company boilerplate; the AI summary (if any) replaces this
                 out.append(o)
         return status, out, board
 
@@ -325,9 +381,10 @@ def collect(config: Config, opp: OpportunityConfig, known_boards: dict[str, str]
         out = []
         for j in links:
             # Listing pages: keep quantum-related postings (all of them on quantum-only boards).
-            if not (b.get("all_quantum") or _quantum(config, j["title"], "")):
+            if not (b.get("all_quantum") or _quantum(config, j["title"], "")) or NON_RESEARCH.matches(j["title"]):
                 continue
-            o = build(j["title"], j["link"], b["name"], "", today, config, opp, kind=b.get("type", ""))
+            o = build(j["title"], j["link"], b["name"], "", today, config, opp, kind=b.get("type", ""),
+                      country=b.get("country", ""))
             if o:
                 out.append(o)
         log.info("%-40s %3d links, %d kept", b["name"], len(links), len(out))
@@ -368,7 +425,7 @@ def from_news(items: list[Item], config: Config, opp: OpportunityConfig, today: 
     for item in items:
         if item.kind == "paper" or item.topic != "quantum":
             continue
-        if not OPPORTUNITY_NEWS.matches(f"{item.title} {item.text}"):
+        if not OPPORTUNITY_NEWS.matches(item.title):
             continue
         o = build(item.title, item.link, item.sources[0], item.text or item.excerpt, today, config, opp)
         if o:
@@ -413,11 +470,15 @@ class Tracker:
             key = o.id if o.id in self.items else by_title.get(title_key(o.title), o.id)
             existing = self.items.get(key)
             if existing:
+                # Re-seen: take today's classification (rules may have improved), keep
+                # what only an earlier run knew (an AI-found deadline or summary).
                 existing.last_seen = today
-                existing.qec = existing.qec or o.qec
-                existing.deadline = existing.deadline or o.deadline
-                existing.country = existing.country or o.country
-                existing.paid = existing.paid or o.paid
+                existing.title, existing.type, existing.qec = o.title, o.type, o.qec
+                existing.country = o.country or existing.country
+                existing.paid = o.paid or existing.paid
+                existing.deadline = o.deadline or existing.deadline
+                if not existing.ai:
+                    existing.summary = o.summary
             else:
                 self.items[o.id] = o
                 by_title[title_key(o.title)] = o.id
@@ -447,16 +508,40 @@ class Tracker:
                     del self.items[key]
                 continue
             gone = o.source in ok_sources and o.last_seen != today
-            expired = (o.deadline and o.deadline < today) or (not o.deadline and o.first_seen < cutoff)
+            # Undated postings stay while their source keeps listing them; ones nobody has
+            # re-listed for expiry_days (news items, boards that keep failing) drop off.
+            expired = (o.deadline and o.deadline < today) or (not o.deadline and o.last_seen < cutoff)
             if gone or expired:
                 del self.items[key]
+
+    def prune(self, config: Config, opp: OpportunityConfig) -> int:
+        """Drop stored items that today's rules would no longer collect."""
+        sources = {c["name"] for c in opp.companies} | {b["name"] for b in opp.boards}
+        news = {s.name for s in config.sources}
+        companies = {c["name"] for c in opp.companies}
+
+        def valid(o: Opportunity) -> bool:
+            if o.program:
+                return True
+            title = o.title.rsplit(" — ", 1)[0] if o.source in companies else o.title
+            if NON_RESEARCH.matches(title):
+                return False
+            if o.source in sources:
+                return True
+            return o.source in news and OPPORTUNITY_NEWS.matches(title)
+
+        stale = [k for k, o in self.items.items() if not valid(o)]
+        for k in stale:
+            del self.items[k]
+        return len(stale)
 
     def announce(self, day: str, target_countries: list[str]) -> list[Opportunity]:
         """Opportunities not yet in any edition (or whose program page changed since), marked as announced."""
         fresh = [o for o in self.items.values() if not o.announced or (o.updated and o.updated > o.announced)]
         for o in fresh:
             o.announced = day
-        return rank(fresh, target_countries)
+        ranked = rank(fresh, target_countries)
+        return [o for o in ranked if for_me(o, target_countries)] + [o for o in ranked if not for_me(o, target_countries)]
 
     def open_items(self, target_countries: list[str]) -> list[Opportunity]:
         return rank(list(self.items.values()), target_countries)
@@ -532,5 +617,6 @@ def enrich(items: list[Opportunity], settings, token: str | None, today: str, ma
             if r.get("paid") is True:
                 o.paid = True
             o.eligibility = str(r.get("eligibility") or "").strip()
+            o.ai = True
             done += 1
     return done
