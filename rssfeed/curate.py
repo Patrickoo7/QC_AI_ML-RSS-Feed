@@ -71,11 +71,11 @@ def classify(item: Item, config: Config) -> str:
     """
     hints = {s.name: s.section for s in config.sources if s.section}
     hinted = {hints[n] for n in item.sources if n in hints}
-    text = f"{item.title} {item.text or item.excerpt}"
+    body = item.text or item.excerpt
     for section in config.sections:
         if not _fits(section, item):
             continue
-        if section.id in hinted or not section.keywords or section.keywords.matches(text):
+        if section.id in hinted or not section.keywords or section.matches(item.title, body):
             return section.id
     return ""
 
