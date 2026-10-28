@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 from datetime import datetime, timezone
 
+from . import opportunities as opps
 from .config import load_config
 from .curate import build_edition
 from .fetch import fetch_all
@@ -18,9 +20,31 @@ from .summarize import SummaryCache, summarize
 log = logging.getLogger("rssfeed")
 
 
+def update_opportunities(args, config, store: Store, items, today: str):
+    """Fetch opportunity sources and update the tracker. Runs on every build."""
+    opp_cfg = opps.load_opportunity_config(args.opportunities)
+    if not opp_cfg:
+        return None, None, []
+    tracker = opps.Tracker(store.load_opportunities())
+    postings, boards, statuses, pages = opps.collect(config, opp_cfg, tracker.boards, today)
+    postings += opps.from_news(items, config, opp_cfg, today)
+
+    new = [o for o in postings if o.id not in tracker.items]
+    token = os.environ.get("GITHUB_TOKEN", "")
+    if new and token and config.summaries.enabled and not args.no_ai:
+        done = opps.enrich(new, config.summaries, token, today)
+        log.info("opportunities: %d/%d new postings enriched", done, len(new))
+
+    tracker.boards.update(boards)
+    ok_sources = {s.name for s in statuses if not s.error and s.kind != "watch"}
+    tracker.update(postings, opps.watched_programs(opp_cfg, config, today), ok_sources, pages, opp_cfg, today)
+    return tracker, opp_cfg, statuses
+
+
 def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the daily quantum computing + AI briefing.")
     parser.add_argument("--config", default="feeds.yaml", help="path to feeds.yaml")
+    parser.add_argument("--opportunities", default="opportunities.yaml", help="path to opportunities.yaml")
     parser.add_argument("--root", default=".", help="where state/ and editions/ live")
     parser.add_argument("--out", default="public", help="output directory for the site")
     parser.add_argument("--dry-run", action="store_true", help="build the site but don't save state or the edition")
@@ -39,23 +63,39 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
 
     results = fetch_all(config.sources, config.settings)
     failed = sum(1 for r in results if r.error)
+    items = collect_items(results, config, now)
+
+    tracker, opp_cfg, opp_statuses = update_opportunities(args, config, store, items, today)
+
+    def finish(code: int) -> int:
+        if tracker and not args.dry_run:
+            store.save_opportunities(tracker.to_dict())
+        write_site(editions, config, results, args.out, now, tracker=tracker, opp_cfg=opp_cfg,
+                   opp_statuses=opp_statuses)
+        return code
 
     if store.has_edition(today) and not args.rebuild_today:
-        print(f"Edition {today} already exists; re-rendering the site only.")
-        write_site(editions, config, results, args.out, now)
-        return 0
+        print(f"Edition {today} already exists; updated the opportunities tracker and re-rendered the site.")
+        return finish(0)
 
     if failed == len(results):
         print("Every source failed to fetch; not building an edition.", file=sys.stderr)
-        write_site(editions, config, results, args.out, now)
-        return 1
+        return finish(1)
 
     seen = store.load_seen()
     if args.rebuild_today:
         seen = {k: v for k, v in seen.items() if v != today}
 
-    items = collect_items(results, config, now)
     edition = build_edition(items, set(seen), config, now)
+
+    if tracker:
+        if args.rebuild_today:
+            for o in tracker.items.values():
+                if o.announced == today:
+                    o.announced = ""
+        fresh = tracker.announce(today, opp_cfg.target_countries)
+        edition.opportunities = [o.to_dict() for o in fresh[: opp_cfg.max_in_edition]]
+        edition.opportunities_more = max(0, len(fresh) - opp_cfg.max_in_edition)
 
     cache = SummaryCache(store.load_summaries())
     picked = edition.picked()
@@ -75,15 +115,14 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
         store.save_summaries(cache.data)
         store.save_edition(edition)
 
-    write_site(editions, config, results, args.out, now)
-
     more = len(edition.all_items()) - len(picked)
     print(
         f"Edition {today}: {len(picked)} picks ({summarised} with AI summaries), {more} more, "
         f"{edition.hidden} skipped · {len(results) - failed}/{len(results)} sources"
+        + (f" · {len(tracker.items)} open opportunities, {len(edition.opportunities)} new in edition" if tracker else "")
         + (" · dry run, nothing saved" if args.dry_run else "")
     )
-    return 0
+    return finish(0)
 
 
 if __name__ == "__main__":
