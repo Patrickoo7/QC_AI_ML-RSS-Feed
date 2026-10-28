@@ -14,6 +14,7 @@ settings:
 #   all_quantum:   true when every posting on the page is quantum-related (otherwise
 #                  the title must mention quantum)
 #   type:          force a type (phd / internship / academic / job / event / grant)
+#   country:       country to assume when a posting doesn't name one
 boards:
   - name: EURAXESS — quantum error correction
     url: https://euraxess.ec.europa.eu/jobs/search?keywords=quantum%20error%20correction
@@ -26,17 +27,14 @@ boards:
   - name: AcademicTransfer (Netherlands)
     url: https://www.academictransfer.com/en/jobs/?q=quantum
     href_contains: /jobs/
+    country: Netherlands
   - name: TU Delft careers
     url: https://careers.tudelft.nl/search/?q=quantum
     href_contains: /job/
-    all_quantum: true
+    country: Netherlands
   - name: Quantiki positions
     url: https://quantiki.org/positions
     href_contains: /position/
-    all_quantum: true
-  - name: AcademicJobsOnline — quantum computing
-    url: https://academicjobsonline.org/ajo/QC
-    href_contains: /ajo/jobs/
     all_quantum: true
   - name: Quantum Flagship jobs
     url: https://qt.eu/jobs-quantum-technologies/

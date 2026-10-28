@@ -206,9 +206,9 @@ def test_tracker_lifecycle(monkeypatch, config, opp_cfg):
     assert titles["OIST Research Internship (Japan)"].updated == TOMORROW
     assert titles["Quantum Error Correction Research Scientist — QECorp"].first_seen == TODAY
 
-    # Expiry: past deadlines and stale undated postings drop off.
+    # Expiry: undated postings that nobody has re-listed for expiry_days drop off.
     phd_key = next(k for k, o in tracker.items.items() if o.type == "phd")
-    tracker.items[phd_key].first_seen = "2026-08-01"
+    tracker.items[phd_key].last_seen = "2026-08-01"
     patch_sources(monkeypatch, jobs=DAY1_JOBS[:2], board_ok=False, fingerprint="B")
     update(config, opp_cfg, tracker, TOMORROW)
     assert all(o.type != "phd" for o in tracker.items.values())
@@ -279,9 +279,16 @@ def test_site_with_opportunities(tmp_path, monkeypatch):
     index = (out / "index.html").read_text()
     assert 'id="opportunities"' in index and "+ 1 more on the tracker" in index
     tracker = (out / "opportunities.html").read_text()
-    assert "Road to a January 2028 PhD" in tracker and "April 2027 – October 2027" in tracker
     assert tracker.count('class="card opp"') == 4 and "{{" not in tracker
-    assert 'href="opportunities.html">Opportunities' in tracker
+    assert 'href="opportunities.html">Opportunities' in tracker and 'href="for-me.html">For me' in tracker
+    mine = (out / "for-me.html").read_text()
+    assert "Road to a January 2028 PhD" in mine and "April 2027 – October 2027" in mine
+    # All four fit: QEC research job, ETH QEC PhD, quantum internship, OIST watchlist entry.
+    assert mine.count('class="card opp"') == 4
+    for heading in ("PhD positions (1)", "Research internships (1)", "QEC roles (1)", "Programs, scholarships &amp; events (1)"):
+        assert heading in mine
+    assert "For you · QEC PhD" in mine and "{{" not in mine
+    assert len(ET.parse(out / "for-me.xml").getroot().findall("./channel/item")) == 4
     feed = ET.parse(out / "opportunities.xml").getroot()
     assert len(feed.findall("./channel/item")) == 4
     assert "QEC opportunities" in ET.parse(out / "feed.xml").getroot().find("./channel/item/description").text
@@ -303,3 +310,80 @@ def test_dry_run_saves_no_tracker(tmp_path, monkeypatch):
     assert run(tmp_path, NOW, "--dry-run") == 0
     assert not (tmp_path / "state").exists()
     assert (tmp_path / "public" / "opportunities.html").exists()
+
+
+def make(title, type_="job", qec=False, country="", program=False):
+    return opps.Opportunity(id=title, title=title, link="https://x/" + title, source="S", type=type_,
+                            first_seen=TODAY, last_seen=TODAY, qec=qec, country=country, program=program)
+
+
+def test_for_me():
+    targets = ["Netherlands", "Switzerland"]
+    assert opps.for_me(make("PhD on cat-qubit codes", "phd", qec=True, country="France"), targets) == "QEC PhD"
+    assert opps.for_me(make("PhD Position on Quantum Control", "phd", country="Netherlands"), targets) == "PhD in Netherlands"
+    assert opps.for_me(make("PhD Position on Dipolar Quantum Gases", "phd", country="Netherlands"), targets) == ""
+    assert opps.for_me(make("PhD Position on Quantum Control", "phd", country="Poland"), targets) == ""
+    assert opps.for_me(make("Quantum Compilation Intern", "internship"), targets) == "Research internship"
+    assert opps.for_me(make("Mechanical Engineering Intern", "internship"), targets) == ""
+    assert opps.for_me(make("Senior QEC Researcher", qec=True), targets) == "QEC role"
+    assert opps.for_me(make("Quantum Sensing Scientist"), targets) == ""
+    assert opps.for_me(make("Postdoc in QEC", "academic", qec=True), targets) == ""
+    assert opps.for_me(make("OIST internship", "internship", program=True), targets) == "On your watchlist"
+
+
+def test_company_noise_filtered(monkeypatch, config, opp_cfg):
+    boilerplate = "We build error-corrected cat qubits for fault-tolerant quantum computing with our software."
+    jobs = [
+        {"title": "Office Manager", "link": "https://j/1", "location": "Paris", "text": boilerplate},
+        {"title": "Export Control Intern", "link": "https://j/2", "location": "Paris", "text": boilerplate},
+        {"title": "Quantum Compilation Intern", "link": "https://j/3", "location": "Paris", "text": boilerplate},
+        {"title": "Senior Research Scientist, Quantum Error Correction", "link": "https://j/4",
+         "location": "Berlin", "text": "Our software team..."},
+        {"title": "Senior QEC Researcher", "link": "https://j/5", "location": "Delft", "text": ""},
+    ]
+    patch_sources(monkeypatch, jobs=jobs)
+    postings, *_ = opps.collect(config, opp_cfg, {}, TODAY)
+    found = {o.title.split(" — ")[0]: o for o in postings if o.source == "QECorp"}
+    assert set(found) == {"Quantum Compilation Intern", "Senior Research Scientist, Quantum Error Correction",
+                          "Senior QEC Researcher"}
+    assert found["Quantum Compilation Intern"].qec is False          # company boilerplate doesn't count
+    assert found["Senior Research Scientist, Quantum Error Correction"].qec is True   # "software" in text doesn't veto
+    assert found["Senior QEC Researcher"].qec is True
+    assert found["Quantum Compilation Intern"].summary == ""            # no company boilerplate as summary
+
+
+def test_board_titles_cleaned(config, opp_cfg):
+    o = opps.build("October 15, 2026 PhD Positions in Theoretical Quantum Physics", "https://b/1", "Board", "",
+                   TODAY, config, opp_cfg, country="Netherlands")
+    assert o.title == "PhD Positions in Theoretical Quantum Physics" and o.type == "phd" and o.country == "Netherlands"
+
+
+def test_news_needs_opportunity_title(config, opp_cfg):
+    grant_news = Item(id="g", title="Startup wins state grant for photon source", link="https://g.example",
+                      kind="news", topic="quantum", published=NOW, text="Apply the funds to scale the quantum chip.",
+                      sources=["Quantum News"])
+    assert opps.from_news([grant_news], config, opp_cfg, TODAY) == []
+
+
+def test_prune_and_refresh(monkeypatch, config, opp_cfg):
+    tracker = opps.Tracker()
+    stale = {
+        "Office Manager — QECorp": dict(source="QECorp"),
+        "Diamond defects confirm old theory": dict(source="Quantum News"),
+        "FULLPROFESSOR": dict(source="AcademicJobsOnline — quantum computing"),
+        "QuTech opens PhD positions in QEC": dict(source="Quantum News"),
+    }
+    for title, extra in stale.items():
+        o = make(title)
+        o.source = extra["source"]
+        tracker.items[o.id] = o
+    assert tracker.prune(config, opp_cfg) == 3
+    assert list(tracker.items) == ["QuTech opens PhD positions in QEC"]
+
+    # A stored posting tagged QEC by old rules gets today's classification when re-seen.
+    patch_sources(monkeypatch)
+    update(config, opp_cfg, tracker, TODAY)
+    key = next(k for k, o in tracker.items.items() if o.title.startswith("Quantum Hardware Intern"))
+    tracker.items[key].qec, tracker.items[key].summary = True, "Old boilerplate"
+    update(config, opp_cfg, tracker, TOMORROW)
+    assert tracker.items[key].qec is False and tracker.items[key].summary == ""

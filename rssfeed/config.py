@@ -52,8 +52,12 @@ class Section:
     exclude_keywords: Keywords = field(default_factory=lambda: Keywords([]))
 
     def matches(self, title: str, body: str) -> bool:
-        """Keyword match: a hit in the title always counts, otherwise the body needs min_hits."""
-        if self.exclude_keywords.matches(f"{title} {body}"):
+        """Keyword match: a hit in the title always counts, otherwise the body needs min_hits.
+
+        Exclusions look at the title only: boilerplate in a long description
+        (e.g. a job ad mentioning "software") shouldn't veto a clear title.
+        """
+        if self.exclude_keywords.matches(title):
             return False
         return self.keywords.matches(title) or self.keywords.count(body) >= self.min_hits
 
