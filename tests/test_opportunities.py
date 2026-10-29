@@ -189,7 +189,7 @@ def test_tracker_lifecycle(monkeypatch, config, opp_cfg):
     assert (phd.type, phd.country, phd.qec) == ("phd", "Switzerland", True)
     oist = titles["OIST Research Internship (Japan)"]
     assert oist.program and oist.deadline == "2027-04-15" and not oist.updated
-    assert tracker.boards == {"QECorp": "greenhouse:qecorp"}
+    assert tracker.boards == {"QECorp": "greenhouse:qecorp", "DownCorp": f"none:{TODAY}"}
     assert {s.name: bool(s.error) for s in statuses}["DownCorp"] is True
 
     # Ranking: dated items first, soonest deadline first.
@@ -236,19 +236,33 @@ def test_from_news(config, opp_cfg):
     assert len(found) == 1 and found[0].type == "phd" and found[0].deadline == "2026-11-30"
 
 
-def test_enrich(monkeypatch, config, opp_cfg):
-    import rssfeed.summarize as summ
+def test_enrich(config, opp_cfg):
+    from rssfeed.summarize import NoProviderAvailable
     o = opps.build("Quantum Intern", "https://x/1", "QECorp", "A long posting text.", TODAY, config, opp_cfg)
 
-    def fake_chat(system, user, settings, token, timeout=60):
-        assert user["items"][0]["title"] == "Quantum Intern"
-        return {"items": [{"id": "0", "summary": "A paid summer internship.", "deadline": "2027-01-10",
-                           "country": "Canada", "paid": True, "eligibility": "Master's students"}]}
+    class FakeProviders:
+        def __init__(self, replies):
+            self.replies = list(replies)
 
-    monkeypatch.setattr(summ, "chat_json", fake_chat)
-    assert opps.enrich([o], config.summaries, "tok", TODAY) == 1
-    assert (o.summary, o.deadline, o.country, o.paid, o.eligibility) == (
-        "A paid summer internship.", "2027-01-10", "Canada", True, "Master's students")
+        def chat_json(self, system, user, timeout=60):
+            assert user["items"][0]["title"] == "Quantum Intern"
+            r = self.replies.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return r
+
+    good = {"items": [{"id": "0", "summary": "A paid summer internship.", "deadline": "2027-01-10",
+                       "country": "Canada", "paid": True, "eligibility": "Master's students"}]}
+    assert opps.enrich([o], FakeProviders([good]), TODAY) == 1
+    assert (o.summary, o.deadline, o.country, o.paid, o.eligibility, o.ai) == (
+        "A paid summer internship.", "2027-01-10", "Canada", True, "Master's students", True)
+
+    # A bad reply skips that batch; no provider left stops altogether.
+    many = [opps.build(f"Quantum Intern {n}", f"https://x/{n}", "QECorp", "Text.", TODAY, config, opp_cfg)
+            for n in range(15)]
+    for m in many:
+        m.title = "Quantum Intern"
+    assert opps.enrich(many, FakeProviders([ValueError("bad"), NoProviderAvailable("out")]), TODAY) == 0
 
 
 # --- end to end ---
@@ -274,7 +288,7 @@ def test_site_with_opportunities(tmp_path, monkeypatch):
     edition = json.loads((tmp_path / "editions" / f"{TODAY}.json").read_text())
     assert len(edition["opportunities"]) == 3 and edition["opportunities_more"] == 1   # max_in_edition: 3
     state = json.loads((tmp_path / "state" / "opportunities.json").read_text())
-    assert len(state["items"]) == 4 and state["boards"] == {"QECorp": "greenhouse:qecorp"}
+    assert len(state["items"]) == 4 and state["boards"] == {"QECorp": "greenhouse:qecorp", "DownCorp": f"none:{TODAY}"}
 
     index = (out / "index.html").read_text()
     assert 'id="opportunities"' in index and "+ 1 more on the tracker" in index
@@ -387,3 +401,53 @@ def test_prune_and_refresh(monkeypatch, config, opp_cfg):
     tracker.items[key].qec, tracker.items[key].summary = True, "Old boilerplate"
     update(config, opp_cfg, tracker, TOMORROW)
     assert tracker.items[key].qec is False and tracker.items[key].summary == ""
+
+
+def test_missing_board_rechecked_weekly(monkeypatch, config, opp_cfg):
+    searched = []
+
+    def fetch_company(name, slugs, known, settings):
+        searched.append(name)
+        raise LookupError("no job board found")
+
+    patch_sources(monkeypatch)
+    monkeypatch.setattr(opps, "fetch_company", fetch_company)
+    _, boards, statuses, _ = opps.collect(config, opp_cfg, {}, TODAY)
+    assert boards == {"QECorp": f"none:{TODAY}", "DownCorp": f"none:{TODAY}"} and len(searched) == 2
+
+    searched.clear()
+    _, _, statuses, _ = opps.collect(config, opp_cfg, boards, "2026-11-03")       # 6 days later: skipped
+    assert searched == [] and "rechecked weekly" in next(s.error for s in statuses if s.name == "QECorp")
+    opps.collect(config, opp_cfg, boards, "2026-11-04")                          # a week later: searched again
+    assert sorted(searched) == ["DownCorp", "QECorp"]
+
+
+def test_new_platform_adapters(monkeypatch, config):
+    personio_xml = b"""<?xml version="1.0"?><workzag-jobs><position><id>42</id><name>QEC Research Intern</name>
+      <office>Munich</office><jobDescriptions><jobDescription><value>&lt;p&gt;Decoders.&lt;/p&gt;</value>
+      </jobDescription></jobDescriptions></position></workzag-jobs>"""
+
+    class Resp:
+        def __init__(self, data=None, content=b""):
+            self.data, self.content = data, content
+
+        def json(self):
+            return self.data
+
+    def fake_get(url, settings):
+        if "smartrecruiters" in url:
+            return Resp({"content": [{"id": "7", "name": "Quantum Theorist",
+                                      "location": {"city": "Paris", "country": "fr", "remote": False}}]})
+        if "personio" in url:
+            return Resp(content=personio_xml)
+        return Resp([{"name": "PhD Intern", "url": "https://x.breezy.hr/p/1", "location": {"name": "Delft", "is_remote": True}}])
+
+    monkeypatch.setattr(jobboards, "_get", fake_get)
+    s = config.settings
+    assert jobboards._smartrecruiters("acme", s)[0] == {"title": "Quantum Theorist", "location": "Paris, FR",
+                                                       "link": "https://jobs.smartrecruiters.com/acme/7",
+                                                       "remote": False, "text": ""}
+    p = jobboards._personio("acme", s)[0]
+    assert (p["title"], p["link"], p["location"], p["text"]) == (
+        "QEC Research Intern", "https://acme.jobs.personio.de/job/42", "Munich", "Decoders.")
+    assert jobboards._breezy("acme", s)[0]["remote"] is True

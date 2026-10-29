@@ -1,9 +1,12 @@
-"""Plain-language summaries via GitHub Models, with the original abstract as fallback.
+"""Plain-language summaries via OpenAI-compatible chat APIs, with the original abstract as fallback.
 
-GitHub Models is free inside GitHub Actions: the workflow's GITHUB_TOKEN works
-as the API key when the job has `permissions: models: read`. Any failure (no
-token, rate limit, bad response) just leaves an item without a summary, and the
-page shows its original excerpt instead, so the edition always gets published.
+Providers are tried in the order listed under `summaries.providers` (by default
+Google's Gemini API, then OpenRouter's free models). Each provider's API key
+comes from the environment variable it names, which GitHub Actions fills from a
+repository secret. If a request fails on one provider it is retried on the next;
+a provider that rate-limits or rejects its key is skipped for the rest of the
+run. When every provider fails, items keep their original excerpt, so the
+edition always gets published.
 """
 
 from __future__ import annotations
@@ -11,21 +14,22 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
+import time
 
 import requests
 
-from .config import SummarySettings
+from .config import ProviderSettings, SummarySettings
 from .models import Item
 
 log = logging.getLogger(__name__)
-
-ENDPOINT = "https://models.github.ai/inference/chat/completions"
 
 SYSTEM_PROMPT = """\
 You write a daily briefing on quantum computing and AI for a curious, technically \
 literate reader who is not a specialist in every field.
 
-For each item you get its id, title, type (paper, news or blog) and original text. Return JSON:
+For each item you get its id, title, type (paper, news or blog) and original text. Reply with \
+only a JSON object, no other text:
 {"items": [{"id": "<id>", "summary": "...", "why": "..."}]}
 
 - summary: 2-3 short sentences in plain English saying what was done or announced and \
@@ -34,6 +38,122 @@ what the result was. Avoid jargon; if a technical term is unavoidable, explain i
 - Use only facts in the given text. If the text is thin, describe what the item is about \
 from its title without inventing results.
 - Return every id you were given, exactly once."""
+
+# Model ids that aren't plain text-chat models.
+_NOT_CHAT = re.compile(r"preview|exp|tts|image|audio|live|embed|vision|guard|learnlm|aqa|-vl", re.I)
+
+
+class NoProviderAvailable(RuntimeError):
+    """Every provider is missing its key or was given up on during this run."""
+
+
+class Providers:
+    """The configured providers, in order, with per-run state (chosen model, rate pacing, failures)."""
+
+    def __init__(self, settings: SummarySettings):
+        self.settings = settings
+        self.models: dict[str, str] = {}
+        self.last_call: dict[str, float] = {}
+        self.dead: set[str] = set()
+
+    def key(self, p: ProviderSettings) -> str:
+        return os.environ.get(p.api_key_env, "")
+
+    def available(self) -> list[ProviderSettings]:
+        return [p for p in self.settings.providers if p.name not in self.dead and self.key(p)]
+
+    def model(self, p: ProviderSettings, timeout: int = 30) -> str:
+        """p.model, or with model: auto, the best match from the provider's model list."""
+        if p.model != "auto":
+            return p.model
+        if p.name not in self.models:
+            chosen = None
+            try:
+                resp = requests.get(f"{p.base_url.rstrip('/')}/models", timeout=timeout,
+                                    headers={"Authorization": f"Bearer {self.key(p)}"})
+                resp.raise_for_status()
+                ids = [str(m.get("id", "")).removeprefix("models/") for m in resp.json().get("data", [])]
+                chosen = pick_model(ids, p.prefer, p.require)
+            except Exception as exc:
+                log.warning("summaries: %s: couldn't list models (%s)", p.name, exc)
+            self.models[p.name] = chosen or p.fallback_model
+            log.info("summaries: %s: using model %s", p.name, self.models[p.name])
+        return self.models[p.name]
+
+    def chat_json(self, system: str, user: dict, timeout: int = 60) -> dict:
+        """Ask each available provider in turn until one returns a JSON object."""
+        errors = []
+        for p in self.available():
+            try:
+                return self._call(p, system, user, timeout)
+            except requests.HTTPError as exc:
+                status = exc.response.status_code if exc.response is not None else None
+                errors.append(f"{p.name}: {exc}")
+                if status in (401, 403, 429):
+                    self.dead.add(p.name)  # bad key or out of quota: don't keep trying it this run
+            except Exception as exc:
+                errors.append(f"{p.name}: {exc}")
+            log.warning("summaries: %s failed (%s)", p.name, errors[-1])
+        if not self.available():
+            raise NoProviderAvailable("; ".join(errors) or "no provider has an API key")
+        raise ValueError("; ".join(errors))
+
+    def _call(self, p: ProviderSettings, system: str, user: dict, timeout: int) -> dict:
+        wait = p.min_interval_seconds - (time.monotonic() - self.last_call.get(p.name, 0.0))
+        if wait > 0:
+            time.sleep(wait)  # free tiers allow only a few requests per minute
+        model = self.model(p)
+        resp = requests.post(
+            f"{p.base_url.rstrip('/')}/chat/completions",
+            timeout=timeout,
+            allow_redirects=False,  # a redirect would turn the POST into a GET and hide the real error
+            headers={"Authorization": f"Bearer {self.key(p)}", "Content-Type": "application/json"},
+            json={
+                "model": model,
+                "temperature": 0.3,
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": json.dumps(user, ensure_ascii=False)},
+                ],
+            },
+        )
+        self.last_call[p.name] = time.monotonic()
+        if resp.is_redirect:
+            raise ValueError(f"API redirected to {resp.headers.get('Location')!r}; check base_url")
+        resp.raise_for_status()
+        try:
+            content = resp.json()["choices"][0]["message"]["content"] or ""
+        except (ValueError, KeyError, IndexError, TypeError) as exc:
+            raise ValueError(f"unexpected response ({exc}): {resp.text[:300]!r}") from None
+        try:
+            return parse_json_object(content)
+        except ValueError as exc:
+            raise ValueError(f"model reply isn't JSON ({exc}): {content[:300]!r}") from None
+
+
+def pick_model(ids: list[str], prefer: list[str], require: str = "") -> str | None:
+    """The newest chat model whose id contains `require` and the first matching preference."""
+    candidates = [i for i in ids if require in i and not _NOT_CHAT.search(i)]
+
+    def version(model_id: str) -> tuple[int, ...]:
+        return tuple(int(n) for n in re.findall(r"\d+", model_id))
+
+    for want in prefer:
+        matches = [i for i in candidates if want in i]
+        if matches:
+            return max(matches, key=lambda i: (version(i), -len(i)))
+    return None
+
+
+def parse_json_object(text: str) -> dict:
+    """Parse the model's JSON reply, tolerating markdown fences or text around it."""
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError("no JSON object found")
+    data = json.loads(text[start : end + 1])
+    if not isinstance(data, dict):
+        raise ValueError("reply is not a JSON object")
+    return data
 
 
 class SummaryCache:
@@ -55,56 +175,13 @@ class SummaryCache:
         self.data = {k: v for k, v in self.data.items() if k in keep_ids}
 
 
-def chat_json(system: str, user: dict, settings: SummarySettings, token: str, timeout: int = 60) -> dict:
-    """One GitHub Models chat call that must answer with a JSON object."""
-    resp = requests.post(
-        ENDPOINT,
-        timeout=timeout,
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-            "Content-Type": "application/json",
-        },
-        json={
-            "model": settings.model,
-            "temperature": 0.3,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": json.dumps(user, ensure_ascii=False)},
-            ],
-        },
-    )
-    resp.raise_for_status()
-    try:
-        content = resp.json()["choices"][0]["message"]["content"] or ""
-    except (ValueError, KeyError, IndexError, TypeError) as exc:
-        raise ValueError(f"unexpected response ({exc}): {resp.text[:300]!r}") from None
-    try:
-        return parse_json_object(content)
-    except ValueError as exc:
-        raise ValueError(f"model reply isn't JSON ({exc}): {content[:300]!r}") from None
-
-
-def _request(batch: list[Item], settings: SummarySettings, token: str, timeout: int) -> dict[str, dict]:
+def _request(batch: list[Item], providers: Providers, timeout: int) -> dict[str, dict]:
     payload_items = [
         {"id": str(n), "title": i.title, "type": i.kind, "text": i.text or i.excerpt}
         for n, i in enumerate(batch)
     ]
-    results = chat_json(SYSTEM_PROMPT, {"items": payload_items}, settings, token, timeout).get("items", [])
+    results = providers.chat_json(SYSTEM_PROMPT, {"items": payload_items}, timeout).get("items", [])
     return {str(r["id"]): r for r in results if isinstance(r, dict) and r.get("summary")}
-
-
-def parse_json_object(text: str) -> dict:
-    """Parse the model's JSON reply, tolerating markdown fences or text around it."""
-    start, end = text.find("{"), text.rfind("}")
-    if start < 0 or end < start:
-        raise ValueError("no JSON object found")
-    data = json.loads(text[start : end + 1])
-    if not isinstance(data, dict):
-        raise ValueError("reply is not a JSON object")
-    return data
 
 
 def summarize(
@@ -112,19 +189,18 @@ def summarize(
     settings: SummarySettings,
     cache: SummaryCache,
     date: str,
-    token: str | None = None,
+    providers: Providers | None = None,
     timeout: int = 60,
 ) -> int:
     """Fill in item.summary / item.why where possible. Returns how many got summaries."""
     pending = [i for i in items if not cache.apply(i)]
     done = len(items) - len(pending)
-    token = token if token is not None else os.environ.get("GITHUB_TOKEN", "")
-    if not pending:
+    providers = providers or Providers(settings)
+    if not pending or not settings.enabled:
         return done
-    if not settings.enabled:
-        return done
-    if not token:
-        log.warning("summaries: no GITHUB_TOKEN, using original excerpts for %d items", len(pending))
+    if not providers.available():
+        names = ", ".join(f"${p.api_key_env}" for p in settings.providers)
+        log.warning("summaries: no API key set (%s), using original excerpts for %d items", names, len(pending))
         return done
 
     requests_made = 0
@@ -135,14 +211,12 @@ def summarize(
         batch = pending[start : start + settings.batch_size]
         requests_made += 1
         try:
-            results = _request(batch, settings, token, timeout)
-        except requests.HTTPError as exc:
-            log.warning("summaries: request failed (%s)", exc)
-            if exc.response is not None and exc.response.status_code in (401, 403, 429):
-                break  # no access or rate-limited: further requests won't succeed either
-            continue
+            results = _request(batch, providers, timeout)
+        except NoProviderAvailable as exc:
+            log.warning("summaries: giving up, no provider left (%s)", exc)
+            break
         except Exception as exc:
-            log.warning("summaries: request failed (%s)", exc)
+            log.warning("summaries: request failed on every provider (%s)", exc)
             continue
         for n, item in enumerate(batch):
             result = results.get(str(n))

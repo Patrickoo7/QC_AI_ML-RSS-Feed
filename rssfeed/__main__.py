@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import logging
-import os
 import sys
 from datetime import datetime, timezone
 
@@ -15,12 +14,12 @@ from .fetch import fetch_all
 from .process import collect_items
 from .render import write_site
 from .state import Store
-from .summarize import SummaryCache, summarize
+from .summarize import Providers, SummaryCache, summarize
 
 log = logging.getLogger("rssfeed")
 
 
-def update_opportunities(args, config, store: Store, items, today: str):
+def update_opportunities(args, config, store: Store, items, today: str, providers: Providers):
     """Fetch opportunity sources and update the tracker. Runs on every build."""
     opp_cfg = opps.load_opportunity_config(args.opportunities)
     if not opp_cfg:
@@ -33,9 +32,8 @@ def update_opportunities(args, config, store: Store, items, today: str):
     postings += opps.from_news(items, config, opp_cfg, today)
 
     new = [o for o in postings if o.id not in tracker.items]
-    token = os.environ.get("GITHUB_TOKEN", "")
-    if new and token and config.summaries.enabled and not args.no_ai:
-        done = opps.enrich(new, config.summaries, token, today)
+    if new and providers.available() and config.summaries.enabled and not args.no_ai:
+        done = opps.enrich(new, providers, today)
         log.info("opportunities: %d/%d new postings enriched", done, len(new))
 
     tracker.boards.update(boards)
@@ -68,7 +66,8 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
     failed = sum(1 for r in results if r.error)
     items = collect_items(results, config, now)
 
-    tracker, opp_cfg, opp_statuses = update_opportunities(args, config, store, items, today)
+    providers = Providers(config.summaries)  # shared, so a provider that hits its quota is skipped everywhere
+    tracker, opp_cfg, opp_statuses = update_opportunities(args, config, store, items, today, providers)
 
     def finish(code: int) -> int:
         if tracker and not args.dry_run:
@@ -105,7 +104,8 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
     if args.no_ai:
         summarised = sum(cache.apply(i) for i in picked)
     else:
-        summarised = summarize(picked, config.summaries, cache, today, timeout=config.settings.request_timeout * 2)
+        summarised = summarize(picked, config.summaries, cache, today, providers,
+                               timeout=config.settings.request_timeout * 2)
 
     editions = [edition] + [e for e in editions if e.date != today]
     editions.sort(key=lambda e: e.date, reverse=True)

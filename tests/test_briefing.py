@@ -119,59 +119,122 @@ def test_per_source_cap(config, items):
 
 # --- summaries ---
 
+@pytest.fixture(autouse=True)
+def no_keys(monkeypatch):
+    for key in ("FIRST_KEY", "SECOND_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+
+
+class FakeResp:
+    def __init__(self, status=200, data=None, text="", location=None):
+        self.status_code, self.data, self.text = status, data, text
+        self.is_redirect = location is not None
+        self.headers = {"Location": location} if location else {}
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.HTTPError(str(self.status_code), response=self)
+
+    def json(self):
+        if self.data is None:
+            raise ValueError("Expecting value: line 1 column 1 (char 0)")
+        return self.data
+
+
+def reply(items):
+    return FakeResp(data={"choices": [{"message": {"content": "```json\n" + json.dumps({"items": items}) + "\n```"}}]})
+
+
+class FakeAPI:
+    """Fake HTTP layer: per-provider behaviour for chat calls, and a model list for the first provider."""
+
+    def __init__(self, monkeypatch, first=None, second=None):
+        self.calls = []
+        self.handlers = {"first": first, "second": second}
+        monkeypatch.setattr(summarize_mod.requests, "post", self.post)
+        monkeypatch.setattr(summarize_mod.requests, "get", self.get)
+
+    def get(self, url, **kw):
+        return FakeResp(data={"data": [{"id": m} for m in (
+            "models/gemini-2.5-flash", "models/gemini-2.5-flash-lite", "models/gemini-3.0-flash-lite-preview",
+            "models/text-embedding-004")]})
+
+    def post(self, url, **kw):
+        name = "first" if "first.example" in url else "second"
+        self.calls.append((name, kw["json"]["model"], kw["headers"]["Authorization"]))
+        batch = json.loads(kw["json"]["messages"][1]["content"])["items"]
+        handler = self.handlers[name]
+        return handler(batch) if handler else reply([{"id": b["id"], "summary": f"{name}: {b['title']}", "why": "W"} for b in batch])
+
+
 def test_summarize_success_and_cache(config, items, monkeypatch):
-    calls = []
-
-    def fake_request(batch, settings, token, timeout):
-        calls.append(len(batch))
-        return {str(n): {"id": str(n), "summary": f"Plain {i.title}", "why": "It matters."} for n, i in enumerate(batch)}
-
-    monkeypatch.setattr(summarize_mod, "_request", fake_request)
-    picked = items[:3]
-    cache = SummaryCache()
-    assert summarize(picked, config.summaries, cache, "2026-10-28", token="t") == 3
-    assert calls == [2, 1]                                       # batch_size: 2
-    assert picked[0].summary == f"Plain {picked[0].title}" and picked[0].why == "It matters."
+    monkeypatch.setenv("FIRST_KEY", "k1")
+    api = FakeAPI(monkeypatch)
+    picked, cache = items[:3], SummaryCache()
+    assert summarize(picked, config.summaries, cache, "2026-10-28") == 3
+    # batch_size 2; auto model = newest stable flash-lite (previews and embeddings skipped)
+    assert api.calls == [("first", "gemini-2.5-flash-lite", "Bearer k1")] * 2
+    assert picked[0].summary == f"first: {picked[0].title}" and picked[0].why == "W"
 
     for i in picked:
         i.summary = i.why = ""
-    assert summarize(picked, config.summaries, cache, "2026-10-28", token="t") == 3
-    assert calls == [2, 1]                                       # served from cache
+    assert summarize(picked, config.summaries, cache, "2026-10-28") == 3
+    assert len(api.calls) == 2                                   # served from cache
 
 
-def test_summarize_falls_back(config, items, monkeypatch):
-    calls = []
-
-    def rate_limited(batch, settings, token, timeout):
-        calls.append(1)
-        resp = requests.Response()
-        resp.status_code = 429
-        raise requests.HTTPError("429", response=resp)
-
-    monkeypatch.setattr(summarize_mod, "_request", rate_limited)
-    assert summarize(items[:4], config.summaries, SummaryCache(), "2026-10-28", token="t") == 0
-    assert calls == [1]                                          # stops after a 429
-    assert all(not i.summary for i in items[:4])
-
-    monkeypatch.setattr(summarize_mod, "_request", lambda *a: pytest.fail("no token, no request"))
-    assert summarize(items[:4], config.summaries, SummaryCache(), "2026-10-28", token="") == 0
+def test_summarize_without_keys(config, items, monkeypatch):
+    api = FakeAPI(monkeypatch)
+    assert summarize(items[:4], config.summaries, SummaryCache(), "2026-10-28") == 0
+    assert api.calls == [] and all(not i.summary for i in items[:4])
 
 
-def test_request_parses_response(config, items, monkeypatch):
-    class Resp:
-        def raise_for_status(self):
-            pass
+def test_fallback_to_second_provider(config, items, monkeypatch):
+    monkeypatch.setenv("FIRST_KEY", "k1")
+    monkeypatch.setenv("SECOND_KEY", "k2")
+    api = FakeAPI(monkeypatch, first=lambda batch: FakeResp(status=429))
+    assert summarize(items[:4], config.summaries, SummaryCache(), "2026-10-28") == 4
+    # First batch: first is rate-limited, second answers. Second batch goes straight to second.
+    assert [c[0] for c in api.calls] == ["first", "second", "second"]
+    assert api.calls[1][1:] == ("free-model:free", "Bearer k2")
+    assert items[0].summary.startswith("second: ")
 
-        def json(self):
-            content = json.dumps({"items": [{"id": "0", "summary": "S", "why": "W"}, {"id": "1"}]})
-            return {"choices": [{"message": {"content": content}}]}
 
-    sent = {}
-    monkeypatch.setattr(summarize_mod.requests, "post", lambda url, **kw: sent.update(kw) or Resp())
-    results = summarize_mod._request(items[:2], config.summaries, "tok", 5)
-    assert results == {"0": {"id": "0", "summary": "S", "why": "W"}}  # entries without a summary dropped
-    assert sent["headers"]["Authorization"] == "Bearer tok"
-    assert sent["json"]["model"] == "openai/gpt-4o-mini"
+def test_bad_reply_retries_next_provider_but_keeps_first(config, items, monkeypatch):
+    monkeypatch.setenv("FIRST_KEY", "k1")
+    monkeypatch.setenv("SECOND_KEY", "k2")
+    api = FakeAPI(monkeypatch, first=lambda batch: FakeResp(text="OK\r\n"))   # 200 but not JSON
+    assert summarize(items[:4], config.summaries, SummaryCache(), "2026-10-28") == 4
+    assert [c[0] for c in api.calls] == ["first", "second", "first", "second"]  # first isn't given up on
+
+
+def test_all_providers_out(config, items, monkeypatch):
+    monkeypatch.setenv("FIRST_KEY", "k1")
+    monkeypatch.setenv("SECOND_KEY", "k2")
+    api = FakeAPI(monkeypatch, first=lambda b: FakeResp(status=429), second=lambda b: FakeResp(status=401))
+    assert summarize(items[:4], config.summaries, SummaryCache(), "2026-10-28") == 0
+    assert [c[0] for c in api.calls] == ["first", "second"]     # then gives up instead of retrying
+
+
+def test_unreadable_and_redirected_replies(config, monkeypatch):
+    monkeypatch.setenv("FIRST_KEY", "k1")
+    providers = summarize_mod.Providers(config.summaries)
+    FakeAPI(monkeypatch, first=lambda b: FakeResp(text="OK\r\n"))
+    with pytest.raises(ValueError, match="OK"):
+        providers.chat_json("sys", {"items": [{"id": "0", "title": "t"}]})
+    FakeAPI(monkeypatch, first=lambda b: FakeResp(status=301, location="https://elsewhere.example/"))
+    with pytest.raises(ValueError, match="redirected"):
+        providers.chat_json("sys", {"items": [{"id": "0", "title": "t"}]})
+
+
+def test_pick_model():
+    gemini = ["gemini-2.0-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-flash-lite-preview",
+              "gemini-2.5-pro", "text-embedding-004"]
+    assert summarize_mod.pick_model(gemini, ["flash-lite", "flash"], "gemini") == "gemini-2.5-flash-lite"
+    assert summarize_mod.pick_model(gemini, ["ultra"], "gemini") is None
+    openrouter = ["meta-llama/llama-3.3-70b-instruct:free", "meta-llama/llama-4-maverick:free",
+                  "meta-llama/llama-4-maverick", "qwen/qwen3-32b:free", "qwen/qwen2.5-vl-72b-instruct:free"]
+    assert summarize_mod.pick_model(openrouter, ["llama", "qwen"], ":free") == "meta-llama/llama-4-maverick:free"
+    assert summarize_mod.pick_model(openrouter, ["qwen"], ":free") == "qwen/qwen3-32b:free"   # -vl skipped
 
 
 # --- end to end ---
@@ -238,22 +301,6 @@ def test_parse_json_object():
     assert parse_json_object('```json\n{"items": [{"id": "0"}]}\n```') == {"items": [{"id": "0"}]}
     with pytest.raises(ValueError):
         parse_json_object("Sorry, I can't help with that.")
-
-
-def test_unreadable_reply_is_reported(config, items, monkeypatch):
-    class Resp:
-        status_code = 200
-        text = "<html>oops</html>"
-
-        def raise_for_status(self):
-            pass
-
-        def json(self):
-            raise ValueError("Expecting value: line 1 column 1 (char 0)")
-
-    monkeypatch.setattr(summarize_mod.requests, "post", lambda url, **kw: Resp())
-    with pytest.raises(ValueError, match="oops"):
-        summarize_mod._request(items[:1], config.summaries, "tok", 5)
 
 
 def test_qec_section_is_strict(config, items):

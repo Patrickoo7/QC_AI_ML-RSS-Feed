@@ -10,9 +10,13 @@ edition:
   max_top_per_section: 1
   max_picks_per_source: 3
 summaries:
-  model: openai/gpt-4o-mini
   batch_size: 2
   max_requests: 5
+  providers:
+    - {name: first, base_url: "https://first.example/v1", api_key_env: FIRST_KEY, model: auto, require: gemini,
+       prefer: [flash-lite, flash], fallback_model: first-default, min_interval_seconds: 0}
+    - {name: second, base_url: "https://second.example/v1", api_key_env: SECOND_KEY, model: "free-model:free",
+       min_interval_seconds: 0}
 topics:
   quantum:
     keywords: [quantum, qubit, QuEra]
