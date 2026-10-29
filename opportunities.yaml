@@ -16,33 +16,18 @@ settings:
 #   type:          force a type (phd / internship / academic / job / event / grant)
 #   country:       country to assume when a posting doesn't name one
 boards:
-  - name: EURAXESS — quantum error correction
-    url: https://euraxess.ec.europa.eu/jobs/search?keywords=quantum%20error%20correction
-    href_contains: /jobs/
-    all_quantum: true
-  - name: EURAXESS — quantum computing
-    url: https://euraxess.ec.europa.eu/jobs/search?keywords=quantum%20computing
-    href_contains: /jobs/
-    all_quantum: true
-  - name: AcademicTransfer (Netherlands)
-    url: https://www.academictransfer.com/en/jobs/?q=quantum
-    href_contains: /jobs/
-    country: Netherlands
   - name: TU Delft careers
     url: https://careers.tudelft.nl/search/?q=quantum
     href_contains: /job/
     country: Netherlands
-  - name: Quantiki positions
-    url: https://quantiki.org/positions
-    href_contains: /position/
-    all_quantum: true
   - name: Quantum Flagship jobs
     url: https://qt.eu/jobs-quantum-technologies/
     href_contains: job
 
-# Quantum companies. Their job board is found automatically (Greenhouse, Lever,
-# Ashby, Workable or Recruitee) by trying each name in `slugs`. Only QEC roles and
-# research / student / internship roles are kept.
+# Quantum companies. Their job board is found automatically (Greenhouse, Lever, Ashby,
+# Workable, Recruitee, SmartRecruiters, Personio or Breezy) by trying each name in `slugs`.
+# Companies on other systems (e.g. Workday) can't be read; they're re-checked weekly.
+# Only QEC roles and research / student / internship roles are kept.
 companies:
   - {name: Riverlane, slugs: [riverlane]}
   - {name: PsiQuantum, slugs: [psiquantum]}

@@ -101,12 +101,27 @@ class EditionSettings:
 
 
 @dataclass
+class ProviderSettings:
+    """One OpenAI-compatible chat API."""
+    name: str
+    base_url: str
+    api_key_env: str
+    model: str = "auto"          # "auto": pick from the provider's model list using require/prefer
+    require: str = ""            # with auto: model ids must contain this (e.g. ":free")
+    prefer: list[str] = field(default_factory=list)
+    fallback_model: str = ""     # used if the model list can't be read
+    min_interval_seconds: float = 6.0
+
+
+@dataclass
 class SummarySettings:
     enabled: bool = True
-    provider: str = "github-models"
-    model: str = "openai/gpt-4o-mini"
+    providers: list[ProviderSettings] = field(default_factory=list)
     batch_size: int = 5
     max_requests: int = 10
+
+    def __post_init__(self) -> None:
+        self.providers = [p if isinstance(p, ProviderSettings) else ProviderSettings(**p) for p in self.providers]
 
 
 @dataclass

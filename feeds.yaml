@@ -24,10 +24,27 @@ edition:
 
 summaries:
   enabled: true
-  provider: github-models      # free inside GitHub Actions via GITHUB_TOKEN
-  model: openai/gpt-4o-mini
-  batch_size: 5                # items per request
-  max_requests: 10             # per run; anything beyond falls back to the original abstract
+  # OpenAI-compatible chat APIs, tried in order: if one fails for a request, the next is
+  # used. Each key comes from a repository secret (Settings → Secrets and variables → Actions).
+  providers:
+    - name: gemini              # Google AI Studio free tier
+      base_url: https://generativelanguage.googleapis.com/v1beta/openai
+      api_key_env: GEMINI_API_KEY
+      model: auto               # newest stable model matching `prefer`, or set an exact model id
+      require: gemini
+      prefer: [flash-lite, flash]   # Flash-Lite has the most generous free quota
+      fallback_model: gemini-flash-lite-latest
+      min_interval_seconds: 6   # free tier allows only a few requests per minute
+    - name: openrouter          # OpenRouter free models, as a fallback
+      base_url: https://openrouter.ai/api/v1
+      api_key_env: OPENROUTER_API_KEY
+      model: auto
+      require: ":free"          # only free models
+      prefer: [llama, qwen, mistral, deepseek, gemma]
+      fallback_model: meta-llama/llama-3.3-70b-instruct:free
+      min_interval_seconds: 4   # free models allow 20 requests per minute
+  batch_size: 5                 # items per request
+  max_requests: 10              # per run; anything beyond falls back to the original abstract
 
 # Which broad topic an item belongs to. Sources with `topic: auto` are kept only
 # if an item matches one of these (the topic with more keyword hits wins).
