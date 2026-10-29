@@ -19,7 +19,6 @@ on:
 
 permissions:
   contents: write    # commit state/ and editions/
-  models: read       # GitHub Models for the plain-language summaries
   pages: write
   id-token: write
 
@@ -31,9 +30,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -44,7 +43,9 @@ jobs:
 
       - name: Build edition
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # AI summaries: Gemini first, OpenRouter free models as fallback (repository secrets).
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run == true }}
           REBUILD_TODAY: ${{ inputs.rebuild_today == true }}
         run: |
@@ -79,4 +80,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
