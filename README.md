@@ -4,7 +4,7 @@ A personal daily briefing on **quantum computing** and **AI**, built and hosted 
 
 Every morning (about 05:47 IST) a GitHub Action collects new research papers, industry news and lab blogs. It picks about 20 of the most relevant and explains each one in plain language, with links to read more. The result is a web page and an RSS feed.
 
-- **Plain-language summaries.** Each pick gets 2–3 simple sentences plus "why it matters", written by an AI model through [GitHub Models](https://github.com/marketplace/models). It's free and needs no API key. If the model is unavailable, the original abstract is shown instead, labelled "Original summary".
+- **Plain-language summaries.** Each pick gets 2–3 simple sentences plus "why it matters", written by an AI model: Google's **Gemini** free tier first, with **OpenRouter's free models** as a fallback. Both need a free API key (see setup). If no provider answers, the original abstract is shown instead, labelled "Original summary".
 - **Sections:**
   - Top 5 today
   - Quantum error correction
@@ -62,11 +62,21 @@ Every morning (about 05:47 IST) a GitHub Action collects new research papers, in
    - To try it first without using up today's items: **Actions → Daily briefing → Run workflow**, with **Dry run** ticked.
 4. After the first run, open `status.json` on the site to see which sources were fetched. A source that fails is just skipped; fix or remove it in `feeds.yaml`.
 
+### AI summary keys (free)
+
+1. **Gemini (used first):** sign in at [Google AI Studio](https://aistudio.google.com/apikey) and click **Create API key**.
+2. **OpenRouter (fallback):** sign up at [openrouter.ai](https://openrouter.ai), then **Keys → Create key**. No credits are needed for free models.
+3. In this repo, go to **Settings → Secrets and variables → Actions → New repository secret** and add:
+   - `GEMINI_API_KEY`
+   - `OPENROUTER_API_KEY`
+
+Either key alone is enough. A daily run needs fewer than 10 requests, well within both free tiers. On free tiers the providers may use what you send to improve their models. Here that's only public papers and news.
+
 ## How it works
 
 ```
 fetch sources ─▶ clean + dedupe ─▶ drop already-shown items (state/seen.json)
-   ─▶ sort into sections + score ─▶ pick ~20 ─▶ summarise the picks (GitHub Models)
+   ─▶ sort into sections + score ─▶ pick ~20 ─▶ summarise the picks (Gemini → OpenRouter)
    ─▶ save editions/DATE.json + state/ (committed to the repo) ─▶ publish to GitHub Pages
 ```
 
@@ -76,7 +86,7 @@ fetch sources ─▶ clean + dedupe ─▶ drop already-shown items (state/seen.
 | `rssfeed/fetch.py` | Downloads all sources in parallel; a failing source is skipped |
 | `rssfeed/process.py` | Cleans text, merges duplicates (e.g. arXiv cross-listings), tags each item quantum or AI |
 | `rssfeed/curate.py` | Puts each item in a section, scores it and picks the edition |
-| `rssfeed/summarize.py` | Plain-language summaries via GitHub Models, with fallback and caching |
+| `rssfeed/summarize.py` | Plain-language summaries via OpenAI-compatible APIs (Gemini, then OpenRouter), with fallback and caching |
 | `rssfeed/state.py` | `state/seen.json`, `state/summaries.json`, `editions/*.json` |
 | `opportunities.yaml` | QEC opportunity sources: listing pages, companies, watched programs, target countries |
 | `rssfeed/opportunities.py` | Opportunity detection (type, country, paid, deadline, QEC), the tracker, ranking |
@@ -107,7 +117,7 @@ All of this is in `feeds.yaml`:
 - **Add a source:** add a `name`, `url`, `kind` (paper/news/blog) and `topic` (quantum/ai/auto). `auto` keeps only items that match a topic's keywords.
 - **Change what you see:** edit a section's `keywords`, `weight` or `picks`, or add a new section.
 - **More or fewer items:** `edition.top_picks`, each section's `picks`, `settings.max_items_per_source`.
-- **Summaries:** `summaries.model` (any GitHub Models chat model), or `enabled: false` to use abstracts only.
+- **Summaries:** `summaries.providers` lists the AI providers in the order they're tried. Each can pin a `model` or keep `auto`, which picks the newest model matching `prefer`. Set `enabled: false` to use abstracts only.
 - **Time:** `settings.timezone` and the `cron` line in `.github/workflows/daily.yml`.
 
 ## Run locally
@@ -118,7 +128,7 @@ python -m pytest
 python -m rssfeed -v --dry-run --no-ai     # builds ./public without saving anything
 ```
 
-To get AI summaries locally, set `GITHUB_TOKEN` to a personal access token that has the `models` permission.
+To get AI summaries locally, set `GEMINI_API_KEY` and/or `OPENROUTER_API_KEY` in your environment.
 
 Other options:
 

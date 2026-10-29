@@ -21,6 +21,7 @@ from .config import Config, Keywords, Section
 from .jobboards import fetch_board, fetch_company, fetch_watch
 from .models import Item
 from .process import normalize_link, title_key, truncate
+from .summarize import NoProviderAvailable
 
 log = logging.getLogger(__name__)
 
@@ -321,6 +322,9 @@ def for_me(o: Opportunity, target_countries) -> str:
 
 # --- collection ---------------------------------------------------------------
 
+NO_BOARD_RECHECK_DAYS = 7
+
+
 @dataclass
 class SourceStatus:
     name: str
@@ -346,9 +350,20 @@ def collect(config: Config, opp: OpportunityConfig, known_boards: dict[str, str]
 
     def company(c: dict):
         status = SourceStatus(c["name"], "company", "")
+        known = known_boards.get(c["name"])
+        if known and known.startswith("none:"):
+            # No board found recently: search all platforms again only once a week.
+            checked = known.split(":", 1)[1]
+            if date.fromisoformat(today) - date.fromisoformat(checked) < timedelta(days=NO_BOARD_RECHECK_DAYS):
+                status.error = f"no supported job board (last searched {checked}, rechecked weekly)"
+                return status, [], None
+            known = None
         try:
-            jobs, board = fetch_company(c["name"], c.get("slugs") or [c["name"].lower()], known_boards.get(c["name"]),
-                                        settings)
+            jobs, board = fetch_company(c["name"], c.get("slugs") or [c["name"].lower()], known, settings)
+        except LookupError as exc:
+            status.error = str(exc)
+            log.warning("%-40s FAILED: %s", c["name"], exc)
+            return status, [], f"none:{today}"
         except Exception as exc:
             status.error = str(exc)
             log.warning("%-40s FAILED: %s", c["name"], exc)
@@ -590,20 +605,21 @@ title and text. Return JSON: {"items": [{"id": "<id>", "summary": "...", "deadli
 Use only facts in the text. Return every id exactly once."""
 
 
-def enrich(items: list[Opportunity], settings, token: str | None, today: str, max_requests: int = 4) -> int:
-    """Fill summary/deadline/country/paid/eligibility via GitHub Models. Best effort."""
-    from .summarize import chat_json  # local import keeps the summariser optional
-
+def enrich(items: list[Opportunity], providers, today: str, max_requests: int = 4) -> int:
+    """Fill summary/deadline/country/paid/eligibility via the AI providers. Best effort."""
     todo = [o for o in items if o.text and not o.program][: max_requests * 5]
     done = 0
     for start in range(0, len(todo), 5):
         batch = todo[start: start + 5]
         payload = [{"id": str(n), "title": o.title, "text": truncate(o.text, 1500)} for n, o in enumerate(batch)]
         try:
-            reply = chat_json(EXTRACT_PROMPT, {"items": payload}, settings, token)
+            reply = providers.chat_json(EXTRACT_PROMPT, {"items": payload})
+        except NoProviderAvailable as exc:
+            log.warning("opportunities: extraction stopped, no provider left (%s)", exc)
+            break
         except Exception as exc:
             log.warning("opportunities: extraction failed (%s)", exc)
-            break
+            continue
         results = {str(r.get("id")): r for r in reply.get("items", []) if isinstance(r, dict)}
         for n, o in enumerate(batch):
             r = results.get(str(n))

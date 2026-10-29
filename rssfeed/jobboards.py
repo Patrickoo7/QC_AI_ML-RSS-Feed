@@ -2,7 +2,8 @@
 
 Company job boards are found automatically: for each company we try its
 likely names on the common hiring platforms (Greenhouse, Lever, Ashby,
-Workable, Recruitee) and remember the first one that answers with jobs.
+Workable, Recruitee, SmartRecruiters, Personio, Breezy) and remember the
+first one that answers with jobs.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import re
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import urljoin
 
@@ -20,7 +22,7 @@ from .process import clean_text
 
 log = logging.getLogger(__name__)
 
-PLATFORMS = ["greenhouse", "lever", "ashby", "workable", "recruitee"]
+PLATFORMS = ["greenhouse", "lever", "ashby", "workable", "recruitee", "smartrecruiters", "personio", "breezy"]
 
 
 def _get(url: str, settings: Settings, **kwargs) -> requests.Response:
@@ -91,8 +93,50 @@ def _recruitee(slug: str, settings: Settings) -> list[dict]:
     } for j in data["offers"]]
 
 
-ADAPTERS = {"greenhouse": _greenhouse, "lever": _lever, "ashby": _ashby,
-            "workable": _workable, "recruitee": _recruitee}
+def _smartrecruiters(slug: str, settings: Settings) -> list[dict]:
+    data = _get(f"https://api.smartrecruiters.com/v1/companies/{slug}/postings", settings).json()
+    out = []
+    for j in data["content"]:
+        loc = j.get("location") or {}
+        out.append({
+            "title": j.get("name", ""),
+            "link": f"https://jobs.smartrecruiters.com/{slug}/{j.get('id', '')}",
+            "location": ", ".join(filter(None, [loc.get("city"), loc.get("country", "").upper()])),
+            "remote": bool(loc.get("remote")),
+            "text": "",
+        })
+    return out
+
+
+def _personio(slug: str, settings: Settings) -> list[dict]:
+    root = ET.fromstring(_get(f"https://{slug}.jobs.personio.de/xml", settings).content)
+    out = []
+    for pos in root.iter("position"):
+        description = " ".join(clean_text(v.text or "") for v in pos.iter("value"))
+        out.append({
+            "title": pos.findtext("name", ""),
+            "link": f"https://{slug}.jobs.personio.de/job/{pos.findtext('id', '')}",
+            "location": pos.findtext("office", ""),
+            "text": description,
+        })
+    return out
+
+
+def _breezy(slug: str, settings: Settings) -> list[dict]:
+    data = _get(f"https://{slug}.breezy.hr/json", settings).json()
+    if not isinstance(data, list):
+        raise ValueError("unexpected Breezy response")
+    return [{
+        "title": j.get("name", ""),
+        "link": j.get("url", ""),
+        "location": (j.get("location") or {}).get("name", ""),
+        "remote": bool((j.get("location") or {}).get("is_remote")),
+        "text": "",
+    } for j in data]
+
+
+ADAPTERS = {"greenhouse": _greenhouse, "lever": _lever, "ashby": _ashby, "workable": _workable,
+            "recruitee": _recruitee, "smartrecruiters": _smartrecruiters, "personio": _personio, "breezy": _breezy}
 
 
 def fetch_company(name: str, slugs: list[str], known: str | None, settings: Settings) -> tuple[list[dict], str]:
