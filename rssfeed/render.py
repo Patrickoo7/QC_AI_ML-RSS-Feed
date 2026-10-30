@@ -221,7 +221,8 @@ def write_site(editions: list[Edition], config: Config, results: list[FetchResul
     status = f"{len(results) - len(failed)}/{len(results)} sources fetched"
     if failed:
         status += " · unavailable: " + ", ".join(escape(n) for n in failed)
-    footer = f"Built {short_date(now)} {now:%Y, %H:%M} UTC · {status}"
+    local = now.astimezone(config.settings.tz)
+    footer = f"Built {short_date(local)} {local:%Y, %H:%M} {local:%Z} · {status}"
     targets = frozenset(opp_cfg.target_countries) if opp_cfg else frozenset()
 
     days = [e.date for e in editions]

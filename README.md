@@ -2,7 +2,7 @@
 
 A personal daily briefing on **quantum computing** and **AI**, built and hosted entirely on GitHub.
 
-Every morning (about 05:47 IST) a GitHub Action collects new research papers, industry news and lab blogs. It picks about 20 of the most relevant and explains each one in plain language, with links to read more. The result is a web page and an RSS feed.
+Every morning a GitHub Action collects new research papers, industry news and lab blogs. It picks about 20 of the most relevant and explains each one in plain language, with links to read more. The result is a web page and an RSS feed.
 
 - **Plain-language summaries.** Each pick gets 2–3 simple sentences plus "why it matters", written by an AI model: Google's **Gemini** free tier first, with **OpenRouter's free models** as a fallback. Both need a free API key (see setup). If no provider answers, the original abstract is shown instead, labelled "Original summary".
 - **Sections:**
@@ -118,7 +118,7 @@ All of this is in `feeds.yaml`:
 - **Change what you see:** edit a section's `keywords`, `weight` or `picks`, or add a new section.
 - **More or fewer items:** `edition.top_picks`, each section's `picks`, `settings.max_items_per_source`.
 - **Summaries:** `summaries.providers` lists the AI providers in the order they're tried. Each can pin a `model` or keep `auto`, which picks the newest model matching `prefer`. Set `enabled: false` to use abstracts only.
-- **Time:** `settings.timezone` and the `cron` line in `.github/workflows/daily.yml`.
+- **Time:** `settings.timezone` and the `cron` lines in `.github/workflows/daily.yml`. GitHub often starts scheduled runs hours late, so there are four slots (03:17, 05:17, 07:17 and 10:17 IST). The first one to run builds the day's edition. Later ones only refresh the opportunities and fill in any AI summaries that failed.
 
 ## Run locally
 
