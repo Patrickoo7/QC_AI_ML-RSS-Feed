@@ -1,8 +1,14 @@
 name: Daily briefing
 
 on:
+  # GitHub often starts scheduled runs hours late (or skips them), so there are four
+  # slots: the first one to run builds the day's edition; later ones only refresh
+  # the opportunities tracker and fill in any AI summaries that failed earlier.
   schedule:
-    - cron: "17 0 * * *"      # 00:17 UTC = 05:47 IST
+    - cron: "47 21 * * *"     # 03:17 IST
+    - cron: "47 23 * * *"     # 05:17 IST
+    - cron: "47 1 * * *"      # 07:17 IST
+    - cron: "47 4 * * *"      # 10:17 IST (safety net)
   workflow_dispatch:
     inputs:
       dry_run:
