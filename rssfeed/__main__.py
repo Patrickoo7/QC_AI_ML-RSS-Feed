@@ -42,6 +42,20 @@ def update_opportunities(args, config, store: Store, items, today: str, provider
     return tracker, opp_cfg, statuses
 
 
+def top_up_summaries(edition, config, store: Store, providers: Providers, today: str, args) -> int:
+    """On a later run the same day, summarise picks that the first run couldn't (e.g. rate-limited)."""
+    missing = [i for i in edition.picked() if not i.summary]
+    if not missing or args.no_ai or not providers.available():
+        return 0
+    cache = SummaryCache(store.load_summaries())
+    filled = summarize(missing, config.summaries, cache, today, providers,
+                       timeout=config.settings.request_timeout * 2)
+    if filled and not args.dry_run:
+        store.save_summaries(cache.data)
+        store.save_edition(edition)
+    return filled
+
+
 def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the daily quantum computing + AI briefing.")
     parser.add_argument("--config", default="feeds.yaml", help="path to feeds.yaml")
@@ -77,7 +91,10 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
         return code
 
     if store.has_edition(today) and not args.rebuild_today:
-        print(f"Edition {today} already exists; updated the opportunities tracker and re-rendered the site.")
+        edition = next(e for e in editions if e.date == today)
+        filled = top_up_summaries(edition, config, store, providers, today, args)
+        print(f"Edition {today} already exists; updated the opportunities tracker"
+              + (f", added {filled} missing AI summaries" if filled else "") + " and re-rendered the site.")
         return finish(0)
 
     if failed == len(results):

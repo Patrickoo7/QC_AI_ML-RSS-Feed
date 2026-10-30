@@ -1,8 +1,9 @@
 name: Daily briefing
 
 on:
-  schedule:
-    - cron: "17 0 * * *"      # 00:17 UTC = 05:47 IST
+  # No GitHub schedule: GitHub often starts scheduled runs hours late. The daily run
+  # is started at a fixed time by an external timer (cron-job.org) calling this
+  # workflow's "run workflow" API; see "Daily timer" in the README.
   workflow_dispatch:
     inputs:
       dry_run:
