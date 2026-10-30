@@ -2,7 +2,7 @@
 
 A personal daily briefing on **quantum computing** and **AI**, built and hosted entirely on GitHub.
 
-Every morning (about 05:47 IST) a GitHub Action collects new research papers, industry news and lab blogs. It picks about 20 of the most relevant and explains each one in plain language, with links to read more. The result is a web page and an RSS feed.
+Every morning a GitHub Action collects new research papers, industry news and lab blogs. It picks about 20 of the most relevant and explains each one in plain language, with links to read more. The result is a web page and an RSS feed.
 
 - **Plain-language summaries.** Each pick gets 2–3 simple sentences plus "why it matters", written by an AI model: Google's **Gemini** free tier first, with **OpenRouter's free models** as a fallback. Both need a free API key (see setup). If no provider answers, the original abstract is shown instead, labelled "Original summary".
 - **Sections:**
@@ -62,6 +62,30 @@ Every morning (about 05:47 IST) a GitHub Action collects new research papers, in
    - To try it first without using up today's items: **Actions → Daily briefing → Run workflow**, with **Dry run** ticked.
 4. After the first run, open `status.json` on the site to see which sources were fetched. A source that fails is just skipped; fix or remove it in `feeds.yaml`.
 
+### Daily timer (cron-job.org)
+
+GitHub's own scheduler often starts runs hours late, so a free external timer starts the daily run instead. A run started this way begins within seconds.
+
+1. **Create a GitHub token that can only start this workflow.**
+   - Go to GitHub **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+   - **Repository access:** *Only select repositories* → `QC_AI_ML-RSS-Feed`.
+   - **Permissions → Repository permissions → Actions:** *Read and write*. Leave everything else as it is.
+   - **Expiration:** the longest offered. Set yourself a reminder to renew it.
+   - Copy the token (it starts with `github_pat_`).
+2. **Create the job on [cron-job.org](https://cron-job.org)** (free account) with **Create cronjob**:
+   - **URL:** `https://api.github.com/repos/Patrickoo7/QC_AI_ML-RSS-Feed/actions/workflows/daily.yml/dispatches`
+   - **Schedule:** every day at **00:10 UTC** (= **05:40 IST**), so the edition is ready by about 05:45 IST.
+   - **Advanced → Request method:** `POST`
+   - **Advanced → Headers:**
+     - `Authorization`: `Bearer <your token>`
+     - `Accept`: `application/vnd.github+json`
+     - `X-GitHub-Api-Version`: `2022-11-28`
+   - **Advanced → Request body:** `{"ref":"main"}`
+   - Turn on failure notifications, so you get an email if a run can't be started (e.g. the token expired).
+3. **Test it:** use **Test run** on cron-job.org. It should return status **204**, and a new run should appear under **Actions → Daily briefing** within seconds.
+
+arXiv publishes its nightly batch at about 05:30 IST during US summer time and 06:30 IST during US winter time. So in winter, a 05:40 run is before that night's papers, and they appear in the next morning's edition instead. Nothing is lost.
+
 ### AI summary keys (free)
 
 1. **Gemini (used first):** sign in at [Google AI Studio](https://aistudio.google.com/apikey) and click **Create API key**.
@@ -118,7 +142,7 @@ All of this is in `feeds.yaml`:
 - **Change what you see:** edit a section's `keywords`, `weight` or `picks`, or add a new section.
 - **More or fewer items:** `edition.top_picks`, each section's `picks`, `settings.max_items_per_source`.
 - **Summaries:** `summaries.providers` lists the AI providers in the order they're tried. Each can pin a `model` or keep `auto`, which picks the newest model matching `prefer`. Set `enabled: false` to use abstracts only.
-- **Time:** `settings.timezone` and the `cron` line in `.github/workflows/daily.yml`.
+- **Time:** the daily run is started by cron-job.org (see **Daily timer** below); change the time there. The edition's date uses `settings.timezone`.
 
 ## Run locally
 

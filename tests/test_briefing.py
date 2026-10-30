@@ -323,3 +323,26 @@ def test_skip_titles(config):
     source.skip_titles = ["Quoting "]
     entry = {"title": "Quoting someone about LLMs", "link": "https://example.com/q", "summary": "AI"}
     assert entry_to_item(entry, source, config, NOW) is None
+
+
+def test_same_day_run_fills_missing_summaries(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "fetch_all", fake_fetch)
+    base = ["--config", str(CONFIG), "--root", str(tmp_path), "--out", str(tmp_path / "public"),
+            "--opportunities", str(FIXTURES / "none.yaml")]
+    edition_file = tmp_path / "editions" / "2026-10-28.json"
+
+    def picks():
+        e = json.loads(edition_file.read_text())
+        return e["top"] + [i for v in e["sections"].values() for i in v]
+
+    api = FakeAPI(monkeypatch)
+    assert cli.main(base, now=NOW) == 0                       # no keys: edition built without summaries
+    assert api.calls == [] and not any(p["summary"] for p in picks())
+
+    monkeypatch.setenv("FIRST_KEY", "k1")
+    assert cli.main(base, now=NOW + timedelta(hours=2)) == 0  # later slot, same day: fills them in
+    assert all(p["summary"].startswith("first: ") for p in picks())
+    calls = len(api.calls)
+
+    assert cli.main(base, now=NOW + timedelta(hours=4)) == 0  # nothing missing: no AI calls
+    assert len(api.calls) == calls
