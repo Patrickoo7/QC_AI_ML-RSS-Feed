@@ -74,7 +74,7 @@ GitHub's own scheduler often starts runs hours late, so a free external timer st
    - Copy the token (it starts with `github_pat_`).
 2. **Create the job on [cron-job.org](https://cron-job.org)** (free account) with **Create cronjob**:
    - **URL:** `https://api.github.com/repos/Patrickoo7/QC_AI_ML-RSS-Feed/actions/workflows/daily.yml/dispatches`
-   - **Schedule:** every day at **06:45**, time zone **Asia/Kolkata**.
+   - **Schedule:** every day at **00:10 UTC** (= **05:40 IST**), so the edition is ready by about 05:45 IST.
    - **Advanced → Request method:** `POST`
    - **Advanced → Headers:**
      - `Authorization`: `Bearer <your token>`
@@ -84,7 +84,7 @@ GitHub's own scheduler often starts runs hours late, so a free external timer st
    - Turn on failure notifications, so you get an email if a run can't be started (e.g. the token expired).
 3. **Test it:** use **Test run** on cron-job.org. It should return status **204**, and a new run should appear under **Actions → Daily briefing** within seconds.
 
-06:45 IST is after arXiv's nightly batch, which lands around 05:30 IST (US summer time) or 06:30 IST (US winter time), so each morning's edition includes that night's papers.
+arXiv publishes its nightly batch at about 05:30 IST during US summer time and 06:30 IST during US winter time. So in winter, a 05:40 run is before that night's papers, and they appear in the next morning's edition instead. Nothing is lost.
 
 ### AI summary keys (free)
 
