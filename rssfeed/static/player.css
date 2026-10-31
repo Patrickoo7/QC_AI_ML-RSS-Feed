@@ -1,0 +1,47 @@
+/* Reader view, listen buttons and the briefing player. Uses the page's colour tokens. */
+
+.acts { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 0.82rem; cursor: pointer; color: var(--text); background: var(--card);
+       border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; text-decoration: none;
+       display: inline-flex; align-items: center; gap: 4px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn[disabled] { opacity: 0.5; cursor: default; }
+
+article.story.reading, .reader-page .reading { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+
+/* Player bar, fixed at the bottom of the page */
+body.has-player { padding-bottom: 76px; }
+.player-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center;
+              gap: 8px; padding: 10px max(16px, calc((100vw - 760px) / 2)); background: var(--card);
+              border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08); }
+.player-bar .btn { padding: 6px 12px; font-size: 0.95rem; }
+.pb-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pb-label { font-size: 0.88rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-status { font-size: 0.75rem; color: var(--muted); }
+.pb-status:empty { display: none; }
+
+/* Voice settings */
+.voice-panel { position: fixed; right: max(16px, calc((100vw - 760px) / 2)); bottom: 76px; z-index: 21;
+               width: min(360px, calc(100vw - 32px)); background: var(--card); border: 1px solid var(--border);
+               border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+               box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); font-size: 0.88rem; }
+.voice-panel label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.voice-panel select, .voice-panel input[type=range] { font: inherit; font-weight: 400; width: 100%;
+               color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px; }
+.vp-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.vp-note { margin: 0; color: var(--muted); font-size: 0.78rem; }
+
+/* Reader overlay */
+body.reader-open { overflow: hidden; }
+.reader { position: fixed; inset: 0; z-index: 15; background: var(--bg); overflow-y: auto;
+          padding-bottom: 90px; -webkit-overflow-scrolling: touch; }
+.reader-bar { position: sticky; top: 0; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+              padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--border); z-index: 1; }
+.reader-page { max-width: 680px; margin: 0 auto; padding: 20px 16px; font-size: 1.08rem; line-height: 1.7; }
+.reader-page h1 { font-size: 1.5rem; line-height: 1.3; margin: 4px 0 18px; }
+.reader-page h2 { font-size: 1.15rem; margin: 26px 0 8px; }
+.reader-page p, .reader-page li { margin: 0 0 14px; overflow-wrap: anywhere; }
+.reader-page li { margin-left: 20px; }
+.reader-source { color: var(--muted); font-size: 0.85rem; margin: 0; }
+.reader-status { color: var(--muted); font-style: italic; }

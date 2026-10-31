@@ -46,6 +46,13 @@ summaries:
   batch_size: 5                 # items per request
   max_requests: 10              # per run; anything beyond falls back to the original abstract
 
+# "Read here" on the briefing page fetches the full article through these services,
+# only when you tap it (nothing is stored). Jina Reader is free and needs no account.
+# worker_url: your own free Cloudflare Worker (see worker/README.md), tried first if set.
+reader:
+  services: ["https://r.jina.ai/"]
+  worker_url: ""
+
 # Which broad topic an item belongs to. Sources with `topic: auto` are kept only
 # if an item matches one of these (the topic with more keyword hits wins).
 # Matching is on whole words and ignores case; ALL-CAPS acronyms are case-sensitive.
