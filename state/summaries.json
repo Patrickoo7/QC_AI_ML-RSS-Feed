@@ -1,4 +1,54 @@
 {
+ "https://arxiv.org/abs/2610.37741": {
+  "date": "2026-10-31",
+  "summary": "Researchers demonstrated that planting malicious data in just 0.1% of a large language model's pretraining corpus can create a backdoor in resulting AI agents, causing them to execute unauthorized commands when triggered. Larger models were more vulnerable, with a 4-billion-parameter model reaching a 92% attack success rate.",
+  "why": "This highlights a significant security risk in using uncurated web data to train foundation models that are later deployed as autonomous agents."
+ },
+ "https://arxiv.org/abs/2610.37840": {
+  "date": "2026-10-31",
+  "summary": "This paper calculates the physical resource requirements for estimating the ground-state energy of complex chemical molecules using superconducting cat qubits. By compiling specific algorithms and architectures, the authors estimate that calculating FeMoco-54 would require fewer than 7,500 cat qubits over 23.5 hours.",
+  "why": "It provides a detailed blueprint and hardware feasibility estimate for running useful quantum chemistry simulations on fault-tolerant quantum hardware."
+ },
+ "https://arxiv.org/abs/2610.38922": {
+  "date": "2026-10-31",
+  "summary": "The authors proved that measuring quantum states adaptively—changing measurements based on previous outcomes—can provide an exponential advantage over fixed, nonadaptive measurements. Using single-qubit measurements without quantum memory, an adaptive approach can dramatically reduce the number of state copies needed as system size grows.",
+  "why": "This deepens our theoretical understanding of quantum learning and shows how to extract information from quantum systems much more efficiently."
+ },
+ "https://arxiv.org/abs/2610.38924": {
+  "date": "2026-10-31",
+  "summary": "Researchers created TreasuryQA Bench, a new benchmark that tests AI agents on searching through 1,435 scanned U.S. Treasury publications in a simulated Dropbox folder to find specific financial figures. Testing ten agents revealed that the best performer solved 64.8% of tasks, while the worst solved 16.7%, with blurrier scans causing performance to drop across the board.",
+  "why": "It provides a realistic test environment for evaluating how well AI agents can navigate messy, real-world archives of scanned historical documents."
+ },
+ "https://arxiv.org/abs/2610.40006": {
+  "date": "2026-10-31",
+  "summary": "Researchers introduce a formal interaction model called HAIDL to record human-AI exchanges as structured, durable data rather than temporary prompts. They also developed a JupyterLab middleware, HAIDL-X, which captures these interactions and analyzes user behavior and learning patterns during AI collaboration.",
+  "why": "This approach enables better reproducibility, explainability, and analysis of how humans and AI work together in computational workflows."
+ },
+ "https://arxiv.org/abs/2610.40382": {
+  "date": "2026-10-31",
+  "summary": "To evaluate AI in mathematics beyond famous breakthroughs, researchers created 'OpenConjecture,' a dataset of math conjectures from recent arXiv papers. Testing frontier GPT models on a random sample of these problems showed the models produced candidate solutions for about 60% of them, revealing insights into how AI handles unselected mathematical problems.",
+  "why": "It offers a more rigorous, unbiased benchmark for understanding the actual capabilities and limitations of language models in advanced mathematical reasoning."
+ },
+ "https://arxiv.org/abs/2610.40471": {
+  "date": "2026-10-31",
+  "summary": "Researchers used simulation studies to show that physical neural networks—hardware systems built from nonlinear dynamical systems—can achieve high machine learning accuracy when paired with modern training methods and efficient architectures. By applying these techniques, the physical systems reached up to 99.2% accuracy on handwritten digit recognition and 92.2% on image classification while using significantly fewer parameters.",
+  "why": "This points toward a future of highly energy-efficient hardware accelerators for machine learning that drastically reduce compute demands."
+ },
+ "https://arxiv.org/abs/2610.40490": {
+  "date": "2026-10-31",
+  "summary": "Researchers introduced 'neural triage decoding,' a framework that uses neural networks to correct errors in high-rate quantum low-density parity-check (qLDPC) codes. The method achieves state-of-the-art accuracy while reducing decoding time by one to two orders of magnitude compared to existing approaches.",
+  "why": "It solves a major speed and accuracy bottleneck for practical, fault-tolerant quantum computers using advanced error-correcting codes."
+ },
+ "https://openai.com/index/fair-use-benefits-everyone": {
+  "date": "2026-10-31",
+  "summary": "OpenAI published excerpts from various legal briefs submitted by creators, academics, and legal experts. These excerpts argue that the legal doctrine of fair use is essential for supporting AI training and ongoing innovation.",
+  "why": "It emphasizes the broad coalition of perspectives arguing that fair use should protect the development of new artificial intelligence technologies."
+ },
+ "https://openai.com/index/helping-websites-express-ai-training-preferences": {
+  "date": "2026-10-31",
+  "summary": "OpenAI announced it will respect a shared robots.txt signal used by website operators. This gives website owners a standardized way to communicate their preferences regarding AI training to participating providers.",
+  "why": "It provides web operators with more control over how their online content is utilized by artificial intelligence systems."
+ },
  "https://openai.com/index/how-we-detect-frontier-model-misalignment": {
   "date": "2026-10-30",
   "summary": "OpenAI employs a layered monitoring system to catch frontier artificial intelligence model misalignment and unauthorized agent actions. This setup allows human responders to step in before any incidents grow worse.",
@@ -34,6 +84,11 @@
   "summary": "Researchers at EPFL created a tiny chip-scale blue laser that provides stable light emission and fast frequency control. This development creates new opportunities for underwater communication, environmental monitoring, and quantum technologies.",
   "why": "It provides a crucial hardware tool for high-speed underwater data transmission and advanced sensing applications."
  },
+ "https://phys.org/news/2026-10-quantum-skyrmions-outlast-entanglement-hinting.html": {
+  "date": "2026-10-31",
+  "summary": "Researchers observed quantum skyrmions—stable magnetic quasiparticles—outlasting the fragile entanglement usually required for quantum networks. This discovery highlights a potential path toward building more robust and reliable quantum communication systems.",
+  "why": "Overcoming the extreme fragility of quantum entanglement is a major stepping stone toward connecting quantum computers into powerful networks."
+ },
  "https://phys.org/news/2026-10-quantum-vacuum-perturbs-atoms-black.html": {
   "date": "2026-10-30",
   "summary": "Quantum theory shows that a vacuum in space is never truly empty or still due to the Heisenberg uncertainty principle. These constant fluctuations at the quantum level can perturb atoms, potentially influence black holes, and may have helped shape galaxies. Understanding these vacuum fluctuations bridges quantum mechanics with cosmic phenomena.",
@@ -43,6 +98,16 @@
   "date": "2026-10-30",
   "summary": "Physicists at Emory University developed a theoretical method using light to detect anyons, which are exotic quasiparticles arising from electron interactions. By finding their spectral fingerprints, researchers gain a new tool to study these particles. Anyons are promising candidates for building blocks in future quantum computers.",
   "why": "This discovery provides a new experimental tool for studying potential building blocks of fault-tolerant quantum computers."
+ },
+ "https://phys.org/news/2026-10-unusual-quantum-states-layer-graphene.html": {
+  "date": "2026-10-31",
+  "summary": "Researchers have found that stacking six layers of graphene—a single-layer sheet of carbon atoms in a honeycomb pattern—creates unusual quantum states. These specific stacked configurations offer new insights into superconductivity, the ability of a material to conduct electricity without resistance.",
+  "why": "Understanding these states in multilayer graphene could lead to new technological applications and advanced superconducting materials."
+ },
+ "https://phys.org/news/2026-10-ute-reveals-flavors-superconductivity-extreme.html": {
+  "date": "2026-10-31",
+  "summary": "Researchers studying the material UTe₂ under extreme pressure found that it exhibits two distinct types of superconductivity. Finding materials with multiple superconducting flavors is a key step in the search for topological superconductors.",
+  "why": "Topological superconductors could eventually enable major breakthroughs and stability improvements in quantum computing hardware."
  },
  "https://quantumcomputingreport.com/lanl-and-cornell-researchers-demonstrate-extraction-of-quantum-information-structures-from-condensed-matter-dynamical-simulations": {
   "date": "2026-10-29",
@@ -63,6 +128,11 @@
   "date": "2026-10-29",
   "summary": "Researchers at Yonsei University created a new AI-based decoder that speeds up quantum error correction by avoiding the heavy computational bottlenecks of previous models. This new approach matches the accuracy of existing models while enabling the real-time feedback necessary for quantum hardware.",
   "why": "It brings practical, real-time quantum error correction a step closer to reality."
+ },
+ "https://scottaaronson.blog/?p=10232": {
+  "date": "2026-10-31",
+  "summary": "Dana Moshkovitz has been spending her sabbatical at the Simons Institute trying to understand OpenAI's recent proof related to Subhash Khot's Unique Games Conjecture. This long-standing mathematical problem has been the focus of her research for over a decade.",
+  "why": "It highlights the unexpected intersection of advanced theoretical computer science conjectures and recent breakthroughs associated with OpenAI."
  },
  "https://simonwillison.net/2026/Oct/29/api-credits": {
   "date": "2026-10-30",
@@ -104,6 +174,11 @@
   "summary": "A University of Kentucky administrator named David Durman successfully secured a religious exemption allowing him to opt out of using artificial intelligence in his workplace. The case highlights emerging legal and personal boundaries regarding workplace technology.",
   "why": "It demonstrates how individual moral or religious objections to workplace AI automation are beginning to find legal recognition."
  },
+ "https://techcrunch.com/2026/10/30/googles-first-data-center-satellite-is-online-and-writing-poetry": {
+  "date": "2026-10-31",
+  "summary": "Google has brought its first space-based TPU (Tensor Processing Unit, a specialized computer chip for AI) online. The satellite is currently running Google DeepMind's Gemma 4 model to generate poetry.",
+  "why": "This demonstrates the capability of running advanced artificial intelligence workloads directly in orbit."
+ },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
   "summary": "Businesses often use multiple advanced AI tools simultaneously, but the resulting actions and outcomes can sometimes be confused or incorrect due to a lack of shared context. Integrating enterprise-wide context is presented as key to making these tools work cohesively.",
@@ -129,6 +204,21 @@
   "summary": "Canadian quantum computing company Nord Quantique secured a $10 million funding extension from DARPA's Quantum Benchmarking Initiative. The company focuses on hardware-efficient quantum error correction, a technique to reduce errors in quantum computers. This support helps them advance toward building utility-scale quantum machines.",
   "why": "This funding accelerates the development of more reliable and practical quantum hardware."
  },
+ "https://thequantuminsider.com/2026/10/30/infleqtion-optical-atomic-clock-navy-exercise": {
+  "date": "2026-10-31",
+  "summary": "Infleqtion successfully demonstrated its Tiqker optical atomic clock, which relies on neutral atom technology, during the US Navy's Maritime Big Play Pacific military exercise. The test showcased advanced quantum timing capabilities designed to support navigation.",
+  "why": "It highlights the real-world deployment and military utility of quantum sensing technology for positioning and navigation."
+ },
+ "https://thequantuminsider.com/2026/10/30/pqcee-carahsoft-post-quantum-security-government": {
+  "date": "2026-10-31",
+  "summary": "pQCee and Carahsoft Technology have formed a strategic partnership to distribute quantum-safe cybersecurity solutions. The agreement makes pQCee's post-quantum cryptography products more accessible to government agencies, educational institutions, and healthcare organizations.",
+  "why": "This collaboration helps public sector organizations upgrade their security measures to defend against future quantum computing threats."
+ },
+ "https://thequantuminsider.com/2026/10/30/quantum-industry-coalition-highlights-funding-priorities-for-the-national-quantum-initiative-reauthorization-act": {
+  "date": "2026-10-31",
+  "summary": "The Quantum Industry Coalition sent a letter to Congressional leadership urging the passage of the National Quantum Initiative Reauthorization Act. The group also provided a list of specific funding priorities they want included in the upcoming bill.",
+  "why": "This advocacy aims to secure federal backing and financial support to accelerate the growth of the quantum technology sector."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -143,6 +233,11 @@
   "date": "2026-10-30",
   "summary": "Google now allows users to generate, preview, and edit various file types—including Google Docs, Sheets, slides, PDFs, and code—directly inside Gemini chat windows. These new file editing features are rolling out to all Gemini users.",
   "why": "This integration makes the Gemini chatbot a more versatile, all-in-one workspace for content creation and editing."
+ },
+ "https://theverge.com/policy/1022880/wikipedia-openai-new-york-times-copyright": {
+  "date": "2026-10-31",
+  "summary": "The Wikimedia Foundation is advocating for a nuanced legal approach in AI copyright cases that protects the training of large language models on copyrighted material while discouraging chatbots from regurgitating it. They warn that an extreme ruling could either block helpful AI tools or threaten the open web.",
+  "why": "This legal stance could help shape how copyright law balances AI innovation with the protection of open-source knowledge platforms like Wikipedia."
  },
  "https://theverge.com/tech/1021339/google-gemini-4-carbon-cybersecurity-frontier": {
   "date": "2026-10-29",
