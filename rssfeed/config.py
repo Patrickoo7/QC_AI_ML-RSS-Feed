@@ -125,6 +125,13 @@ class SummarySettings:
 
 
 @dataclass
+class ReaderSettings:
+    """Services the page uses to fetch an article for "Read here" (tried in order)."""
+    services: list[str] = field(default_factory=lambda: ["https://r.jina.ai/"])
+    worker_url: str = ""         # optional own Cloudflare Worker, tried first
+
+
+@dataclass
 class Config:
     settings: Settings
     edition: EditionSettings
@@ -132,6 +139,7 @@ class Config:
     topics: dict[str, Keywords]
     sections: list[Section]
     sources: list[Source]
+    reader: ReaderSettings = field(default_factory=ReaderSettings)
 
     def section(self, section_id: str) -> Section:
         return next(s for s in self.sections if s.id == section_id)
@@ -185,4 +193,5 @@ def load_config(path: str | Path) -> Config:
         topics=topics,
         sections=sections,
         sources=sources,
+        reader=ReaderSettings(**(raw.get("reader") or {})),
     )

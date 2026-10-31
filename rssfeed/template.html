@@ -6,6 +6,8 @@
 <title>{{page_title}} · {{title}}</title>
 <meta name="description" content="{{description}}">
 <link rel="alternate" type="application/rss+xml" title="{{title}}" href="{{root}}feed.xml">
+<link rel="stylesheet" href="{{root}}static/player.css">
+<script type="module" src="{{root}}static/player.js"></script>
 <style>
   :root {
     --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1f; --muted: #66666b; --border: #e3e3e0;
@@ -98,6 +100,7 @@
   </header>
   <main>{{content}}</main>
   <footer>{{footer}}</footer>
+  {{player_config}}
 </div>
 </body>
 </html>
