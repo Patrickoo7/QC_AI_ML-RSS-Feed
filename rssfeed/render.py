@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from email.utils import format_datetime
@@ -19,6 +20,7 @@ ATOM_NS = "http://www.w3.org/2005/Atom"
 ET.register_namespace("atom", ATOM_NS)
 
 TEMPLATE = Path(__file__).with_name("template.html")
+STATIC = Path(__file__).with_name("static")
 KIND_LABELS = {"paper": "Paper", "news": "News", "blog": "Blog"}
 
 
@@ -32,7 +34,7 @@ def short_date(d: date | datetime) -> str:
 
 
 def _links(item: Item) -> str:
-    links = [f'<a href="{escape(item.link)}" target="_blank" rel="noopener">Read →</a>']
+    links = [f'<a href="{escape(item.link)}" target="_blank" rel="noopener">Original ↗</a>']
     if item.pdf_link:
         links.append(f'<a href="{escape(item.pdf_link)}" target="_blank" rel="noopener">PDF</a>')
     return " ".join(links)
@@ -50,12 +52,17 @@ def render_card(item: Item, config: Config, show_section: bool = False) -> str:
         body = f'<p class="summary original"><span class="label">Original summary</span> {escape(item.excerpt)}</p>'
     else:
         body = ""
+    data = {"url": item.link, "title": item.title, "summary": item.summary, "why": item.why,
+            "excerpt": item.excerpt, "source": ", ".join(item.sources)}
+    attrs = " ".join(f'data-{k}="{escape(v)}"' for k, v in data.items() if v)
     return (
-        f'<article class="card"><div class="badges">{badges}</div>'
+        f'<article class="card story" {attrs}><div class="badges">{badges}</div>'
         f'<h3><a href="{escape(item.link)}" target="_blank" rel="noopener">{escape(item.title)}</a></h3>'
         f"{body}"
         f'<div class="meta"><span>{escape(", ".join(item.sources))}</span>'
-        f'<span>{short_date(item.published)}</span><span class="links">{_links(item)}</span></div></article>'
+        f'<span>{short_date(item.published)}</span><span class="links">{_links(item)}</span></div>'
+        '<div class="acts"><button class="btn" data-act="read">📖 Read here</button>'
+        '<button class="btn" data-act="listen">🔊 Listen</button></div></article>'
     )
 
 
@@ -133,10 +140,21 @@ def render_archive(editions: list[Edition]) -> str:
         else '<p class="empty">No editions yet.</p>'
 
 
-def page(config: Config, content: str, root: str, page_title: str, footer: str = "") -> str:
+def player_config(config: Config, edition: Edition | None = None) -> str:
+    """JSON for the page's reader/listen script (static/player.js)."""
+    data = {"reader": {"services": config.reader.services, "worker_url": config.reader.worker_url}}
+    if edition:
+        data["edition"] = {"date": pretty_date(edition.date), "opportunities": len(edition.opportunities)}
+    # Escape "<" so the JSON can't close the <script> element early.
+    return ('<script id="briefing-config" type="application/json">'
+            + json.dumps(data).replace("<", "\\u003c") + "</script>")
+
+
+def page(config: Config, content: str, root: str, page_title: str, footer: str = "", script_config: str = "") -> str:
     s = config.settings
     return (
         TEMPLATE.read_text(encoding="utf-8")
+        .replace("{{player_config}}", script_config)
         .replace("{{title}}", escape(s.title))
         .replace("{{page_title}}", escape(page_title))
         .replace("{{description}}", escape(s.description))
@@ -231,7 +249,8 @@ def write_site(editions: list[Edition], config: Config, results: list[FetchResul
         next_day = days[n - 1] if n > 0 else None
         html = render_edition(edition, config, prev_day, next_day, archive_prefix="", targets=targets, root="../")
         (out / "archive" / f"{edition.date}.html").write_text(
-            page(config, html, "../", pretty_date(edition.date)), encoding="utf-8")
+            page(config, html, "../", pretty_date(edition.date), script_config=player_config(config, edition)),
+            encoding="utf-8")
 
     if editions:
         latest = editions[0]
@@ -239,7 +258,11 @@ def write_site(editions: list[Edition], config: Config, results: list[FetchResul
         index = render_edition(latest, config, prev_day, None, archive_prefix="archive/", targets=targets)
     else:
         index = '<p class="empty">The first edition hasn\'t been built yet.</p>'
-    (out / "index.html").write_text(page(config, index, "", "Today", footer), encoding="utf-8")
+    (out / "index.html").write_text(
+        page(config, index, "", "Today", footer,
+             script_config=player_config(config, editions[0] if editions else None)),
+        encoding="utf-8")
+    shutil.copytree(STATIC, out / "static", dirs_exist_ok=True)
     (out / "archive.html").write_text(page(config, render_archive(editions), "", "Archive", footer), encoding="utf-8")
 
     today = now.astimezone(config.settings.tz).date()

@@ -346,3 +346,26 @@ def test_same_day_run_fills_missing_summaries(tmp_path, monkeypatch):
 
     assert cli.main(base, now=NOW + timedelta(hours=4)) == 0  # nothing missing: no AI calls
     assert len(api.calls) == calls
+
+
+def test_reader_and_listen_on_edition_pages(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "fetch_all", fake_fetch)
+    assert run(tmp_path) == 0
+    out = tmp_path / "public"
+    index = (out / "index.html").read_text()
+    # Every story card carries what the reader/TTS script needs, plus the two buttons.
+    assert index.count('class="card story"') == index.count('data-act="read"') == index.count('data-act="listen"') > 0
+    assert f'data-title="{QEC_TITLE}"' in index and 'data-url="https://arxiv.org/abs/2610.01234"' in index
+    config = json.loads(index.split('<script id="briefing-config" type="application/json">')[1].split("</script>")[0])
+    assert config["reader"]["services"] == ["https://r.jina.ai/"] and config["edition"]["date"] == "Wednesday, 28 October 2026"
+    assert 'src="static/player.js"' in index
+    archived = (out / "archive" / "2026-10-28.html").read_text()
+    assert 'src="../static/player.js"' in archived and "briefing-config" in archived
+    assert (out / "static" / "player.js").exists() and (out / "static" / "player.css").exists()
+
+
+def test_player_config_cannot_break_out_of_script(config):
+    from rssfeed.render import player_config
+    config.reader.worker_url = "https://x.example/</script><script>alert(1)</script>"
+    html = player_config(config)
+    assert html.count("</script>") == 1

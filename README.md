@@ -46,6 +46,17 @@ Every morning a GitHub Action collects new research papers, industry news and la
 - **What's new:** new opportunities appear in each daily edition (ones that fit you first), and in their own feed: `opportunities.xml`.
 - **When opportunities drop off:** when their deadline passes, or when they disappear from their board. A posting with no deadline that nobody has re-listed for 60 days also drops off.
 
+## Reading and listening
+
+On the daily edition page:
+- **📖 Read here** opens the full article inside the briefing, without ads or menus. It's fetched only when you tap, through [Jina Reader](https://jina.ai/reader/) (free, no account), and never stored. arXiv papers open in their HTML version. Paywalled or blocked sites fall back to the briefing's summary, with an "Open original" button. If Jina stops working for you, set up the free Cloudflare Worker in [`worker/`](worker/README.md).
+- **🔊 Listen** reads one story aloud. In the reader, Listen reads the whole article and highlights each paragraph as it goes.
+- **▶ Play today's briefing** (the bar at the bottom) reads every pick in order: title, summary and "why it matters". Use ⏮ ⏭ to skip. It ends with how many new QEC opportunities there are.
+- **⚙ Voice settings:**
+  - **Device voice:** your phone's or computer's built-in voices. Free, instant and offline; the best voices are on iPhone/Mac and Edge's "Natural" voices.
+  - **HD voice:** [Kokoro](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX), an open-source neural voice that runs entirely on your device. It needs a one-time download of about 80 MB, and keeps playing with the screen locked.
+  - You can also pick the voice and the speed (0.8–2×). Your choices are remembered in the browser.
+
 ## Read it
 
 - Today's edition: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/
