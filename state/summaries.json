@@ -109,6 +109,36 @@
   "summary": "Scientists proposed 'AI-FAIR,' an extension of traditional data-sharing principles designed for AI-driven ecological and biological science. The framework creates a bidirectional data flow so that communities generating original data also benefit from AI-driven insights.",
   "why": "This could help resolve fragmented data infrastructure in ecology and ensure fair value return for data contributors."
  },
+ "https://arxiv.org/abs/2611.03985": {
+  "date": "2026-11-05",
+  "summary": "Researchers tested whether artificial intelligence models could reliably predict stock market returns by reading company news under strict, unbiased experimental conditions. They found that commercial models often recognized masked companies, but the actual market priced in the news too quickly for any AI-driven trading strategy to profit after costs.",
+  "why": "It provides a rigorous reality check on claims that AI models can easily beat the stock market using public news."
+ },
+ "https://arxiv.org/abs/2611.04003": {
+  "date": "2026-11-05",
+  "summary": "Researchers introduced WASP-Mem, a method that allows AI agents to organize their own procedural memory into interlinked wiki pages based on past tasks. The study found that while agents can handle the organization, human diagnosis of failed tasks is crucial to driving real improvement.",
+  "why": "It establishes a practical division of labor between AI automation and human oversight for handling complex enterprise workflows."
+ },
+ "https://arxiv.org/abs/2611.04574": {
+  "date": "2026-11-05",
+  "summary": "Researchers introduced the Spectral Quantum Memory Model to improve how quantum neural networks represent continuous signals like images and audio. The model uses a shared quantum memory register so sequential processing layers can build on each other's computations without introducing unwanted frequencies, outperforming baseline models.",
+  "why": "It improves the performance and spectral capacity allocation of quantum-based implicit neural representations."
+ },
+ "https://arxiv.org/abs/2611.04868": {
+  "date": "2026-11-05",
+  "summary": "Researchers developed an autonomous cooling method for Kerr-cat qubits—a specific type of quantum bit designed to resist errors. By using the qubit's existing nonlinear interactions to remove unwanted excitations, they extended the time between accidental bit flips to 450 seconds. This breakthrough achieves minutes-long error protection while preserving fast control and readout capabilities.",
+  "why": "It significantly boosts the stability of quantum bits against bit-flip errors without requiring complex external cooling hardware, bringing fault-tolerant quantum computing a step closer."
+ },
+ "https://arxiv.org/abs/2611.05233": {
+  "date": "2026-11-05",
+  "summary": "The authors introduce DynaMite, a real-time measurement scheduling policy designed to speed up fault-tolerant quantum programs. Because qubit measurements are the slowest operations in quantum error correction cycles, optimizing their duration is crucial. DynaMite adjusts measurement speeds dynamically based on the actual error tolerance of different logical cycles rather than relying on standard hardware-calibrated settings.",
+  "why": "It reduces overall program runtime and logical error rates by avoiding unnecessarily slow measurements during error correction."
+ },
+ "https://arxiv.org/abs/2611.05304": {
+  "date": "2026-11-05",
+  "summary": "Researchers developed LoopVQ, a new memory-compression method for a type of AI architecture called looped transformers. By jointly compressing the temporary memory used during text generation, LoopVQ nearly halves decode latency and significantly increases serving throughput.",
+  "why": "It dramatically reduces the memory bottlenecks that slow down efficient, long-context AI text generation."
+ },
  "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
   "date": "2026-11-04",
   "summary": "Google Antigravity introduces new Cheminformatics Skills designed to accelerate drug discovery. The tools help search chemical compounds and propose novel rigidified macrocycles (large ring-shaped molecules often used in drug design).",
@@ -148,6 +178,11 @@
   "date": "2026-10-29",
   "summary": "OpenAI and ServiceNow have broadened their partnership to integrate OpenAI's models and agents directly into ServiceNow workflows. Conversely, ServiceNow workflows will also be brought into ChatGPT and Codex.",
   "why": "This integration aims to embed advanced AI capabilities more deeply into everyday enterprise business processes."
+ },
+ "https://openai.com/index/openai-to-acquire-pierre": {
+  "date": "2026-11-05",
+  "summary": "OpenAI announced its acquisition of Pierre Computer Company, Inc. This move will expand the capabilities of Codex for building, understanding, and reviewing code.",
+  "why": "It strengthens OpenAI's software development tools and coding assistants."
  },
  "https://openai.com/index/ropes-gray-ai-diligence": {
   "date": "2026-10-30",
@@ -209,6 +244,11 @@
   "summary": "Researchers studying the material UTe₂ under extreme pressure found that it exhibits two distinct types of superconductivity. Finding materials with multiple superconducting flavors is a key step in the search for topological superconductors.",
   "why": "Topological superconductors could eventually enable major breakthroughs and stability improvements in quantum computing hardware."
  },
+ "https://phys.org/news/2026-11-einstein-laws-bottom-mediterranean-sea.html": {
+  "date": "2026-11-05",
+  "summary": "Scientists in the KM3NeT collaboration analyzed nearly 6,000 atmospheric neutrino events detected by the ORCA telescope at the bottom of the Mediterranean Sea. They used this data to test Lorentz invariance, a fundamental principle of Einstein's theory of relativity.",
+  "why": "Testing this principle helps physicists investigate potential clues for reconciling gravity with quantum mechanics."
+ },
  "https://phys.org/news/2026-11-fingerprints-noisy-random-quantum.html": {
   "date": "2026-11-04",
   "summary": "This work explores the mathematical relationship between the randomization process of shuffling a quantum system and the degradation caused by the external environment. It addresses how to identify the combined effects of internal shuffling and environmental noise.",
@@ -224,15 +264,30 @@
   "summary": "Researchers are exploring the use of single molecules as fundamental building blocks to help transmit quantum information via light. This technology is aimed at connecting separate quantum computers into larger, long-distance quantum networks.",
   "why": "Developing reliable ways to transmit quantum information across distances is essential for scaling quantum networks."
  },
+ "https://phys.org/news/2026-11-pair-pulses-amplify-motion-atomic.html": {
+  "date": "2026-11-05",
+  "summary": "Researchers used a carefully timed pair of ultrashort laser pulses to control and amplify the motion of atomic layers in a quantum material. The light excites electrons, which in turn exert forces on atomic nuclei to shift crystal structures on a femtosecond timescale.",
+  "why": "This precise optical control offers new ways to manipulate the fascinating properties of quantum materials."
+ },
  "https://phys.org/news/2026-11-quantum-bits-reliable.html": {
   "date": "2026-11-04",
   "summary": "Researchers discovered that introducing a single additional measurement before performing a series of quantum operations can cut error rates in quantum bits by more than half. This experiment demonstrates a simple yet effective way to make quantum bits more reliable.",
   "why": "Improving quantum bit reliability is a crucial step toward building practical, error-resistant quantum computers."
  },
+ "https://phys.org/news/2026-11-superinductor-silicon-circuit.html": {
+  "date": "2026-11-05",
+  "summary": "Researchers from nanoGUNE and partner institutions created a new superinductor integrated into a standard silicon chip. The device was manufactured using a commercial complementary metal-oxide-semiconductor (CMOS) process.",
+  "why": "This development makes advanced quantum hardware components easier to build using existing semiconductor manufacturing techniques."
+ },
  "https://phys.org/news/2026-11-theoretical-foundation-potentially-error-resistant.html": {
   "date": "2026-11-03",
   "summary": "A recent experiment provides supportive evidence for topological quantum computing, a method designed to make quantum data storage less vulnerable to errors. This approach uses special quantum states that are naturally more resistant to local disturbances.",
   "why": "Overcoming error sensitivity is a major hurdle in building practical, large-scale quantum computers."
+ },
+ "https://quantamagazine.org/new-research-tests-whether-ai-models-know-their-own-thoughts-20261104": {
+  "date": "2026-11-05",
+  "summary": "Researchers are injecting artificial \"thoughts\" directly into large language models to explore whether these systems can introspect. The study aims to map out how well AI models understand their own internal processing and states.",
+  "why": "Understanding AI introspection could lead to more transparent, self-aware, and reliable language models."
  },
  "https://quantumcomputingreport.com/alice-bob-demonstrates-multi-hour-physical-bit-flip-suppression-on-single-cat-and-helium-2-processors": {
   "date": "2026-11-04",
@@ -248,6 +303,16 @@
   "date": "2026-11-01",
   "summary": "Physicists demonstrated record-breaking 6.8-nanosecond single-qubit operations with over 99.98% accuracy on a superconducting processor. They used a new pulse-shaping method called R2D to prevent unwanted energy leakage during ultrafast gate execution. While this marks a major performance milestone, scaling the technique to multi-qubit setups remains a future challenge.",
   "why": "Achieving both ultrafast speeds and ultra-high accuracy in superconducting qubits brings researchers closer to more efficient quantum processors."
+ },
+ "https://quantumcomputingreport.com/ibm-quantum-and-quics-deploy-ai-agents-to-discover-over-500-high-efficiency-magic-state-factories": {
+  "date": "2026-11-05",
+  "summary": "Researchers from IBM Quantum and QuICS used AI agents and solvers to discover over 500 new high-efficiency \"magic-state factories.\" These factories generate specialized states needed for quantum computing with much lower resource requirements.",
+  "why": "Lowering resource requirements is a key step toward making fault-tolerant quantum computing practical."
+ },
+ "https://quantumcomputingreport.com/ionq-completes-1-15b-acquisition-of-elisity-to-integrate-zero-trust-with-quantum-security": {
+  "date": "2026-11-05",
+  "summary": "IonQ has acquired Elisity for $1.15 billion to combine zero-trust cybersecurity with its own quantum security technologies. This move allows IonQ to enter the enterprise IT security market by offering both real-time breach containment and quantum-resistant encryption.",
+  "why": "It expands IonQ's business into enterprise IT security and addresses both immediate and long-term data protection needs."
  },
  "https://quantumcomputingreport.com/lanl-and-cornell-researchers-demonstrate-extraction-of-quantum-information-structures-from-condensed-matter-dynamical-simulations": {
   "date": "2026-10-29",
@@ -273,6 +338,11 @@
   "date": "2026-10-30",
   "summary": "The UK Space Agency and DSIT released a roadmap outlining strategic quantum technology priorities for space between 2035 and 2040. The plan focuses on four key investment themes—timing, sensing, communications, and computing—to move prototypes into flight-ready systems.",
   "why": "It establishes a structured national plan to overcome engineering hurdles and build sovereign UK industrial capabilities in space-based quantum tech."
+ },
+ "https://quantumcomputingreport.com/universal-quantum-details-iterative-redecode-scheme-for-fast-transversal-fault-tolerant-logic": {
+  "date": "2026-11-05",
+  "summary": "Universal Quantum introduced an Iterative Redecode Scheme that tackles the error-correlation bottleneck in quantum computers. By combining local error-matching techniques with deterministic Pauli-frame propagation, the system achieves significantly lower logical error rates.",
+  "why": "This decoding architecture helps build more efficient and accurate fault-tolerant quantum hardware."
  },
  "https://quantumcomputingreport.com/university-of-sydney-demonstrates-multi-qubit-logical-entanglement-and-170-round-stability-on-ibm-square-lattice-nighthawk-r2-processor": {
   "date": "2026-10-29",
@@ -309,10 +379,20 @@
   "summary": "A new version of the LLM command-line tool and Python library has been released, bringing two months of features, fixes, and support for additional models. The update introduces a cheaper default model, enhanced embedding support for multimedia content, and includes contributions heavily assisted by AI tools.",
   "why": "It streamlines the management and configuration of multiple large language models while showcasing practical workflows for AI-assisted software maintenance."
  },
+ "https://simonwillison.net/2026/Nov/3/datasette-agent": {
+  "date": "2026-11-05",
+  "summary": "The release of datasette-agent 0.5a0 introduces a new 'panel' feature that allows an AI chat agent to sit alongside Datasette pages like tables or queries. Users can now prompt database-backed applications into existence and modify them directly from the side panel.",
+  "why": "It streamlines the creation and modification of database-backed web applications using conversational AI."
+ },
  "https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights": {
   "date": "2026-11-04",
   "summary": "Recent findings demonstrate that large language models like GPT-6 Astra can natively read, interpret, and modify the raw numerical weights of other machine learning networks. The author found that even a smaller model running locally on a laptop can successfully interpret model weights.",
   "why": "This capability, known as weight-space programming, could drastically change how artificial intelligence models are analyzed, debugged, and optimized without traditional training loops."
+ },
+ "https://simonwillison.net/2026/Nov/4/datasette-apps": {
+  "date": "2026-11-05",
+  "summary": "Release 0.3a0 of datasette-apps improves how custom HTML applications are hosted and edited inside Datasette, particularly when using AI tools via Datasette Agent. Users can now easily tag apps using hashtag autocompletion, and the agent gains new tools to securely manage stored queries and app creation.",
+  "why": "It streamlines the creation and management of custom HTML applications within Datasette using artificial intelligence."
  },
  "https://simonwillison.net/2026/Oct/29/api-credits": {
   "date": "2026-10-30",
@@ -393,6 +473,11 @@
   "date": "2026-11-02",
   "summary": "OpenAI is considering rebranding traditional data centers as \"AI compute campuses.\" The shift aims to address the deep unpopularity associated with standard data centers.",
   "why": "It highlights how tech companies are using public relations and new naming conventions to reframe the massive physical footprint of artificial intelligence infrastructure."
+ },
+ "https://techcrunch.com/2026/11/04/almost-no-one-uses-ai-agents-to-book-their-uber-company-says": {
+  "date": "2026-11-05",
+  "summary": "During its busiest week last quarter, ride-sharing company Uber recorded a total of only four ride bookings made through an automated AI agent. This shows that consumer adoption of autonomous digital assistants for everyday tasks remains extremely low.",
+  "why": "It highlights the current gap between the heavy hype surrounding AI agents and their actual, real-world consumer usage."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -483,6 +568,21 @@
   "date": "2026-11-04",
   "summary": "Universal Quantum launched the iQPU, an integrated quantum processing unit that combines a large trapped-ion compute surface with low-noise controls and modular chip-to-chip links. The design addresses key manufacturing, scaling, and deployment challenges in quantum computing.",
   "why": "Modular chip architectures could provide a practical path to scaling up quantum computers cost-effectively."
+ },
+ "https://thequantuminsider.com/2026/11/04/cannes-world-quantum-festival-november-17-18": {
+  "date": "2026-11-05",
+  "summary": "The World Quantum Cannes Festival is set to take place on November 17-18 at the Palais des Festivals et des Congrès in Cannes. Driven by local governments and academic researchers, this pioneering event is dedicated to exploring quantum technology.",
+  "why": "It highlights growing international regional initiatives and events aimed at advancing and showcasing quantum technology."
+ },
+ "https://thequantuminsider.com/2026/11/04/ionq-completes-acquisition-zero-trust-security-company-elisity": {
+  "date": "2026-11-05",
+  "summary": "IonQ has completed its acquisition of Elisity, Inc., a Zero Trust security company, in an all-stock transaction. The integration adds Zero Trust technology to IonQ's existing post-quantum cryptography and quantum key distribution capabilities.",
+  "why": "It strengthens IonQ's comprehensive quantum security strategy by combining network security technology with quantum-era cryptography."
+ },
+ "https://thequantuminsider.com/2026/11/04/ionq-quantumct-quantum-computing-access-connecticut": {
+  "date": "2026-11-05",
+  "summary": "IonQ has partnered with QuantumCT, a statewide initiative in Connecticut, to expand local access to quantum computing. Under the agreement, QuantumCT will purchase and provide cloud access to IonQ's trapped-ion quantum computers for quantum-focused organizations based in Connecticut.",
+  "why": "This partnership broadens regional access to advanced quantum hardware to drive economic development and innovation."
  },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
