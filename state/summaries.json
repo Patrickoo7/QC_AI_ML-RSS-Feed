@@ -169,6 +169,41 @@
   "summary": "This paper presents a concise technical guide that maps out the diverse generative AI landscape by categorizing models into three main generation routes: direct transformation, sequential conditional construction, and iterative updating. It connects these pathways to the underlying modeling principles and sampling procedures that enable models to produce new data.",
   "why": "It offers a unified conceptual framework to help researchers and developers navigate and understand the growing variety of generative AI architectures."
  },
+ "https://arxiv.org/abs/2611.25088": {
+  "date": "2026-11-21",
+  "summary": "Researchers introduced BuggyMLE, a framework that injects controlled bugs into multi-file machine learning repositories to test AI engineering capabilities across varying difficulty levels. Testing 14 models showed that top solve rates drop significantly from 95% to 9% as tasks become harder.",
+  "why": "It creates more realistic, complex benchmarks needed to push autonomous AI agents toward true machine learning engineering."
+ },
+ "https://arxiv.org/abs/2611.25095": {
+  "date": "2026-11-21",
+  "summary": "Researchers adapted a measurement-free error-correction protocol to a superconducting circuit setup to tackle photon loss in quantum systems. Using numerical simulations, they demonstrated that the protocol corrects single-photon loss with 99% fidelity and extends the logical lifetime of the qubit beyond break-even performance.",
+  "why": "This work demonstrates a practical approach to lower-level quantum error correction, advancing the development of fault-tolerant quantum computers."
+ },
+ "https://arxiv.org/abs/2611.25597": {
+  "date": "2026-11-21",
+  "summary": "The authors introduce decision-focused reinforcement learning (DFRL), which trains large language models to minimize the real-world costs of decisions rather than just maximizing prediction accuracy. Tests on tasks like inventory planning showed that this approach significantly reduces decision errors compared to standard methods.",
+  "why": "It bridges the gap between making accurate text predictions and making optimal practical decisions in complex scenarios."
+ },
+ "https://arxiv.org/abs/2611.25880": {
+  "date": "2026-11-21",
+  "summary": "Researchers created a specialized computer language to rewrite decoding algorithms used for quantum error correction. By combining human insights with automated searches, they developed decoders that run significantly faster and make fewer errors than existing versions.",
+  "why": "This approach bridges human intuition and machine optimization to unlock much faster and more reliable quantum error correction."
+ },
+ "https://arxiv.org/abs/2611.26050": {
+  "date": "2026-11-21",
+  "summary": "Researchers analyzed over five million records on the Hugging Face platform to see how developers are reacting to the European Union's AI Act. They found that explicit mentions of the regulation are rare, with existing references mostly focusing on compliance claims or assigning responsibility to others rather than detailed implementation.",
+  "why": "It offers a first look at how the AI developer community is practically engaging with major new regulatory frameworks."
+ },
+ "https://arxiv.org/abs/2611.26329": {
+  "date": "2026-11-21",
+  "summary": "Researchers introduced \"code quilts,\" a new method to directly measure joint logical operators between multiple quantum codes without needing extra auxiliary qubits. Through empirical analysis on codes like bivariate bicycle and surface codes, they found quilt configurations for thousands of randomly selected logical operators.",
+  "why": "This technique could simplify how quantum computers perform universal logic operations by reducing the hardware overhead usually required for error correction."
+ },
+ "https://arxiv.org/abs/2611.26349": {
+  "date": "2026-11-21",
+  "summary": "Researchers developed Perfumer, an AI agent framework powered by large language models that speeds up complex materials science calculations. By coupling automated tools with specialized predictive models, it achieved a 2.75-fold speedup in structural refinement and rapidly predicts electronic band energies.",
+  "why": "It drastically accelerates first-principles computational workflows using natural-language requests and machine learning."
+ },
  "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
   "date": "2026-11-04",
   "summary": "Google Antigravity introduces new Cheminformatics Skills designed to accelerate drug discovery. The tools help search chemical compounds and propose novel rigidified macrocycles (large ring-shaped molecules often used in drug design).",
@@ -203,6 +238,11 @@
   "date": "2026-10-30",
   "summary": "OpenAI employs a layered monitoring system to catch frontier artificial intelligence model misalignment and unauthorized agent actions. This setup allows human responders to step in before any incidents grow worse.",
   "why": "It helps maintain safety and control over advanced AI systems as their capabilities expand."
+ },
+ "https://openai.com/index/introducing-medchembench": {
+  "date": "2026-11-21",
+  "summary": "MedChemBench is a tool designed to evaluate how effectively AI models can understand molecular structures, reason using experimental data, and select chemical compounds. It focuses on testing early-stage drug discovery capabilities.",
+  "why": "It provides a standardized way to measure and improve AI's utility in finding promising new medicines."
  },
  "https://openai.com/index/legora": {
   "date": "2026-10-29",
@@ -284,6 +324,11 @@
   "summary": "Scientists in the KM3NeT collaboration analyzed nearly 6,000 atmospheric neutrino events detected by the ORCA telescope at the bottom of the Mediterranean Sea. They used this data to test Lorentz invariance, a fundamental principle of Einstein's theory of relativity.",
   "why": "Testing this principle helps physicists investigate potential clues for reconciling gravity with quantum mechanics."
  },
+ "https://phys.org/news/2026-11-excitons-mimic-atom-thin-material.html": {
+  "date": "2026-11-21",
+  "summary": "Yale researchers experimentally observed energy-carrying composite particles (excitons) moving in an unexpected way in an atom-thin material, confirming a decade-old quantum prediction. This behavior mimics light and was published in Nature Physics.",
+  "why": "This discovery could lead to advances in quantum technologies, solar energy, and LEDs."
+ },
  "https://phys.org/news/2026-11-fingerprints-noisy-random-quantum.html": {
   "date": "2026-11-04",
   "summary": "This work explores the mathematical relationship between the randomization process of shuffling a quantum system and the degradation caused by the external environment. It addresses how to identify the combined effects of internal shuffling and environmental noise.",
@@ -319,6 +364,11 @@
   "summary": "Researchers at Paderborn University used Germany's first scalable photonic quantum computer—a 'Gaussian boson sampler' that uses light particles—to investigate which quantum resources drive device performance. Photonics-based quantum computers can tackle complex mathematical problems that challenge or exceed traditional supercomputers.",
   "why": "Understanding these fundamental performance drivers could revolutionize fields like energy, chemical research, and secure communications."
  },
+ "https://phys.org/news/2026-11-spiraling-quantum-motion-diamond-sensors.html": {
+  "date": "2026-11-21",
+  "summary": "Researchers are utilizing tiny defects in diamond crystals called nitrogen-vacancy centers, which act like tiny magnets due to their quantum spins. These defects allow the diamond to function as a highly sensitive magnetic field detector.",
+  "why": "It enables ultra-sensitive detection capabilities using the quantum properties of diamond lattices."
+ },
  "https://phys.org/news/2026-11-superinductor-silicon-circuit.html": {
   "date": "2026-11-05",
   "summary": "Researchers from nanoGUNE and partner institutions created a new superinductor integrated into a standard silicon chip. The device was manufactured using a commercial complementary metal-oxide-semiconductor (CMOS) process.",
@@ -344,6 +394,11 @@
   "summary": "Alice & Bob demonstrated macroscopic bit-flip lifetimes exceeding one hour on their bosonic cat-qubit hardware. Their single-qubit device and 12-qubit Helium 2 processor achieved idle lifetimes ranging from 44 minutes to over four hours. This validates their fault-tolerant architecture and brings them closer to active logical error correction.",
   "why": "This breakthrough provides crucial experimental validation that could significantly reduce the hardware overhead needed for fault-tolerant quantum computing."
  },
+ "https://quantumcomputingreport.com/bmo-demonstrates-quantum-utility-in-game-theoretic-machine-learning-feature-selection-on-ibm-nighthawk-r2": {
+  "date": "2026-11-21",
+  "summary": "BMO Financial Group, DUTH, and IBM used quantum processors to run a game-theoretic machine learning workflow for selecting financial features. The quantum method achieved quality comparable to classical techniques while using significantly fewer algorithmic samples.",
+  "why": "It demonstrates practical quantum utility in solving real-world financial machine learning problems."
+ },
  "https://quantumcomputingreport.com/firstqfm-demonstrates-quantum-reservoir-computing-on-rigettis-108-qubit-processor-to-outperform-classical-financial-benchmarks": {
   "date": "2026-11-04",
   "summary": "FirstQFM, SW7 Group, and Rigetti Computing used a 108-qubit quantum processor to run a financial forecasting pilot called quantum reservoir computing. The system outperformed traditional machine learning models and time-series foundation models on financial benchmarks. It demonstrates that near-term quantum processors can be used efficiently for quantitative finance tasks.",
@@ -353,6 +408,11 @@
   "date": "2026-11-01",
   "summary": "Physicists demonstrated record-breaking 6.8-nanosecond single-qubit operations with over 99.98% accuracy on a superconducting processor. They used a new pulse-shaping method called R2D to prevent unwanted energy leakage during ultrafast gate execution. While this marks a major performance milestone, scaling the technique to multi-qubit setups remains a future challenge.",
   "why": "Achieving both ultrafast speeds and ultra-high accuracy in superconducting qubits brings researchers closer to more efficient quantum processors."
+ },
+ "https://quantumcomputingreport.com/google-quantum-ai-demonstrates-measurement-contextuality-across-105-qubits-on-willow-processors": {
+  "date": "2026-11-21",
+  "summary": "Google Quantum AI demonstrated quantum measurement contextuality across large two-dimensional arrays of 72 and 105 qubits on Willow processors. The experiments confirmed that quantum properties do not have predetermined values independent of how they are measured.",
+  "why": "This establishes a vital hardware benchmark for coherent control errors that impacts fault-tolerant computing and molecular simulations."
  },
  "https://quantumcomputingreport.com/ibm-quantum-and-quics-deploy-ai-agents-to-discover-over-500-high-efficiency-magic-state-factories": {
   "date": "2026-11-05",
@@ -384,6 +444,11 @@
   "summary": "Quint Computing secured €9.1 million in seed funding and a €2.2 million grant to commercialize its hardware-level quantum error-correction architecture. The patented design uses continuous electrical control in superconducting circuits to reduce physical error-correction overhead by up to 100 times. This approach aims to stabilize circuit elements against noise and lower cryogenic heat loads.",
   "why": "This funding supports technology that could make quantum error correction drastically more efficient and scalable."
  },
+ "https://quantumcomputingreport.com/researchers-introduce-qeclean-framework-to-formally-verify-quantum-error-correcting-codes-in-lean-4": {
+  "date": "2026-11-21",
+  "summary": "Researchers introduced QECLean, an open-source framework built with the Lean 4 proof assistant to formally verify quantum error-correcting codes. The framework successfully verified complex codes, including an IBM 360-qubit code and infinite planar code families.",
+  "why": "This provides a rigorous way to validate AI-discovered codes and future quantum compilers using mathematical proof."
+ },
  "https://quantumcomputingreport.com/sandia-and-quantinuum-introduce-logical-gate-set-tomography-to-map-fault-tolerant-qubit-noise": {
   "date": "2026-11-01",
   "summary": "Researchers from Sandia and Quantinuum developed a new protocol called Logical GST to map and analyze noise in fault-tolerant logical qubits. Tested on Quantinuum's trapped-ion system, the method confirmed standard assumptions about error correction while uncovering subtle hidden noise patterns. This diagnostic tool helps scientists better understand and improve error-corrected quantum computers.",
@@ -414,6 +479,11 @@
   "summary": "This blog post discusses a game that can only be won by utilizing a quantum computer.",
   "why": "It highlights unique computational advantages available exclusively through quantum mechanics."
  },
+ "https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini": {
+  "date": "2026-11-21",
+  "summary": "This blog post discusses how Google Duplex technology has evolved to make phone calls to businesses on your behalf using the Gemini artificial intelligence model. It highlights the integration of automated calling capabilities into Google's advanced generative AI system.",
+  "why": "It shows how conversational AI is moving from simple digital assistants to performing real-world tasks like making phone calls for users."
+ },
  "https://scottaaronson.blog/?p=10232": {
   "date": "2026-10-31",
   "summary": "Dana Moshkovitz has been spending her sabbatical at the Simons Institute trying to understand OpenAI's recent proof related to Subhash Khot's Unique Games Conjecture. This long-standing mathematical problem has been the focus of her research for over a decade.",
@@ -423,6 +493,11 @@
   "date": "2026-11-01",
   "summary": "A new podcast episode features physicist Brian Greene discussing the rapid advancements in artificial intelligence. The conversation focuses on AI's growing ability to solve major, long-standing open math problems.",
   "why": "It highlights the accelerating impact of AI capabilities on fundamental scientific and mathematical research."
+ },
+ "https://scottaaronson.blog/?p=10344": {
+  "date": "2026-11-21",
+  "summary": "A blog post discusses historical quotes regarding the Riemann Hypothesis and references a remark that searching for a rigorous proof was provisionally put aside.",
+  "why": "It touches upon one of the most famous unsolved problems in mathematics."
  },
  "https://simonwillison.net/2026/Nov/1/delete-uv-lock-first": {
   "date": "2026-11-02",
@@ -443,6 +518,11 @@
   "date": "2026-11-04",
   "summary": "A new version of the LLM command-line tool and Python library has been released, bringing two months of features, fixes, and support for additional models. The update introduces a cheaper default model, enhanced embedding support for multimedia content, and includes contributions heavily assisted by AI tools.",
   "why": "It streamlines the management and configuration of multiple large language models while showcasing practical workflows for AI-assisted software maintenance."
+ },
+ "https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad": {
+  "date": "2026-11-21",
+  "summary": "AI platform founder Claire Vo shared in a YouTube video that her product ChatPRD is facing severe token fraud from groups exploiting free trials to resell AI tokens or run commercial projects like Roblox map studios. Consequently, she is shutting down free trials entirely to stop the abuse.",
+  "why": "It highlights the growing economic and security challenges AI builders face from automated fraud and resource theft."
  },
  "https://simonwillison.net/2026/Nov/3/datasette-agent": {
   "date": "2026-11-05",
@@ -543,6 +623,11 @@
   "date": "2026-11-05",
   "summary": "During its busiest week last quarter, ride-sharing company Uber recorded a total of only four ride bookings made through an automated AI agent. This shows that consumer adoption of autonomous digital assistants for everyday tasks remains extremely low.",
   "why": "It highlights the current gap between the heavy hype surrounding AI agents and their actual, real-world consumer usage."
+ },
+ "https://techcrunch.com/2026/11/19/anthropics-7-founders-cashed-out-nearly-2b-in-record-breaking-ipo": {
+  "date": "2026-11-21",
+  "summary": "Anthropic held an IPO priced at $83 per share, raising nearly $105 billion for the company. Through this offering, the company's seven founders each cashed out nearly $280 million.",
+  "why": "This represents a massive financial milestone and liquidity event for one of the leading artificial intelligence companies."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -659,6 +744,21 @@
   "summary": "A Google-led research team used a quantum chip with entangled qubits to outperform the best classical strategies in specialized games that prevented players from communicating. The tests demonstrated how quantum entanglement enables coordinated behavior that classical limits otherwise restrict.",
   "why": "It provides another benchmark showing quantum systems performing tasks beyond classical capabilities."
  },
+ "https://thequantuminsider.com/2026/11/20/how-the-department-of-commerces-quantum-awards-work-and-what-companies-give-in-return": {
+  "date": "2026-11-21",
+  "summary": "The U.S. Department of Commerce is offering quantum computing research funding tied to government equity and project commitments. Disclosed filings from companies like Rigetti, D-Wave, and Quantinuum reveal how these public-private funding agreements operate in practice.",
+  "why": "It highlights a growing model of direct government financial involvement and equity stake in the commercial quantum computing sector."
+ },
+ "https://thequantuminsider.com/2026/11/20/kt-lg-electronics-quantum-secure-direct-communication": {
+  "date": "2026-11-21",
+  "summary": "KT and LG Electronics successfully sent and recovered image and text data using a quantum secure direct communication system. This next-generation quantum technology carries information directly within the quantum states.",
+  "why": "It represents a step forward in ultra-secure, next-generation communications."
+ },
+ "https://thequantuminsider.com/2026/11/20/mastercard-quantum-advisory-practice-financial-services": {
+  "date": "2026-11-21",
+  "summary": "Mastercard has launched a new quantum advisory practice aimed at the financial services sector. The initiative is designed to help financial institutions manage cybersecurity risks and explore quantum applications such as fraud detection and operations optimization.",
+  "why": "It reflects the financial industry's growing urgency to prepare infrastructure for the future risks and capabilities of quantum computing."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -678,6 +778,11 @@
   "date": "2026-11-03",
   "summary": "OpenAI announced its \"Grid Protectors Program\" for a new data center in Georgia, pledging to free up to 1,000 megawatts of power during emergencies or extreme weather. This reserve energy is intended to support nearby areas and power around 700,000 homes when the local grid is strained.",
   "why": "This initiative aims to address community concerns and power grid strains associated with the massive energy demands of modern AI data centers."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1038390/signal-blocking-ai-agent-screenshots-mobile-app": {
+  "date": "2026-11-21",
+  "summary": "Signal is blocking screenshots on Android and iOS devices to prevent operating system AI agents from reading user messages and private data. The company argues that AI assistants that analyze on-screen information undermine its ability to guarantee privacy.",
+  "why": "This highlights a growing clash between automated operating-system AI features and user privacy expectations in messaging apps."
  },
  "https://theverge.com/gadgets/1013375/muse-charm-gadgets-preview-waveshare-esp32-claude-vibe-code": {
   "date": "2026-11-01",
