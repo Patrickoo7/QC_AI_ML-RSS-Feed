@@ -359,6 +359,11 @@
   "summary": "Researchers discovered that introducing a single additional measurement before performing a series of quantum operations can cut error rates in quantum bits by more than half. This experiment demonstrates a simple yet effective way to make quantum bits more reliable.",
   "why": "Improving quantum bit reliability is a crucial step toward building practical, error-resistant quantum computers."
  },
+ "https://phys.org/news/2026-11-quantum-software-classical-benchmark-molecular.html": {
+  "date": "2026-11-22",
+  "summary": "Quantum software successfully matched a classical benchmark for predicting molecular interactions, a crucial process for drug discovery. Computationally modeling these interactions can help reduce costly and lengthy laboratory work.",
+  "why": "It shows progress in using quantum computing to tackle complex molecular problems that are often difficult for classical computers."
+ },
  "https://phys.org/news/2026-11-scalable-photonic-quantum-insights-fundamentals.html": {
   "date": "2026-11-20",
   "summary": "Researchers at Paderborn University used Germany's first scalable photonic quantum computer—a 'Gaussian boson sampler' that uses light particles—to investigate which quantum resources drive device performance. Photonics-based quantum computers can tackle complex mathematical problems that challenge or exceed traditional supercomputers.",
@@ -414,6 +419,11 @@
   "summary": "Google Quantum AI demonstrated quantum measurement contextuality across large two-dimensional arrays of 72 and 105 qubits on Willow processors. The experiments confirmed that quantum properties do not have predetermined values independent of how they are measured.",
   "why": "This establishes a vital hardware benchmark for coherent control errors that impacts fault-tolerant computing and molecular simulations."
  },
+ "https://quantumcomputingreport.com/harvard-quera-and-caltech-design-single-shot-magic-state-factories-for-quantum-ldpc-codes-with-10-40x-lower-overhead": {
+  "date": "2026-11-22",
+  "summary": "Researchers from Harvard, QuEra, and Caltech created a new fault-tolerant quantum magic state factory design for qLDPC codes. This architecture uses 3D and 4D balanced-product codes to lower space-time resource costs by 10 to 40 times while reaching very low logical error rates.",
+  "why": "This significant drop in resource overhead brings practical, fault-tolerant quantum computing much closer to reality."
+ },
  "https://quantumcomputingreport.com/ibm-quantum-and-quics-deploy-ai-agents-to-discover-over-500-high-efficiency-magic-state-factories": {
   "date": "2026-11-05",
   "summary": "Researchers from IBM Quantum and QuICS used AI agents and solvers to discover over 500 new high-efficiency \"magic-state factories.\" These factories generate specialized states needed for quantum computing with much lower resource requirements.",
@@ -439,6 +449,11 @@
   "summary": "Quantinuum's Chief Scientist argues that high physical gate accuracy is much more important for fault-tolerant scaling than raw operating speed. He points to their trapped-ion architecture as an example, noting its very low error rates, and states that Quantinuum plans to accelerate its slower gate speeds by 2029. This strategy prioritizes precision over speed in the race to build commercially viable quantum machines.",
   "why": "It highlights a key design philosophy in hardware development that could dictate how future fault-tolerant quantum computers are engineered."
  },
+ "https://quantumcomputingreport.com/qubit-pharmaceuticals-sorbonne-universite-and-q-ctrl-demonstrate-3d-protein-hydration-site-prediction-on-ibm-heron-processors": {
+  "date": "2026-11-22",
+  "summary": "Teams from Qubit Pharmaceuticals, Sorbonne Université, and Q-CTRL used up to 123 qubits on IBM Heron processors to predict 3D protein hydration sites for drug discovery. Their quantum method outperformed certain classical techniques by finding lower-energy solutions and better sampling probabilities.",
+  "why": "This demonstration marks an important step toward practical quantum-assisted drug discovery, with future scaling expected to unlock broader utility."
+ },
  "https://quantumcomputingreport.com/quint-computing-secures-e9-1m-10-2m-usd-seed-round-to-scale-hardware-level-quantum-error-correction": {
   "date": "2026-11-04",
   "summary": "Quint Computing secured €9.1 million in seed funding and a €2.2 million grant to commercialize its hardware-level quantum error-correction architecture. The patented design uses continuous electrical control in superconducting circuits to reduce physical error-correction overhead by up to 100 times. This approach aims to stabilize circuit elements against noise and lower cryogenic heat loads.",
@@ -463,6 +478,11 @@
   "date": "2026-11-05",
   "summary": "Universal Quantum introduced an Iterative Redecode Scheme that tackles the error-correlation bottleneck in quantum computers. By combining local error-matching techniques with deterministic Pauli-frame propagation, the system achieves significantly lower logical error rates.",
   "why": "This decoding architecture helps build more efficient and accurate fault-tolerant quantum hardware."
+ },
+ "https://quantumcomputingreport.com/university-of-innsbruck-parityqc-and-quera-turn-rydberg-array-embeddings-into-intrinsic-error-correcting-codes": {
+  "date": "2026-11-22",
+  "summary": "Scientists from the University of Innsbruck, ParityQC, and QuEra found that extra auxiliary qubits in neutral-atom processors naturally form a classical error-correcting code when solving optimization problems. By pairing this with a new Cluster decoder tested on QuEra's Aquila processor, they achieved high error-correction thresholds and successfully recovered exact solutions where traditional methods failed.",
+  "why": "It shows that hardware-specific side effects can be repurposed as built-in error correction to substantially boost quantum processor reliability."
  },
  "https://quantumcomputingreport.com/university-of-sydney-demonstrates-multi-qubit-logical-entanglement-and-170-round-stability-on-ibm-square-lattice-nighthawk-r2-processor": {
   "date": "2026-10-29",
@@ -518,6 +538,11 @@
   "date": "2026-11-04",
   "summary": "A new version of the LLM command-line tool and Python library has been released, bringing two months of features, fixes, and support for additional models. The update introduces a cheaper default model, enhanced embedding support for multimedia content, and includes contributions heavily assisted by AI tools.",
   "why": "It streamlines the management and configuration of multiple large language models while showcasing practical workflows for AI-assisted software maintenance."
+ },
+ "https://simonwillison.net/2026/Nov/20/llm-gemini": {
+  "date": "2026-11-22",
+  "summary": "The llm-gemini 0.38.1 update fixes an oversight by adding support for the 'xhigh' reasoning level for Gemini 4 Hydrogen and Neon models. Testing showed that using the new 'xhigh' setting significantly increases token usage and cost while improving output quality.",
+  "why": "It gives developers using the plugin finer control over advanced reasoning tiers in newer Gemini models."
  },
  "https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad": {
   "date": "2026-11-21",
@@ -628,6 +653,21 @@
   "date": "2026-11-21",
   "summary": "Anthropic held an IPO priced at $83 per share, raising nearly $105 billion for the company. Through this offering, the company's seven founders each cashed out nearly $280 million.",
   "why": "This represents a massive financial milestone and liquidity event for one of the leading artificial intelligence companies."
+ },
+ "https://techcrunch.com/2026/11/21/all-the-ai-agents-that-can-live-in-your-text-messages": {
+  "date": "2026-11-22",
+  "summary": "A curated list highlights the most notable artificial intelligence agents that integrate directly into text messaging apps. These range from general-purpose assistants to specialized agents for family, travel, and work tasks.",
+  "why": "It highlights the growing trend of bringing AI assistants directly into everyday communication channels."
+ },
+ "https://techcrunch.com/2026/11/21/is-selling-an-ai-version-of-your-face-to-this-microdrama-startup-the-future-of-hollywood": {
+  "date": "2026-11-22",
+  "summary": "An actor has licensed their digital face to a microdrama startup, following a trend already popular in China. Industry experts are questioning what the long-term consequences might be if this practice spreads to Hollywood.",
+  "why": "It raises important ethical and employment questions about the use of digital likenesses in the entertainment industry."
+ },
+ "https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance": {
+  "date": "2026-11-22",
+  "summary": "The messaging app Signal is restricting users from taking screenshots on both its Android and iOS applications. This change is being made as the platform confronts the existential threat of AI surveillance.",
+  "why": "It highlights how privacy-focused platforms are hardening their defenses against emerging AI surveillance capabilities."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -759,6 +799,11 @@
   "summary": "Mastercard has launched a new quantum advisory practice aimed at the financial services sector. The initiative is designed to help financial institutions manage cybersecurity risks and explore quantum applications such as fraud detection and operations optimization.",
   "why": "It reflects the financial industry's growing urgency to prepare infrastructure for the future risks and capabilities of quantum computing."
  },
+ "https://thequantuminsider.com/2026/11/21/__trashed-5": {
+  "date": "2026-11-22",
+  "summary": "This test post briefly mentions an announcement regarding a deal between IonQ and Mastercard, alongside references to other quantum companies and organizations like D-Wave, IBM, and Harvard. No detailed technical results or verified announcements are established.",
+  "why": "It serves as a placeholder test item with unstructured references to various industry players."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -788,6 +833,16 @@
   "date": "2026-11-01",
   "summary": "A developer built their own wearable AI companion device, reminiscent of a Tamagotchi, rather than purchasing Meta's upcoming Muse Charm product. The commentary contrasts commercial portable AI toys with DIY alternatives.",
   "why": "It reflects the growing trend of personalized, wearable AI devices and consumer resistance to proprietary hardware."
+ },
+ "https://theverge.com/games/1038099/chess-classic-games-expansion-ai": {
+  "date": "2026-11-22",
+  "summary": "Chess.com is expanding beyond chess by launching a new platform called Classic Games, which includes 10 popular games like mahjong, sudoku, checkers, and backgammon. This follows the earlier launch of Gambit, a poker site without gambling.",
+  "why": "This move transforms Chess.com from a single-game platform into a broader hub for traditional and puzzle games."
+ },
+ "https://theverge.com/podcast/1038701/anthropic-ipo-ai-safety-openai-nvidia-structure": {
+  "date": "2026-11-22",
+  "summary": "This podcast episode features a discussion with The Verge's senior AI reporter Hayden Field about Anthropic's IPO. It explores the financial and strategic questions surrounding the AI lab behind Claude going public on the Nasdaq.",
+  "why": "It examines the tensions between commercialization and safety commitments as major AI labs enter public markets."
  },
  "https://theverge.com/policy/1022880/wikipedia-openai-new-york-times-copyright": {
   "date": "2026-10-31",
