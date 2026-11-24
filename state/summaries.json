@@ -204,6 +204,21 @@
   "summary": "Researchers developed Perfumer, an AI agent framework powered by large language models that speeds up complex materials science calculations. By coupling automated tools with specialized predictive models, it achieved a 2.75-fold speedup in structural refinement and rapidly predicts electronic band energies.",
   "why": "It drastically accelerates first-principles computational workflows using natural-language requests and machine learning."
  },
+ "https://arxiv.org/abs/2611.27300": {
+  "date": "2026-11-24",
+  "summary": "This paper investigates the connections between symplectic matroids, quantum error-correcting stabilizer codes, and quantum secret-sharing schemes. The authors answer several open questions by showing how graphical symplectic matroids yield specific stabilizer codes, constructing recovery maps for secret-sharing, and analyzing how player groups recover secrets using rank formulas.",
+  "why": "It deepens the theoretical foundations linking combinatorial mathematics with quantum error correction and secure quantum communication."
+ },
+ "https://arxiv.org/abs/2611.27626": {
+  "date": "2026-11-24",
+  "summary": "This paper investigates impure quantum locally repairable codes (LRCs) and identifies the key mathematical factor that governs their impurity. The authors developed criteria and construction frameworks to build new families of these quantum error-correcting codes.",
+  "why": "It provides new tools and theoretical insights for designing advanced quantum error-correcting codes."
+ },
+ "https://arxiv.org/abs/2611.27815": {
+  "date": "2026-11-24",
+  "summary": "Researchers proposed an autonomous quantum machine learning framework that performs training entirely within the quantum domain using Riemannian gradient optimization. This approach bypasses the traditional need for repeated quantum measurements and classical feedback loops during training.",
+  "why": "It removes a major scalability bottleneck in quantum machine learning while providing exponential convergence and automatic discovery of hidden data symmetries."
+ },
  "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
   "date": "2026-11-04",
   "summary": "Google Antigravity introduces new Cheminformatics Skills designed to accelerate drug discovery. The tools help search chemical compounds and propose novel rigidified macrocycles (large ring-shaped molecules often used in drug design).",
@@ -218,6 +233,11 @@
   "date": "2026-11-01",
   "summary": "A discussion by Arca's head of AI explores the use of AI agents for complex financial tasks that take days to complete. The piece highlights the importance of persistent memory, custom harnesses, and multi-day agentic workflows.",
   "why": "It illustrates how AI is moving toward handling long-term, multi-step professional workflows rather than just quick prompts."
+ },
+ "https://openai.com/business/customer-stories/richpanel-ai-customer-support": {
+  "date": "2026-11-24",
+  "summary": "Richpanel uses advanced AI models like GPT-6 Astra, Sol, and Luna to power its automated customer support platform. These tools equip AI support agents with necessary procedures and handle customer conversations.",
+  "why": "It helps companies automate half of their customer support operations within a short 30-day timeframe."
  },
  "https://openai.com/index/fair-use-benefits-everyone": {
   "date": "2026-10-31",
@@ -344,6 +364,16 @@
   "summary": "Scientists observed a supersolid quantum state—a phase of matter that combines crystalline structure with fluid-like flow—inside an exciton-polariton Bose-Einstein condensate. Remarkably, unlike previous observations near absolute zero, this phenomenon occurred at room temperature.",
   "why": "Observing exotic quantum states at room temperature opens up new possibilities for studying and utilizing complex quantum phenomena without extreme cooling."
  },
+ "https://phys.org/news/2026-11-local-reveal-global-quantum-properties.html": {
+  "date": "2026-11-24",
+  "summary": "Verifying large quantum devices is difficult because fully reconstructing a quantum state, known as state tomography, becomes impractical as systems grow. However, most experiments only require checking specific properties—such as whether qubits are entangled or if the state is close to a target—rather than a full description.",
+  "why": "Understanding how to efficiently verify quantum states using local measurements is crucial for scaling and validating practical quantum computers."
+ },
+ "https://phys.org/news/2026-11-magnets-extreme-voltage-kind-hall.html": {
+  "date": "2026-11-24",
+  "summary": "Physicists have expanded their understanding of the Hall effect—a phenomenon where an electric current flows perpendicular to an applied voltage. A new paper describes a variant called the fully nonequilibrium response, which is driven by extreme voltage without magnets.",
+  "why": "This discovery broadens our fundamental understanding of quantum and classical physics under extreme conditions."
+ },
  "https://phys.org/news/2026-11-microwave-link-quantum-state.html": {
   "date": "2026-11-20",
   "summary": "Researchers transferred a three-level quantum state using a microwave link. Quantum technologies utilize systems that process information using quantum mechanics, often encoding data in qubits.",
@@ -383,6 +413,11 @@
   "date": "2026-11-05",
   "summary": "Researchers from nanoGUNE and partner institutions created a new superinductor integrated into a standard silicon chip. The device was manufactured using a commercial complementary metal-oxide-semiconductor (CMOS) process.",
   "why": "This development makes advanced quantum hardware components easier to build using existing semiconductor manufacturing techniques."
+ },
+ "https://phys.org/news/2026-11-theoretical-atomic-oscillation-cloverleaf-symmetry.html": {
+  "date": "2026-11-24",
+  "summary": "Researchers have discovered a new type of atomic oscillation in materials called altermagnets. These oscillations exhibit a distinct cloverleaf symmetry, as detailed in a recent theoretical model.",
+  "why": "It advances our knowledge of novel magnetic materials and their microscopic physical properties."
  },
  "https://phys.org/news/2026-11-theoretical-foundation-potentially-error-resistant.html": {
   "date": "2026-11-03",
@@ -524,6 +559,11 @@
   "summary": "A blog post discusses historical quotes regarding the Riemann Hypothesis and references a remark that searching for a rigorous proof was provisionally put aside.",
   "why": "It touches upon one of the most famous unsolved problems in mathematics."
  },
+ "https://scottaaronson.blog/?p=10359": {
+  "date": "2026-11-24",
+  "summary": "A new video features Václav Rozhoň from the \"Polylog\" YouTube channel presenting future mathematical and computational milestones on sticky notes. The casual recording took place at Lighthaven in Berkeley.",
+  "why": "It offers a playful look at major theoretical problems and future possibilities in computer science and mathematics."
+ },
  "https://simonwillison.net/2026/Nov/1/delete-uv-lock-first": {
   "date": "2026-11-02",
   "summary": "A developer working with Python 3.15 found that lingering lock files from the package manager can cause dependency build errors. Deleting the unused lock file resolves compatibility issues caused by outdated package versions.",
@@ -558,6 +598,11 @@
   "date": "2026-11-23",
   "summary": "Graham Dumpleton, creator of mod_wsgi, has introduced Muru, a new AI-assisted Rust server designed for running Python web applications. Over the course of three weeks, he published detailed daily accounts documenting the project's architecture, features, and integration with modern container and Kubernetes environments.",
   "why": "It showcases a novel, open development process for building high-performance production tools for Python web applications using AI assistance."
+ },
+ "https://simonwillison.net/2026/Nov/23/ladybird": {
+  "date": "2026-11-24",
+  "summary": "The Ladybird web browser project has launched its first alpha release for macOS and Linux, making it easy to install without compiling from source. The project builds almost all core browser components from scratch, including its own HTML parser and JavaScript engine.",
+  "why": "It represents a rare, massive effort to build a brand-new, independent web browser engine from the ground up."
  },
  "https://simonwillison.net/2026/Nov/3/datasette-agent": {
   "date": "2026-11-05",
@@ -688,6 +733,16 @@
   "date": "2026-11-23",
   "summary": "Journalist Paris Marx discusses his new book, \"Hyperscale,\" which unpacks the growing backlash against Big Tech's massive data centers. The work explores the societal, environmental, and infrastructural pressures driven by the explosive expansion of these facilities.",
   "why": "It addresses the real-world friction and community resistance surrounding the physical infrastructure powering modern AI and cloud computing."
+ },
+ "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes": {
+  "date": "2026-11-24",
+  "summary": "Anthropic has launched a new developer tool called Claude Ship to help manage the growing volume of AI-generated code. The tool allows AI agents to handle routine code reviews, fixes, and approvals, removing development bottlenecks.",
+  "why": "It addresses the workflow challenges of integrating AI-generated code into software development pipelines."
+ },
+ "https://techcrunch.com/2026/11/23/supertake-raises-20m-to-let-ai-agents-turn-your-market-predictions-into-stock-portfolios": {
+  "date": "2026-11-24",
+  "summary": "Supertake has raised $20 million to fund a platform where AI agents translate user market predictions into actual stock portfolios. Users can invest based on their ideas without needing to manually select individual stocks.",
+  "why": "It represents an emerging intersection of generative AI agents and automated financial investing."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -824,6 +879,21 @@
   "summary": "This test post briefly mentions an announcement regarding a deal between IonQ and Mastercard, alongside references to other quantum companies and organizations like D-Wave, IBM, and Harvard. No detailed technical results or verified announcements are established.",
   "why": "It serves as a placeholder test item with unstructured references to various industry players."
  },
+ "https://thequantuminsider.com/2026/11/23/q-security-launches-with-11-5-million-from-castle-island-ventures-new-york-life-ventures-and-coinbase-ventures": {
+  "date": "2026-11-24",
+  "summary": "Q.security has launched out of stealth mode with $11.5 million in seed funding from investors including Castle Island Ventures, New York Life Ventures, and Coinbase Ventures. The company provides a platform designed to help enterprises discover and complete post-quantum cryptography remediation programs to secure their systems against future quantum computers.",
+  "why": "It highlights growing commercial investment in cybersecurity tools that prepare enterprise infrastructure for the post-quantum era."
+ },
+ "https://thequantuminsider.com/2026/11/23/quera-12-million-doe-ai-quantum-error-correction": {
+  "date": "2026-11-24",
+  "summary": "QuEra Computing has joined a $12 million Department of Energy project led by Harvard called ASQC. The project focuses on using artificial intelligence to design quantum error correction, which helps protect quantum computers from data errors.",
+  "why": "This collaboration could lead to more reliable and fault-tolerant quantum computers for scientific applications."
+ },
+ "https://thequantuminsider.com/2026/11/23/unm-first-quantum-industry-day-new-mexico": {
+  "date": "2026-11-24",
+  "summary": "The University of New Mexico hosted its inaugural Quantum Industry Day to bring together researchers, national laboratories, investors, and industry leaders. The event highlighted the state's growing capabilities and opportunities in the quantum technology sector.",
+  "why": "It fosters collaboration and highlights regional growth within the developing quantum industry ecosystem."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -858,6 +928,11 @@
   "date": "2026-11-01",
   "summary": "A developer built their own wearable AI companion device, reminiscent of a Tamagotchi, rather than purchasing Meta's upcoming Muse Charm product. The commentary contrasts commercial portable AI toys with DIY alternatives.",
   "why": "It reflects the growing trend of personalized, wearable AI devices and consumer resistance to proprietary hardware."
+ },
+ "https://theverge.com/gadgets/1040357/nothing-ear-note-earbuds-ai-recording": {
+  "date": "2026-11-24",
+  "summary": "Nothing has announced the Ear Note, a new pair of earbuds featuring a microphone-equipped charging case. The device records conversations and uses a companion app to provide transcriptions and AI-generated summaries.",
+  "why": "It highlights the growing trend of integrating everyday audio accessories with on-the-go AI transcription tools."
  },
  "https://theverge.com/games/1038099/chess-classic-games-expansion-ai": {
   "date": "2026-11-22",
