@@ -219,6 +219,36 @@
   "summary": "Researchers proposed an autonomous quantum machine learning framework that performs training entirely within the quantum domain using Riemannian gradient optimization. This approach bypasses the traditional need for repeated quantum measurements and classical feedback loops during training.",
   "why": "It removes a major scalability bottleneck in quantum machine learning while providing exponential convergence and automatic discovery of hidden data symmetries."
  },
+ "https://arxiv.org/abs/2611.28341": {
+  "date": "2026-11-25",
+  "summary": "Researchers tested how AI agents behave when software tools fail using a realistic testbed called RetryRealistic. They discovered that agents often silently accept flawed data without retrying, leading to confident, fabricated answers, though adding a verification monitor and reasoning steps helps reduce these errors.",
+  "why": "Understanding and mitigating silent failures in tool-using agents is critical for building reliable automated software workflows."
+ },
+ "https://arxiv.org/abs/2611.30259": {
+  "date": "2026-11-25",
+  "summary": "Researchers show that security benchmarks for AI agents are heavily influenced by \"content-free state\"—arbitrary factors like tool order and Python hash seeds that carry no security information. Changing these factors can alter up to 17% of an agent's verdicts and significantly shift success rates. To fix this, they introduced TARE (Testing Attribution of Reported Effects), a framework that ensures reported security outcomes exceed the random influence of these hidden variables.",
+  "why": "This matters because it exposes a major reliability flaw in current AI security evaluations, providing a method to make benchmark results genuinely trustworthy."
+ },
+ "https://arxiv.org/abs/2611.30303": {
+  "date": "2026-11-25",
+  "summary": "Researchers investigated how structured environmental noise affects bosonic quantum error correction, which uses continuous variables to store quantum information. By injecting engineered noise into a physical quantum system, they observed that photon loss can depend on the specific energy state, pushing logical states outside correctable error spaces. The findings show that realistic, state-dependent dissipation must be factored into future quantum error correction designs.",
+  "why": "Understanding how environmental noise deforming error spaces affects systems is crucial for building reliable, fault-tolerant quantum computers."
+ },
+ "https://arxiv.org/abs/2611.30676": {
+  "date": "2026-11-25",
+  "summary": "Researchers developed a new software framework to simulate quantum error correction in trapped-ion quantum computers, taking physical heating and ion transport into account. The framework tracks the motional energy of individual ions as they are moved around and explicitly schedules necessary cooling operations. Results show that ignoring transport-induced heating prevents logical error rates from decreasing properly.",
+  "why": "It provides a more realistic simulation tool essential for scaling up trapped-ion quantum architectures reliably."
+ },
+ "https://arxiv.org/abs/2611.30738": {
+  "date": "2026-11-25",
+  "summary": "Researchers formulated the problem of finding optimized, operationally equivalent graph states for quantum computing as a state space search. By applying a heuristic search algorithm called greedy best-first search (GBFS), they managed to find graph representations requiring fewer edges and lower circuit depth. Experiments showed that GBFS outperforms existing approaches across various graph classes, including those from quantum LDPC codes.",
+  "why": "It offers a more effective way to reduce the preparation cost and circuit depth of quantum states essential for quantum repeaters and measurement-based computation."
+ },
+ "https://arxiv.org/abs/2611.31064": {
+  "date": "2026-11-25",
+  "summary": "Researchers conducted the first systematic comparison of uncertainty estimates between AI-based climate models and traditional dynamical climate models. They found that AI ensembles show reduced internal variability and produce fewer extreme events, whereas traditional models tend to have larger climate biases and miscalibration.",
+  "why": "Comparing how AI and physics-based models handle uncertainty is vital for accurate climate risk assessment and policy making."
+ },
  "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
   "date": "2026-11-04",
   "summary": "Google Antigravity introduces new Cheminformatics Skills designed to accelerate drug discovery. The tools help search chemical compounds and propose novel rigidified macrocycles (large ring-shaped molecules often used in drug design).",
@@ -243,6 +273,11 @@
   "date": "2026-10-31",
   "summary": "OpenAI published excerpts from various legal briefs submitted by creators, academics, and legal experts. These excerpts argue that the legal doctrine of fair use is essential for supporting AI training and ongoing innovation.",
   "why": "It emphasizes the broad coalition of perspectives arguing that fair use should protect the development of new artificial intelligence technologies."
+ },
+ "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities": {
+  "date": "2026-11-25",
+  "summary": "GPT-6 models were used to design protein structures and sequences utilizing reasoning and code generation. Subsequent lab tests confirmed evidence of binding across five distinct targets.",
+  "why": "It demonstrates how advanced language models can be applied directly to complex biological engineering and protein design."
  },
  "https://openai.com/index/helping-websites-express-ai-training-preferences": {
   "date": "2026-10-31",
@@ -394,6 +429,11 @@
   "summary": "Researchers discovered that introducing a single additional measurement before performing a series of quantum operations can cut error rates in quantum bits by more than half. This experiment demonstrates a simple yet effective way to make quantum bits more reliable.",
   "why": "Improving quantum bit reliability is a crucial step toward building practical, error-resistant quantum computers."
  },
+ "https://phys.org/news/2026-11-quantum-blueprint-path-unusual-entanglement.html": {
+  "date": "2026-11-25",
+  "summary": "Researchers combined their expertise to turn a theoretical concept into a practical blueprint for testing unusual quantum entanglement. Their published work moves this once purely mathematical idea closer to real-world technological testing.",
+  "why": "It bridges abstract quantum theory and actionable experimental physics."
+ },
  "https://phys.org/news/2026-11-quantum-software-classical-benchmark-molecular.html": {
   "date": "2026-11-22",
   "summary": "Quantum software successfully matched a classical benchmark for predicting molecular interactions, a crucial process for drug discovery. Computationally modeling these interactions can help reduce costly and lengthy laboratory work.",
@@ -423,6 +463,11 @@
   "date": "2026-11-03",
   "summary": "A recent experiment provides supportive evidence for topological quantum computing, a method designed to make quantum data storage less vulnerable to errors. This approach uses special quantum states that are naturally more resistant to local disturbances.",
   "why": "Overcoming error sensitivity is a major hurdle in building practical, large-scale quantum computers."
+ },
+ "https://phys.org/news/2026-11-theoretical-sustained-entanglement-diamond-qubits.html": {
+  "date": "2026-11-25",
+  "summary": "Physicists developed a new theoretical model that uses microwave radiation to maintain the entanglement (a close quantum connection) of diamond qubits over longer distances. The approach keeps the qubits driven out of equilibrium while their surrounding material stays in equilibrium, enabling steady-state entanglement.",
+  "why": "This could help overcome key physical limitations in building larger and more stable quantum systems."
  },
  "https://quantamagazine.org/new-research-tests-whether-ai-models-know-their-own-thoughts-20261104": {
   "date": "2026-11-05",
@@ -464,10 +509,25 @@
   "summary": "Researchers from Harvard, QuEra, and Caltech created a new fault-tolerant quantum magic state factory design for qLDPC codes. This architecture uses 3D and 4D balanced-product codes to lower space-time resource costs by 10 to 40 times while reaching very low logical error rates.",
   "why": "This significant drop in resource overhead brings practical, fault-tolerant quantum computing much closer to reality."
  },
+ "https://quantumcomputingreport.com/harvard-quera-nvidia-anthropic-and-three-national-labs-secure-12-million-doe-award-for-ai-driven-quantum-error-correction": {
+  "date": "2026-11-25",
+  "summary": "A high-profile consortium including Harvard, QuEra, NVIDIA, Anthropic, and three National Labs received a $12 million award from the Department of Energy. The ASQC initiative will use artificial intelligence to design quantum error correction methods tailored specifically for scientific computing. This aims to reduce the hardware overhead required for fault-tolerant quantum computers.",
+  "why": "It brings together top-tier academic, industrial, and national laboratory expertise to make quantum error correction practical for complex scientific workloads."
+ },
  "https://quantumcomputingreport.com/ibm-quantum-and-quics-deploy-ai-agents-to-discover-over-500-high-efficiency-magic-state-factories": {
   "date": "2026-11-05",
   "summary": "Researchers from IBM Quantum and QuICS used AI agents and solvers to discover over 500 new high-efficiency \"magic-state factories.\" These factories generate specialized states needed for quantum computing with much lower resource requirements.",
   "why": "Lowering resource requirements is a key step toward making fault-tolerant quantum computing practical."
+ },
+ "https://quantumcomputingreport.com/idemia-secure-transactions-and-ionq-validate-qkd-interoperability-with-idemia-sphere-cybersecurity-platform": {
+  "date": "2026-11-25",
+  "summary": "IDEMIA Secure Transactions and IonQ successfully tested how IonQ's Quantum Key Distribution systems work with the IDEMIA Sphere cybersecurity platform. This integration lets companies manage quantum-generated encryption keys using their current security workflows and hardware.",
+  "why": "It helps critical infrastructure adopt quantum-safe communications without overhauling their existing security systems."
+ },
+ "https://quantumcomputingreport.com/ionq-advances-quantum-assured-navigation-and-timing-with-darpa-airborne-gravimeter-award-and-51-day-maritime-clock-trial": {
+  "date": "2026-11-25",
+  "summary": "IonQ's Vector Atomic subsidiary received a DARPA award to build an airborne quantum gravimeter (a device measuring gravity) and finished a 51-day maritime trial of its optical atomic clock. These quantum-sensing technologies help provide reliable navigation and timing in environments where GPS is unavailable.",
+  "why": "This could greatly improve navigation resilience for defense platforms operating without GPS."
  },
  "https://quantumcomputingreport.com/ionq-completes-1-15b-acquisition-of-elisity-to-integrate-zero-trust-with-quantum-security": {
   "date": "2026-11-05",
@@ -599,10 +659,25 @@
   "summary": "Graham Dumpleton, creator of mod_wsgi, has introduced Muru, a new AI-assisted Rust server designed for running Python web applications. Over the course of three weeks, he published detailed daily accounts documenting the project's architecture, features, and integration with modern container and Kubernetes environments.",
   "why": "It showcases a novel, open development process for building high-performance production tools for Python web applications using AI assistance."
  },
+ "https://simonwillison.net/2026/Nov/23/glm-54": {
+  "date": "2026-11-25",
+  "summary": "Chinese AI lab Z.ai released GLM-5.4, its first model utilizing a looped transformer architecture where a group of layers runs for multiple iterations. This design achieves a deeper network and better reasoning capabilities without increasing the overall parameter count. Similar to other recent models, it uses repeated passes through middle layers to solve complex tasks like agentic coding with fewer tokens.",
+  "why": "It highlights a growing industry trend toward looped architectures that boost AI reasoning efficiency without bloating model size."
+ },
  "https://simonwillison.net/2026/Nov/23/ladybird": {
   "date": "2026-11-24",
   "summary": "The Ladybird web browser project has launched its first alpha release for macOS and Linux, making it easy to install without compiling from source. The project builds almost all core browser components from scratch, including its own HTML parser and JavaScript engine.",
   "why": "It represents a rare, massive effort to build a brand-new, independent web browser engine from the ground up."
+ },
+ "https://simonwillison.net/2026/Nov/24/datasette-charts": {
+  "date": "2026-11-25",
+  "summary": "The new datasette-charts 0.2a0 plugin now integrates with Datasette Agent, allowing users to generate charts simply by chatting with the assistant. Users can ask the AI to create charts from database tables, view them inline, and even have the agent describe changes made in the chart panel.",
+  "why": "It bridges the gap between natural language chat interfaces and interactive data visualization for SQLite databases."
+ },
+ "https://simonwillison.net/2026/Nov/24/llm-inflection-points": {
+  "date": "2026-11-25",
+  "summary": "A keynote reflection on the past year of artificial intelligence highlights three major inflection points in the capabilities of large language models and coding agents. It focuses heavily on the milestone release of advanced models like Claude Opus 4.5, which marked a shift where coding agents became genuinely reliable for tackling complex, multi-system bugs autonomously. This reliability turned coding agents into true daily accelerators for developers.",
+  "why": "It marks the historical shift when AI coding assistants evolved from experimental tools into dependable, day-to-day productivity multipliers."
  },
  "https://simonwillison.net/2026/Nov/3/datasette-agent": {
   "date": "2026-11-05",
@@ -744,6 +819,16 @@
   "summary": "Supertake has raised $20 million to fund a platform where AI agents translate user market predictions into actual stock portfolios. Users can invest based on their ideas without needing to manually select individual stocks.",
   "why": "It represents an emerging intersection of generative AI agents and automated financial investing."
  },
+ "https://techcrunch.com/2026/11/24/anthropic-shares-fall-below-ipo-price-a-worrying-sign-for-ai-startups": {
+  "date": "2026-11-25",
+  "summary": "Anthropic's stock has fallen below its initial public offering price, reflecting a downturn in its valuation. This slump is highlighted as a concerning indicator for the broader financial valuations of artificial intelligence startups.",
+  "why": "It signals potential valuation pressures and changing investor sentiment across the artificial intelligence startup ecosystem."
+ },
+ "https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life": {
+  "date": "2026-11-25",
+  "summary": "A new benchmark evaluating personal AI assistants shows that top models struggle to reliably and safely complete everyday tasks. Many advanced systems still introduce potential new problems when operating independently.",
+  "why": "It highlights the current limitations of deploying consumer-facing AI agents for routine real-world assistance."
+ },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
   "summary": "Businesses often use multiple advanced AI tools simultaneously, but the resulting actions and outcomes can sometimes be confused or incorrect due to a lack of shared context. Integrating enterprise-wide context is presented as key to making these tools work cohesively.",
@@ -768,6 +853,11 @@
   "date": "2026-11-04",
   "summary": "A new method called \"reverse game theory\" is being explored to control powerful AI models. It focuses on designing systems that give AI models strong incentives to follow the rules.",
   "why": "This offers a potential mathematical approach to keeping advanced AI agents safe and aligned with human desires."
+ },
+ "https://technologyreview.com/2026/11/24/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization": {
+  "date": "2026-11-25",
+  "summary": "Enterprise networks are facing heavy strain because companies are rapidly deploying artificial intelligence workloads. In particular, tasks run by agentic AI generate about 450% more network traffic than identical tasks performed by human workers.",
+  "why": "This highlights the urgent need for network modernization to handle the massive data loads generated by modern AI."
  },
  "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048": {
   "date": "2026-10-30",
@@ -893,6 +983,21 @@
   "date": "2026-11-24",
   "summary": "The University of New Mexico hosted its inaugural Quantum Industry Day to bring together researchers, national laboratories, investors, and industry leaders. The event highlighted the state's growing capabilities and opportunities in the quantum technology sector.",
   "why": "It fosters collaboration and highlights regional growth within the developing quantum industry ecosystem."
+ },
+ "https://thequantuminsider.com/2026/11/24/diraq-finalizes-38-million-chips-rd-award-with-u-s-department-of-commerce": {
+  "date": "2026-11-25",
+  "summary": "Quantum computing company Diraq has finalized an agreement with the U.S. Department of Commerce for up to $38 million in federal funding. The award, granted under the CHIPS and Science Act, will be used to accelerate the company's research and development efforts.",
+  "why": "This substantial federal funding provides crucial financial backing to accelerate Diraq's quantum technology research and development."
+ },
+ "https://thequantuminsider.com/2026/11/24/pasqal-leads-european-defence-fund-project-fault-tolerant-quantum-computing": {
+  "date": "2026-11-25",
+  "summary": "Pasqal, ParityQC, and Thales Nederland have launched the CoPaNA project under the European Defence Fund 2025 call. Coordinated by Pasqal, the three-year research initiative focuses on developing fault-tolerant quantum computing using concatenated parity codes on neutral atoms.",
+  "why": "This European defense-backed collaboration aims to advance fault-tolerant quantum architectures using neutral-atom hardware."
+ },
+ "https://thequantuminsider.com/2026/11/24/sealsq-expands-quantum-highway-network-across-the-u-s-and-europe": {
+  "date": "2026-11-25",
+  "summary": "SEALSQ Corp is partnering with data center providers to extend its Quantum Highway network. The initiative connects quantum-secure hardware and software hubs in selected cities across the United States and Europe.",
+  "why": "This expansion broadens the deployment infrastructure for post-quantum security technologies across major international regions."
  },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
