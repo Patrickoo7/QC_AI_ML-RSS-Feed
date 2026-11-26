@@ -249,10 +249,50 @@
   "summary": "Researchers conducted the first systematic comparison of uncertainty estimates between AI-based climate models and traditional dynamical climate models. They found that AI ensembles show reduced internal variability and produce fewer extreme events, whereas traditional models tend to have larger climate biases and miscalibration.",
   "why": "Comparing how AI and physics-based models handle uncertainty is vital for accurate climate risk assessment and policy making."
  },
+ "https://arxiv.org/abs/2611.31403": {
+  "date": "2026-11-26",
+  "summary": "Researchers introduced OmniX, a foundational machine learning model for particle physics that can operate simultaneously on both individual particle jets and full collision events. Tests showed that OmniX matches or exceeds the performance of specialized single-jet or event-only models across multiple datasets.",
+  "why": "It represents a step forward in creating versatile physics foundation models that can capture global correlations across complex particle collision data."
+ },
+ "https://arxiv.org/abs/2611.31514": {
+  "date": "2026-11-26",
+  "summary": "This blueprint outlines a strategic roadmap for the US Department of Energy to deploy fault-tolerant quantum computers (error-corrected quantum systems capable of large-scale calculations) as national scientific tools by 2028. It details steps to achieve at least 100 logical qubits, develop necessary software, and advance scientific applications through the 2030s.",
+  "why": "It provides a concrete government-backed framework for transitioning quantum computing from experimental demonstrations to practical, large-scale scientific infrastructure."
+ },
+ "https://arxiv.org/abs/2611.31962": {
+  "date": "2026-11-26",
+  "summary": "Researchers developed DarkAgent, an autonomous web agent that conceals automation artifacts and uses generative models to mimic human mouse and keyboard behavior. This system achieved an 89% page-access bypass rate on a third-party stealth benchmark, outperforming existing baselines.",
+  "why": "It highlights significant vulnerabilities in current bot detection defenses, showing that coordinated evasion techniques can effectively mimic human behavior online."
+ },
+ "https://arxiv.org/abs/2611.32126": {
+  "date": "2026-11-26",
+  "summary": "Researchers analyzed the entanglement-assisted quantum Singleton bound, which estimates the resources needed for quantum error-correcting codes that use shared entangled pairs. They determined precisely when this mathematical bound holds and the maximum limits of its violation for linear stabilizer codes, while also formalizing their proofs using the Lean proof assistant.",
+  "why": "It deepens our theoretical understanding of quantum error-correction limits and guarantees the mathematical reliability of these error-protection codes."
+ },
+ "https://arxiv.org/abs/2611.32384": {
+  "date": "2026-11-26",
+  "summary": "Researchers introduced a hypothesis-driven architecture discovery loop where AI agents diagnose structured errors in neural networks and formulate reusable design rules. This process produced LeanNeXt and LeanNeXt+, models that surpass standard architectures while using significantly fewer parameters and computational resources.",
+  "why": "It demonstrates a systematic way for AI to improve neural network design through failure analysis rather than relying solely on raw trial-and-error scoring."
+ },
+ "https://arxiv.org/abs/2611.32738": {
+  "date": "2026-11-26",
+  "summary": "Researchers improved quantum-based community detection algorithms—techniques used to find patterns or clusters in complex data. By generalizing an algorithm called deteQt and introducing a new one called projeQt that uses advanced quantum filtering, they successfully applied these methods to tasks like image classification and feature selection on the MNIST dataset with results competitive to standard tools.",
+  "why": "It demonstrates practical pathways for using quantum algorithms to improve everyday data analysis tasks like clustering and feature selection."
+ },
+ "https://arxiv.org/abs/2611.33031": {
+  "date": "2026-11-26",
+  "summary": "Researchers tested whether frontier large language models could directly fix the accuracy loss caused by quantizing a small neural network to 4 bits without using external tools or data. Given both original and quantized weights, a model named Opus 5.5 successfully recovered most of the lost accuracy by reasoning over the integer weights and balancing rounding errors.",
+  "why": "It shows that advanced language models can perform direct weight-space mathematical reasoning and optimization at the level of neural network parameters."
+ },
  "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
   "date": "2026-11-04",
   "summary": "Google Antigravity introduces new Cheminformatics Skills designed to accelerate drug discovery. The tools help search chemical compounds and propose novel rigidified macrocycles (large ring-shaped molecules often used in drug design).",
   "why": "This could streamline the early stages of pharmaceutical research by automating complex molecular design workflows."
+ },
+ "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents": {
+  "date": "2026-11-26",
+  "summary": "A blog post discusses where scientists draw the line when utilizing autonomous AI agents. The text provides no further details beyond the title.",
+  "why": "It touches on the ethical and operational boundaries researchers debate regarding the autonomy of AI agents."
  },
  "https://latent.space/p/ainews-google-admits-ai-mode-hurts-search-revenue-15-500b-drop-worst-since-2004-ipo-ai-bear-market-c": {
   "date": "2026-11-01",
@@ -434,6 +474,16 @@
   "summary": "Researchers combined their expertise to turn a theoretical concept into a practical blueprint for testing unusual quantum entanglement. Their published work moves this once purely mathematical idea closer to real-world technological testing.",
   "why": "It bridges abstract quantum theory and actionable experimental physics."
  },
+ "https://phys.org/news/2026-11-quantum-frontier.html": {
+  "date": "2026-11-26",
+  "summary": "Quantum computing is accelerating rapidly, with real-world applications and scientific breakthroughs expected within years instead of decades. Previous predictions had fallen short, but the technology is now entering a new phase of progress.",
+  "why": "This shift from theoretical delays to imminent practical use cases signals a major milestone for the future of computing."
+ },
+ "https://phys.org/news/2026-11-quantum-network-entangles-qubits-atoms.html": {
+  "date": "2026-11-26",
+  "summary": "Researchers have developed a new platform for manipulating entangled atomic networks that stores information in the positions of atoms. The study overcomes previous difficulties in manipulating individual atoms or groups of atoms during measurement-based quantum computation.",
+  "why": "This advance helps overcome key technical hurdles in building practical, larger-scale quantum computing systems."
+ },
  "https://phys.org/news/2026-11-quantum-software-classical-benchmark-molecular.html": {
   "date": "2026-11-22",
   "summary": "Quantum software successfully matched a classical benchmark for predicting molecular interactions, a crucial process for drug discovery. Computationally modeling these interactions can help reduce costly and lengthy laboratory work.",
@@ -493,6 +543,11 @@
   "date": "2026-11-04",
   "summary": "FirstQFM, SW7 Group, and Rigetti Computing used a 108-qubit quantum processor to run a financial forecasting pilot called quantum reservoir computing. The system outperformed traditional machine learning models and time-series foundation models on financial benchmarks. It demonstrates that near-term quantum processors can be used efficiently for quantitative finance tasks.",
   "why": "It shows practical, latency-efficient applications for current quantum processors in the financial sector."
+ },
+ "https://quantumcomputingreport.com/forschungszentrum-julich-and-arque-systems-secure-e35-million-38-4-million-usd-to-build-200-qubit-silicon-spin-quantum-computer": {
+  "date": "2026-11-26",
+  "summary": "Forschungszentrum Jülich and ARQUE Systems launched a €35 million initiative called Q-STAR.NRW to build a 200-qubit silicon spin quantum computer by late 2029. The system will use a patented shuttling architecture and will be integrated into the JUNIQ computing infrastructure for researchers.",
+  "why": "This project aims to deliver a scalable silicon-based quantum computer accessible to both academic and business researchers."
  },
  "https://quantumcomputingreport.com/forschungszentrum-julich-demonstrates-6-8-nanosecond-single-qubit-gates-with-99-98-fidelity-via-multi-photon-leakage-suppression": {
   "date": "2026-11-01",
@@ -604,6 +659,11 @@
   "summary": "This blog post discusses how Google Duplex technology has evolved to make phone calls to businesses on your behalf using the Gemini artificial intelligence model. It highlights the integration of automated calling capabilities into Google's advanced generative AI system.",
   "why": "It shows how conversational AI is moving from simple digital assistants to performing real-world tasks like making phone calls for users."
  },
+ "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants": {
+  "date": "2026-11-26",
+  "summary": "This blog post discusses verifiable social reasoning techniques for large language model (LLM) assistants, focusing on improving how AI systems handle social and multi-agent reasoning tasks.",
+  "why": "It addresses a key challenge in making generative AI assistants more reliable and capable of complex social interactions."
+ },
  "https://scottaaronson.blog/?p=10232": {
   "date": "2026-10-31",
   "summary": "Dana Moshkovitz has been spending her sabbatical at the Simons Institute trying to understand OpenAI's recent proof related to Subhash Khot's Unique Games Conjecture. This long-standing mathematical problem has been the focus of her research for over a decade.",
@@ -623,6 +683,11 @@
   "date": "2026-11-24",
   "summary": "A new video features Václav Rozhoň from the \"Polylog\" YouTube channel presenting future mathematical and computational milestones on sticky notes. The casual recording took place at Lighthaven in Berkeley.",
   "why": "It offers a playful look at major theoretical problems and future possibilities in computer science and mathematics."
+ },
+ "https://scottaaronson.blog/?p=10379": {
+  "date": "2026-11-26",
+  "summary": "A blogger expresses overwhelming excitement after discussing major new mathematical proofs concerning VP versus VNP released by OpenAI and Anthropic with colleagues. The author feels previous discussions failed to capture the true magnitude of these developments.",
+  "why": "It highlights profound, fast-moving theoretical breakthroughs happening within top artificial intelligence labs."
  },
  "https://simonwillison.net/2026/Nov/1/delete-uv-lock-first": {
   "date": "2026-11-02",
@@ -859,6 +924,11 @@
   "summary": "Enterprise networks are facing heavy strain because companies are rapidly deploying artificial intelligence workloads. In particular, tasks run by agentic AI generate about 450% more network traffic than identical tasks performed by human workers.",
   "why": "This highlights the urgent need for network modernization to handle the massive data loads generated by modern AI."
  },
+ "https://technologyreview.com/2026/11/25/1149702/ai-is-straining-americas-open-records-systems": {
+  "date": "2026-11-26",
+  "summary": "Local government officials, such as a town clerk in a small Vermont town, are struggling to manage public records requests alongside their many other administrative duties. The influx of tasks is putting a heavy strain on America's traditional open records systems.",
+  "why": "It illustrates how administrative strain at the local level intersects with modern technological and informational pressures."
+ },
  "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048": {
   "date": "2026-10-30",
   "summary": "Alice & Bob calculated that its cat-qubit architecture requires 22,593 qubits to run Shor's algorithm and break RSA-2048 encryption. This sets a new record for the lowest total quantum resources needed, using 40 times fewer physical qubits than a recent estimate by Google Quantum AI.",
@@ -999,6 +1069,21 @@
   "summary": "SEALSQ Corp is partnering with data center providers to extend its Quantum Highway network. The initiative connects quantum-secure hardware and software hubs in selected cities across the United States and Europe.",
   "why": "This expansion broadens the deployment infrastructure for post-quantum security technologies across major international regions."
  },
+ "https://thequantuminsider.com/2026/11/25/iqm-deploy-54-qubit-quantum-computer-south-korea-data-centre": {
+  "date": "2026-11-26",
+  "summary": "IQM Quantum Computers is partnering with QAI Co., Ltd. to deliver an IQM Radiance R3 54-qubit quantum computer to a South Korean data center. The agreement provides a complete on-premises quantum computing solution for QAI's cloud infrastructure.",
+  "why": "This deployment expands global access to advanced superconducting quantum hardware within a commercial data center environment."
+ },
+ "https://thequantuminsider.com/2026/11/25/nexent-capital-launches-1-billion-ai-infrastructure-energy-fund": {
+  "date": "2026-11-26",
+  "summary": "Nexent Capital has announced the launch of a closed-end fund targeting $1 billion in capital commitments, expandable up to $1.6 billion. The fund is dedicated to investing in quantum-ready AI infrastructure and advanced energy.",
+  "why": "It represents a major pool of capital aimed at building the underlying infrastructure needed for future AI and quantum technologies."
+ },
+ "https://thequantuminsider.com/2026/11/25/quic-welcomes-the-european-quantum-act-pledges-to-mobilize-industry": {
+  "date": "2026-11-26",
+  "summary": "The European Quantum Industry Consortium (QuIC) publicly welcomed the European Commission's proposal for a European Quantum Act. QuIC pledged to mobilize industry efforts to help achieve Europe's goal of becoming a global leader in quantum technologies.",
+  "why": "It highlights major upcoming policy and industry coordination that could significantly accelerate quantum technology development and commercialization across Europe."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -1078,5 +1163,10 @@
   "date": "2026-11-23",
   "summary": "Following recent high-profile incidents including an FAA ground stop, a prolonged Outlook outage, and banking disruptions at JPMorgan Chase, experts warn that more major tech outages are likely on the way. Director of National Intelligence Jay Clayton cautioned the public that these system failures are set to continue.",
   "why": "It highlights the growing fragility and interconnected risks of critical digital infrastructure across industries."
+ },
+ "https://theverge.com/tech/1042071/meta-amazon-muse-ai-shopping-discussions": {
+  "date": "2026-11-26",
+  "summary": "Amazon has reportedly discussed allowing Meta's Muse AI shopping agent to operate on its online marketplace. The talks focus on what products the AI agent would recommend and how it might affect Amazon's advertising revenue.",
+  "why": "This could change how major tech platforms integrate competing artificial intelligence agents into their e-commerce ecosystems."
  }
 }
