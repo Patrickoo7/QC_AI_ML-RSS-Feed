@@ -1,0 +1,2547 @@
+{
+ "date": "2026-11-27",
+ "generated": "2026-11-27T00:00:47.894768+00:00",
+ "hidden": 416,
+ "more": {
+  "ai": [
+   {
+    "excerpt": "Reinforcement learning has achieved remarkable success in sequential decision-making, but learning effective policies often requires substantial interaction experience. Model-based reinforcement learning alleviates this dependence by leveraging world models, which are typically used to support planning or policy optimization. In this paper, we…",
+    "id": "https://arxiv.org/abs/2611.34656",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34656",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Do We Still Need Reinforcement Learning When We Can Read the World Model?",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Few-shot adaptation transfers pretrained Vision-Language Models (VLMs) to new domains using a small set of labeled images. Most methods fit prompts, representations, or classifiers within an adaptation procedure specified in advance. Yet the visual distinctions needed for recognition can differ substantially across domains, motivating the…",
+    "id": "https://arxiv.org/abs/2611.34036",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34036",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Few-Shot Adaptation of Vision-Language Models via Agentic Model Editing",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Objective: To develop and validate InterGenEHR$^+$, an interactive framework for natural language-conditioned generation of synthetic tabular electronic health records (EHRs) and longitudinal trajectories for scenario-based evaluation of machine learning models. Methods: An optional large language model (LLM) parser converts clinical requests into…",
+    "id": "https://arxiv.org/abs/2611.33788",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33788",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "InterGenEHR$^+$: An Interactive Framework for Natural Language-Conditioned Generation of Longitudinal Patient Trajectories",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Open-weight large language models (LLMs) for register-transfer level (RTL) design are usually improved by fine-tuning on curated Verilog corpora, which needs large sets of verified designs and GPU training. We present Kolpona, an agentic framework that improves such models without gradient training. Its first component is neuron programming, a new…",
+    "id": "https://arxiv.org/abs/2611.33973",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33973",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Kolpona: An Agentic Framework with Gradient-Free Neuron Programming for RTL Generation",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "AI agents that operate in the real world must reason correctly and on-time, yet they currently do not account for how time should alter their reasoning. Modern agents learn to do tasks in environments that are entirely synchronous: where the world waits for the agent to act before changing. A real-time environment, by contrast, changes independent…",
+    "id": "https://arxiv.org/abs/2611.33513",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33513",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Learning to Reason in Real-Time",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Mixed-task reinforcement learning (MixRL) directly trains a unified policy across domains to continually expand agent capabilities without training separate specialists or requiring an extra distillation stage. Despite its appeal, scaling MixRL poses significant challenges in achieving stable and efficient mixed-task learning, effectively…",
+    "id": "https://arxiv.org/abs/2611.34703",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34703",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Executing monolithic neural weights, frontier foundation models, or entire multi-agent workflows uniformly on every input incurs substantial computational, latency, and monetary overhead. Conditional computation mitigates this cost by deciding dynamically which internal experts, model endpoints, or specialized agents to invoke per request. Yet…",
+    "id": "https://arxiv.org/abs/2611.34112",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34112",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Not Every Input Needs Everything: Unifying Expert Gating, Model Cascades, and Agent Orchestration",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Although multi-agent deep reinforcement learning enables coordinated behavior, aligning it with managerial intent remains difficult due to complex agent interactions. Although the strategy-following distributed attentional actor architecture (sfDA7-X) improves controllability via regional instructions, instruction combinations scale exponentially…",
+    "id": "https://arxiv.org/abs/2611.34035",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34035",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Post-Training Policy Replication for Strategy-Following Multi-Agent Deep Reinforcement Learning across Team Sizes",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Video generation models are increasingly evaluated as visual reasoners: given a first frame and a natural-language prompt, can the model produce the video in which the specified task is carried out? The paradigm is considered advantageous because the reasoning is native to the visual medium, unfolding directly in the frames rather than through…",
+    "id": "https://arxiv.org/abs/2611.34813",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34813",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Tool-using large language model (LLM) agents raise safety risks that are not captured by text-only refusal behavior, especially when tools can trigger high-impact actions. This concern is salient in military settings, where autonomous weapons raise the possibility of delegating force decisions to software agents. In this work, we study whether a…",
+    "id": "https://arxiv.org/abs/2611.34121",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34121",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Unstable Action Boundaries in Lethal Drone Agents",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Large language model agents are increasingly improved via agentic reinforcement learning, which can be on-policy but suffers from expensive rollouts and sparse rewards, limiting its application at test time. In this paper, we present a verbally Supervised Fine-Tuning (vSFT) framework that enables the conjunction of dense feedback in natural…",
+    "id": "https://arxiv.org/abs/2611.34440",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34440",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "vSFT: Learning to Verbally Tune Agents at Test Time",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "AI monitors, classifiers that flag dangerous behaviour by AI agents, are often evaluated against transcripts generated by attack policies acting as proxies for dangerous behaviour in deployment. We evaluate an ex-production OpenAI monitor as a case study and find that measured false negative rate is highly sensitive to both the method used to…",
+    "id": "https://arxiv.org/abs/2611.34934",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34934",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Attack Policy Selection can Mislead Monitor Evaluators",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Agentic benchmarks report a success rate that confounds distinct causes of failure: misreading the environment, never working out how components of the environment operates, operating the components in the wrong order, and failing to recover from a mistake, each of which calls for a different fix. We present an early preview of MultiNet…",
+    "id": "https://arxiv.org/abs/2611.33162",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33162",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Attributing Agentic Failure in Reasoning Vision-Language Models with Interactive 2D Environments",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Generative AI systems are increasingly deployed at scale to support human users in creative tasks across a variety of domains. However, as more users adopt the same AI agent, the resulting artifacts may become increasingly homogeneous, leading to a collapse in collective diversity. Prior work has documented this risk, but lacks a systematic…",
+    "id": "https://arxiv.org/abs/2611.33192",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33192",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Dynamics of Collective Diversity in Human-AI Co-Creation for Creative Tasks",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "This work presents a novel application of Earth Observation (EO) embeddings for Maritime Domain Awareness (MDA) from the perspective of the geospatial foundation model TerraMind. By operating directly on compressed latent-space representations rather than on the original Sentinel-1 imagery, this approach directly addresses the data gravity…",
+    "id": "https://arxiv.org/abs/2611.34899",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34899",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Enhancing Maritime Domain Awareness using Latent Space Representations",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "AI coding agents write code faster than people can review it, so teams add AI reviewers. Reasoning models let such a reviewer trade cost for diligence through an effort setting. We asked how much effort a reviewer needs to catch plausible-but-wrong patches, which pass a benchmark's tests but fail stronger ones. Claude Opus 5.5 (preregistered)…",
+    "id": "https://arxiv.org/abs/2611.33639",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33639",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Interpretable tool wear assessment in CNC machining is challenging. Existing diagnostic models have high accuracy but provide limited guidance for tool replacement. This study proposes a two layer framework combining deep learning wear classification and LLM assisted reasoning. The first layer uses PCA Loading feature selection and optimized GRU…",
+    "id": "https://arxiv.org/abs/2611.34270",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34270",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "LLM-coupled interpretable tool wear monitoring with multi-evidence reasoning in CNC machining",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "The Industrial Internet of Things (IIoT) and Artificial Intelligence (AI) are driving Industry 4.0, enhancing productivity, automation, and efficiency in manufacturing systems. This study develops an Edge-AI-based condition monitoring framework, as a step towards predictive maintenance, for a rotary valve in a dairy processing pilot plant, using…",
+    "id": "https://arxiv.org/abs/2611.34563",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34563",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "On Utilization of Edge-AI for condition monitoring towards predictive maintenance: A use case in dairy processing using explainable AI",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Generative AI can turn a tentative scientific question into hypotheses, methods, code and interpretations within minutes. Yet generating a contribution does not establish that it deserves scientific reliance: researchers must still examine its evidence, assumptions and implications, and remain accountable for the decision to rely on it. Using…",
+    "id": "https://arxiv.org/abs/2611.34222",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34222",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "The Socratic PAUSE: safeguarding scientific judgement at AI speed",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Group-based reinforcement learning with verifiable rewards often yields all-fail groups on long-horizon agent tasks: every sampled trajectory receives zero reward, leaving group-relative methods without a reward-based policy gradient. A common remedy supplies complete solutions from a stronger model, but full trajectories are expensive and expose…",
+    "id": "https://arxiv.org/abs/2611.34777",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34777",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "When Every Rollout Fails: Splicing Learner-Conditioned Options into Long-Horizon Agent RL",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Verification is increasingly critical across various inference and learning paradigms, such as test-time scaling, recursive intelligence and automated research, where feedback can improve efficiency and optimization. Common score-based verifiers, or discriminative reward models, predict a scalar reward for an output. While useful for filtering…",
+    "id": "https://arxiv.org/abs/2611.34132",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34132",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Agent-as-a-Verifier: From Scores to Evidence for General Verification",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "We formalize Agentic Waterfall Feed, a new problem of personalized information discovery in which users actively direct recommendations and the system adapts to evolving needs inferred from both explicit requests and browsing behavior. We address this problem with the Agentic Waterfall framework, whose language-model controller maintains…",
+    "id": "https://arxiv.org/abs/2611.34407",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34407",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "Agentic Waterfall: An Intent-Driven Information Discovery Framework for Reclaiming User Control in the Attention Economy",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Vision-language agents act on native-resolution renders of multi-element pages, where one perturbed photo or a few altered text strokes can redirect the decision. Any content provider can craft such a perturbation on the open model behind the agent, so a plug-in purifier is the natural first line of defense. Yet diffusion purifiers were designed…",
+    "id": "https://arxiv.org/abs/2611.34181",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34181",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "Agentic-Level Adversarial Purification: Revisiting Diffusion Purifiers on Native-Resolution Agentic Inputs",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Online discussion of generative AI has become increasingly contentious, and communities devoted to supporting, opposing, or debating AI have emerged on social media. Some of these communities take anti-AI actions, such as deploying crawler tarpits and data-poisoning services to interfere with data collection and model training. Yet, the scope of…",
+    "id": "https://arxiv.org/abs/2611.33254",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33254",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "Anti-AI in the Wild: From Toxic Discourse to Action",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Frontier models are increasingly used to discover real-world security vulnerabilities, making it critical to systematically evaluate their cybersecurity capabilities. However, existing security benchmarks primarily focus on known vulnerabilities in open-source projects, largely overlooking closed-source binaries, which underpin much of the…",
+    "id": "https://arxiv.org/abs/2611.33486",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33486",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Scaling robot learning requires demonstrations that combine realistic visual observations with reliable action supervision. Simulation-based synthesis faces a substantial visual gap relative to real environments, while video-only generation struggles to maintain physically consistent interactions and provide aligned action labels. We present…",
+    "id": "https://arxiv.org/abs/2611.34671",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34671",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "We present an end-to-end empirical study of dynamic reasoning in next-generation detection and response pipelines, evaluating how static classifiers, graph-based signal fusion, and large language model (LLM) triage agents perform under strict human-analyst attention budgets (Recall at B alerts/day). Across 56 reproducible experiments spanning a…",
+    "id": "https://arxiv.org/abs/2611.33470",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33470",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "Dynamic Reasoning in Next-Gen Detection and Response: An Empirical Study of LLM Triage, Reinforcement Tuning, and Adversarial Evasion",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Medical reasoning agents combine foundation models with specialized tools to interpret medical images, yet reusing their historical experience remains challenging. A correct final answer can conceal flawed reasoning or tool use, synthesized advice may lack source support, and superficially similar cases may require different diagnostic procedures…",
+    "id": "https://arxiv.org/abs/2611.33909",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33909",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "EGSE: Evidence-Grounded Skill Evolution for Medical Reasoning Agents",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Open-source LLMs that are optimized for reasoning, such as VibeThinker, aim to democratize AI by bringing high-capability models to users with limited resources. They are broadly available but lack regulation and external guardrails; therefore, in order to integrate them safely into human society, it is critical that they perform in a safe manner…",
+    "id": "https://arxiv.org/abs/2611.33515",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33515",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Evaluation and Restoration of Safety in Reasoning-Tuned LLMs",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "We present ExtractBench Pro, a schema-guided document extraction benchmark that tests six challenging modes of extraction underrepresented in existing datasets. It is created following a framework for synthetic document generation, in which deterministic document generators assemble challenging components into documents that are designed to be…",
+    "id": "https://arxiv.org/abs/2611.33791",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33791",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "ExtractBench Pro: The Long Tail of Document Extraction",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "AI configuration tuning searches for settings that improve the performance of AI systems under a limited budget. Existing tuners use different sampling and search policies, making the choice of decision strategy central to both tuning quality and cost. We investigate whether general-purpose decision models can guide tuning, using Jev as a deployed…",
+    "id": "https://arxiv.org/abs/2611.33190",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33190",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "General-Purpose Decision Models for AI Configuration Tuning",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Recent advances in large language models (LLMs) and LLM based agents have expanded the capabilities of AI glasses, enabling egocentric visual question answering, memory retrieval, and proactive assistance. These applications involve diverse inputs, including speech, images, and video, and range from simple device control to complex visual…",
+    "id": "https://arxiv.org/abs/2611.33735",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33735",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "JOVE ICE: Intent Guided Cloud Edge Device Collaboration for AI Glasses",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Multi-agent systems (MAS) built on large language models (LLMs) outperform single-agent systems, but inter-agent communication incurs substantial token overhead. While assigning a large LLM to every agent is common, it results in inefficient resource utilization, leaving the system far from the Pareto frontier. The cost of answering a query is set…",
+    "id": "https://arxiv.org/abs/2611.34327",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34327",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "This study investigates model predictive control (MPC) of a multirotor drone (unmanned aerial vehicle, UAV) carrying a cable-suspended payload, comparing conventional shifted initialization with Transformer-based warm starting of a sequential convex programming (SCP) optimizer. The controller uses a coupled mechanical model with an elastic cable…",
+    "id": "https://arxiv.org/abs/2611.33514",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33514",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Model Predictive Control of a Multirotor UAV with a Cable-Suspended Payload: A Comparison of Shifted and Transformer-Based Warm Starts",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Vision-and-Language Navigation (VLN) with general-purpose multimodal large language models (MLLMs) offers a flexible alternative to task-specific navigation policies, while reliable long-horizon execution remains challenging. Agents must track navigation progress, detect discrepancies between commanded and actual motion, and recognize when…",
+    "id": "https://arxiv.org/abs/2611.34249",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34249",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "Navigent: A Geometry-Grounded Agentic Framework for Vision Language Navigation",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Self-evolving defenses improve LLM-agent security by learning reusable policies from observed attacks. However, we demonstrate that this learning process itself can become an attack surface. Using SED (Self-Evolving Defense) in the AgentDojo benchmark, we construct a single prompt-injection episode that causes the defense to learn an over-broad…",
+    "id": "https://arxiv.org/abs/2611.33385",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33385",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "Poisoning Self-Evolving Security Policies in LLM Agents",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Autonomous research agents are emerging as a promising approach to scientific problem-solving across disciplines, owing to their growing ability to improve a solution through repeated experiments. Evaluating this ability requires benchmarks that pose open-ended research problems and measure improvements over established scientific methods. We…",
+    "id": "https://arxiv.org/abs/2611.34646",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34646",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "REE: A Scientific Research Entrance Exam for AI Agents",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Large language models (LLMs) can write and repair RTL, but successful compilation or testbench execution does not establish defect removal, behavioral preservation, security, or implementation feasibility. Existing LLM-based RTL repair methods often report a single repair rate without retaining separate evidence for these properties, limiting…",
+    "id": "https://arxiv.org/abs/2611.33748",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33748",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "REFORGE: LLM-Assisted RTL Bug Repair with Structured Context and Verification Feedback",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "AI dose-prediction models generate patient-specific 3D dose distributions from patient anatomy, providing an important intermediate representation for automated radiotherapy planning. However, an AI-predicted dose must undergo downstream optimization to produce a physically constrained treatment plan, a process that requires balancing competing…",
+    "id": "https://arxiv.org/abs/2611.33821",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33821",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "RadOncGym: An Agent-Based Framework for Radiotherapy Dose-Mimicking Optimization",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Agentic review systems are increasingly flagging suspected bugs in Linux kernel patches as textual reports. A maintainer who receives such reports needs further inspection to determine whether the report is true. The inspection requires understanding whether the bug can be triggered and, if necessary, manually constructing one. As a consequence…",
+    "id": "https://arxiv.org/abs/2611.34142",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34142",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "Reproducer Synthesis for AI-Reported Bugs in the Linux Kernel",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Graph-based methods can classify galaxies by their dark-matter cosmic-web environments, but reliability beyond development simulations remains uncertain. Galaxy-formation models alter tracer populations and spatial distributions, potentially shifting graph features. We test how graph neural networks scale with independent training realizations and…",
+    "id": "https://arxiv.org/abs/2611.34332",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34332",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Scaling and Cross-Simulation Generalization of Graph Neural Networks for Cosmic-Web Classification in CAMELS",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Portfolio management involves balancing diverse financial assets, a critical yet challenging task in quantitative trading. Although deep reinforcement learning has emerged as an active research domain for solving complex sequential decision-making problems over the past decade, deploying reinforcement learning frameworks in non-stationary…",
+    "id": "https://arxiv.org/abs/2611.33652",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33652",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Self-supervised Clipped-objective Reinforcement Leaning Framework for Risk-aware Portfolio Management",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "When evidence is distributed across LLM agents, a team may collectively possess all the information needed for a decision yet fail to use it effectively. What must agents communicate for accurate joint predictions, and when does interaction help? We study three requirements for effective communication: sufficiency of the information conveyed…",
+    "id": "https://arxiv.org/abs/2611.33318",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33318",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.04,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "What Must LLM Agents Communicate? From Information Loss to Communication Failures",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Transformer-based automated writing scoring models can achieve strong agreement with human scores while providing limited transparency into the response characteristics associated with their predictions. This study evaluated a feature-based post-hoc explanation approach in which explanatory fidelity was established before feature importance was…",
+    "id": "https://arxiv.org/abs/2611.33175",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33175",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.84,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Feature-Based Explainability of Transformer Scoring Models: A Fidelity-First Framework for Automated Writing Assessment",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Large language models (LLMs) have shown strong performance in chemical knowledge and reasoning, yet it remains unclear whether they can solve problems whose answers must be discovered through experimentation. We investigate this question through Unknown Chemical Identification, where a model must actively design experiments, interpret…",
+    "id": "https://arxiv.org/abs/2611.33848",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33848",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "ChemDeduce: Benchmarking LLMs for Unknown Chemical Identification through Interactive Simulated Experiments",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Latent reasoning enables LLMs to operate in continuous embedding space, yet existing methods suffer from deterministic inference that precludes exploration of diverse reasoning paths. While recent approaches inject stochasticity to restore exploration, we identify two fundamental limitations: \\textit{uniform stochasticity} across all steps is…",
+    "id": "https://arxiv.org/abs/2611.33962",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33962",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "DLaR: Dynamic Stochasticity Control for Latent Reasoning in Large Language Models",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Collecting data from wireless sensors can be challenging when limited communication infrastructure prevents them from offloading their measurements. In such settings, unmanned aerial vehicles (UAVs) can exploit their mobility to harvest data locally, while coordinated UAV teams can provide efficient and redundant coverage of remote areas…",
+    "id": "https://arxiv.org/abs/2611.34818",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34818",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Deep Reinforcement Learning for Multi-UAV Data Harvesting Under Variable Team Sizes and Agent Loss",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "A common indication that a fine-tuned model has forgotten a deleted record is a membership-inference score near chance (ROC-AUC $\\approx 0.5$). This reading is sound only if the comparison population represents how the record should behave after a valid deletion---a counterfactual that is rarely validated. We test this premise in a controlled…",
+    "id": "https://arxiv.org/abs/2611.33525",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33525",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Deletion You Can Check: Auditing LLM Unlearning",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "We introduce FokasNets, a framework that combines Physics-Informed Neural Networks (PINNs) and operators (PINOs) with the Global Relation (GR) formulation of the Fokas method (also referred to as the Unified Transform), for mixed boundary problems. The general framework considers lifted representations of the neural network models, where the…",
+    "id": "https://arxiv.org/abs/2611.33549",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33549",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "FokasNets: Completing missing boundary data in Physics-Informed Neural Networks and Operators via the Global Relation",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Solving high-dimensional partial differential equations (PDEs) constitutes a core task in many engineering and scientific disciplines. Physics-informed neural networks and the deep Galerkin method effectively leverage machine learning models to approximate solutions of known PDEs by minimizing residuals corresponding to the PDE operator alongside…",
+    "id": "https://arxiv.org/abs/2611.34452",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34452",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Global Convergence of Second-Order Methods for Physics-Informed Neural Networks in the Overparameterized Limit",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "AI agents increasingly interact with one another, and many of these interactions are mixed-motive games, which have posed a persistent challenge for learning algorithms. Most multi-agent reinforcement learning (MARL) algorithms are designed to reach Nash equilibria, yet in many such games these equilibria are Pareto-inefficient. We instead study…",
+    "id": "https://arxiv.org/abs/2611.34536",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34536",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Kant-Q: A Q-Learning Algorithm for Kantian Equilibrium in Symmetric Markov Games",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism connecting adjacent loops: What should be passed as a Transformer loops? We introduce Mixture-of-Loops Transformer (MoLT), whose Mixture-of-Loops…",
+    "id": "https://arxiv.org/abs/2611.34923",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34923",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Mixture-of-Loops Transformer",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Standard Transformers allocate independent dense weight matrices to every feed-forward network (FFN) layer, coupling parameters linearly with depth (O(L)) and discarding prior compute when scaling capacity. Conversely, weight-tied Looped Transformers decouple depth from parameters (O(1)) but enforce time-homogeneous updates. We formulate the…",
+    "id": "https://arxiv.org/abs/2611.33983",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33983",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Quaternion-Tucker ZigZag Networks: Halving Transformer Backbone Parameters and Enabling Exact 2D Zero-Loss Continual Scaling",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "LLM routing aims to choose, for each prompt, which model in a portfolio is most likely to answer correctly. This only makes sense when the benchmark contains enough prompt-specific variation for different models to be best on different inputs. On coarse-scored LLM benchmarks, however, many models often tie for the best score, and the single best…",
+    "id": "https://arxiv.org/abs/2611.34825",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34825",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Routeability Before Routing: Routeability Audit Protocol (RAP) and RouteabilityBench for Audited LLM Model Selection",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "It has recently been shown that an LLM can itself edit the weights of a language model, yet it remains unclear which part of such a result is due to the agent and which part is reproduced by a random edit of the same shape, by an instruction in the prompt, or by a standard procedure without an LLM. We unify repair and pruning as sparse weight…",
+    "id": "https://arxiv.org/abs/2611.33426",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33426",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Scalpel and Brush: Pruning and Targeted Weight Editing of a Small Language Model by a Single LLM Agent",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Standard attention's key-value cache grows linearly with context length. Bounding it raises the question of what a sequence model should retain for long-context reasoning. We argue this choice should be learned, and introduce State Space Attention (SSA), which learns to keep a bounded set of past representations and reads them with standard…",
+    "id": "https://arxiv.org/abs/2611.33625",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33625",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "State Space Attention: Learning Context-Dependent Memory Retention",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Today, a core pipeline of artificial intelligence systems is pretraining on a broad range of text corpora and then fine-tuning on specific tasks or desired behaviors. Yet we still have limited understanding of how fine-tuning on a restricted data distribution modifies representations acquired during pretraining. In particular, it remains unclear…",
+    "id": "https://arxiv.org/abs/2611.33302",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33302",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Two Timescales of Forgetting in Fine-tuning of Language Models: Fast Behavioral Suppression and Slow Representational Drift",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "We present AliceAI-Foundation-80B-A3B-Base, a mixture-of-experts language model with 80 billion total parameters and approximately 3 billion active parameters per token, trained from scratch at Yandex and released under the Apache 2.0 license. The model combines Kimi Delta Attention with full attention, uses Attention Residuals, and is trained…",
+    "id": "https://arxiv.org/abs/2611.34529",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34529",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "AliceAI-Foundation-80B-A3B-Base",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Accurate and early classification of brain tumours from magnetic resonance imaging (MRI) is essential for treatment planning, yet many published deep learning studies are trained and tested on small, single-source datasets, reporting accuracies that may not hold outside these datasets. This study compares six deep learning architectures for…",
+    "id": "https://arxiv.org/abs/2611.34781",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34781",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Comparative Study of Deep Learning Architectures for Brain Tumour Classification",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "This paper studies policy learning for cooperative task allocation in open multi-agent systems, where submodular utilities model diminishing marginal returns due to overlapping agent contributions. While standard methods evaluate every candidate action to update the policy, this may incur an excessive computational cost online. Hence, we impose a…",
+    "id": "https://arxiv.org/abs/2611.34211",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34211",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Compute-Aware Submodular Online Learning in Open Multi-Agent Systems",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Experimental design allocates limited measurement effort across candidate treatments to learn their expected outcomes. Adaptive designs refine allocations as evidence accumulates, improving estimation and treatment selection. Contextual information can inform these decisions, but exploiting unstructured or high-dimensional context remains…",
+    "id": "https://arxiv.org/abs/2611.33767",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33767",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "RHOPE: LLM-Augmented Adaptive Experimental Design with Complex Contextual Information",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "This paper proposes a new paradigm and method for giving large language models spatial understanding. Standard language models operate exclusively over discrete words (secondary representations of things rather than continuous space itself), forcing them to guess geometry verbally. Whereas most multimodal approaches equate spatial grounding with…",
+    "id": "https://arxiv.org/abs/2611.33841",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33841",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "The Missing Root: Geometric Imagination Without Images in Large Language Models",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Industrial optimization involves complex constraints, making optimization modeling difficult to automate. Large language models (LLMs) have been explored for generating optimization models from natural language, but their reliability in end-to-end settings remains limited, often producing non-executable, infeasible, or feasible but incorrect…",
+    "id": "https://arxiv.org/abs/2611.33351",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33351",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Understanding Failure Patterns in LLM-Based Mathematical Optimization Modeling",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "AI-assisted coding ranges from fully agentic coding to inline code suggestions in the editor. Inline suggestions require predicting a developer's most likely next edit from an editing session. The next edit may lie at the cursor, in nearby lines, or farther away, and one editing intent can span several of these. The preceding system queries…",
+    "id": "https://arxiv.org/abs/2611.33314",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33314",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Building a Unified Inline Code Editing Model for GitHub Copilot",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "In this paper, we introduce EiT by exploring the key design factors of pixel-space diffusion from three perspectives: model architecture, representation, and frequency domain. Inspired by Denoising Autoencoders (DAE) which perform denoising through a bottleneck, we construct a U-shaped pixel diffusion transformer that performs explicit compression…",
+    "id": "https://arxiv.org/abs/2611.34093",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34093",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Exploring the Design Factors of Pixel-space Diffusion",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Selecting the order in which to process S-pairs is a crucial decision in Buchberger's algorithm for computing Groebner bases: this choice can change the cost by orders of magnitude. Recent work has shown that reinforcement learning agents viewing exponent vectors of the polynomials outperform classical heuristics on binomial ideals. We extend this…",
+    "id": "https://arxiv.org/abs/2611.34088",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34088",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Feature Engineered Reinforcement Learning for S-pair Selection in Buchberger's Algorithm",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Gauge-equivariant diffusion models can be used to generate ensembles of field configurations in non-abelian lattice gauge theories. Previously, we demonstrated the feasibility of modeling these theories by combining L-CNN-based diffusion models with the Metropolis-adjusted annealed Langevin algorithm (MAALA). Here we focus on the underlying…",
+    "id": "https://arxiv.org/abs/2611.03530",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.03530",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Generalizable Equivariant Diffusion Models for Non-Abelian Lattice Gauge Theory: Analytical Foundations and Numerical Scaling Tests",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "The emerging field of weight space learning has demonstrated the potential to enable metanetworks, i.e. models that process neural network (NN) data, to support several steps of the machine learning lifecycle, from model optimisation to evaluation and adaptation. However, this potential has yet to materialise beyond small-scale MLPs or CNNs: most…",
+    "id": "https://arxiv.org/abs/2611.34726",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34726",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Hierarchical Graph Metanetworks",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Concave utility reinforcement learning (CURL) unifies a diverse range of problems, including standard reinforcement learning (RL), imitation learning, and maximum entropy exploration. Unlike standard RL, CURL generally requires estimating high-dimensional state-action occupancy measures. Consequently, existing methods for CURL either sidestep the…",
+    "id": "https://arxiv.org/abs/2611.34678",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34678",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Provably Efficient Concave Utility Reinforcement Learning with Linear Function Approximation",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "We study risk-sensitive reinforcement learning in finite discounted infinite-horizon Markov Decision Processes with recursive entropic risk measures (ERM), parameterized by $\\beta\\neq 0$. We consider both risk-averse ($\\beta>0$) and risk-seeking ($\\beta<0$) settings. We consider the offline RL setting, where the agent is provided with a fixed…",
+    "id": "https://arxiv.org/abs/2611.34840",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34840",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Provably Efficient Offline Discounted Reinforcement Learning under Recursive Entropic Risk",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Resource-efficient artificial intelligence has become increasingly important for sustainable agriculture, where timely disease forecasting must be achieved under computational and energy constraints. Early estimation of rice blast can enhance food security by optimizing crop management practices while reducing excessive pesticide use. However…",
+    "id": "https://arxiv.org/abs/2611.33237",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33237",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Resource-Efficient Multimodal Fusion for Early Rice Blast Forecasting in Sustainable Agriculture",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "A language model can write the weights of a small MLP, CNN, RNN or GNN from a plain-language specification, with no data and no gradient step. We ask when such a network can be proved exact in the float32 arithmetic it actually runs in. A float-safety lemma makes exhaustive float32 enumeration a proof for any summation order, and a layered error…",
+    "id": "https://arxiv.org/abs/2611.34711",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34711",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Spec2Weights: Certifying Networks that a Language Model Writes from a Specification",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Reinforcement learning (RL) policies are often trained by mixing contradictory feedback that is localized in space and time. For example, a robot may prioritize speed in open areas versus precision in tight gaps. We introduce Split-RL, a Gradient Boosting Trees (GBT) algorithm that uses guidance labels to locally isolate these conflicting signals…",
+    "id": "https://arxiv.org/abs/2611.34799",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34799",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Split-RL: Local Conflict Resolution in Reinforcement Learning",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Influence functions are a promising way to identify which training examples are responsible for a model's output. However, so far empirical evaluations on LLM pretraining level only assumed that they work as intended. This is the first work to systematically evaluate whether the 'influential' examples actually have properties relevant to a…",
+    "id": "https://arxiv.org/abs/2611.34373",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34373",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.44,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Under the Influence -- of What? A Controlled Evaluation of Influence Functions",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Pathology foundation models are usually compared by their performance on downstream tasks such as classification and retrieval. While such benchmarks measure how useful a model is, they provide no insight into the biology it represents. We introduce BioScore, a benchmark that quantifies how well an image encoder captures cell identities, with…",
+    "id": "https://arxiv.org/abs/2611.34930",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34930",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.14,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "A gene informed benchmark for BioScoring of pathology foundation models",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Nested multi-precision quantization derives multiple precisions from a single checkpoint by reading only the leading bits of each weight, which makes it attractive for on-device deployment under varying memory and energy budgets. However, existing methods offer only integer bits, leaving large accuracy gaps between adjacent precisions and severe…",
+    "id": "https://arxiv.org/abs/2611.34402",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34402",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 3.14,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "Any-Rate: Half-Bit Multi-Precision LLM Quantization with Coded Bit-Planes",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "",
+    "id": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+    "kind": "blog",
+    "link": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+    "published": "2026-11-26T11:37:17+00:00",
+    "score": 3.13,
+    "section": "ai",
+    "sources": [
+     "Hugging Face Blog"
+    ],
+    "summary": "",
+    "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "",
+    "id": "https://huggingface.co/blog/training-swarms",
+    "kind": "blog",
+    "link": "https://huggingface.co/blog/training-swarms",
+    "published": "2026-11-26T00:00:00+00:00",
+    "score": 2.97,
+    "section": "ai",
+    "sources": [
+     "Hugging Face Blog"
+    ],
+    "summary": "",
+    "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "A coalition of 42 state attorneys general is trying to prevent Character.AI from selling off user data as it navigates Chapter 11 bankruptcy proceedings. In a deluge of nearly identical press releases, the various AGs accuse the company of planning to auction off \"the private chat histories of more than 21 million U.S. accounts - […]",
+    "id": "https://theverge.com/policy/1042620/character-ai-sale-state-ags-block-selling-users-chats",
+    "kind": "news",
+    "link": "https://www.theverge.com/policy/1042620/character-ai-sale-state-ags-block-selling-users-chats",
+    "published": "2026-11-26T09:54:40+00:00",
+    "score": 2.9,
+    "section": "ai",
+    "sources": [
+     "The Verge — AI"
+    ],
+    "summary": "",
+    "title": "42 state AGs are trying to stop Character.AI from selling users’ chats",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Nvidia has told manufacturing partners to pause server shipments to Malaysia, Singapore, Thailand and Indonesia as the U.S. tightens its push to keep AI chips out of China.",
+    "id": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia",
+    "kind": "news",
+    "link": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+    "published": "2026-11-26T20:03:54+00:00",
+    "score": 2.75,
+    "section": "ai",
+    "sources": [
+     "TechCrunch — AI"
+    ],
+    "summary": "",
+    "title": "Nvidia hits pause on chip shipments to Southeast Asia",
+    "topic": "ai",
+    "why": ""
+   }
+  ],
+  "ai_practice": [
+   {
+    "excerpt": "My comment on The New York Times warns photographers not to update Photoshop over AI features — Hacker News. I had a NYT photographer take my picture at my home earlier this year (for a story about Moltbook, oddly enough). At one point I asked if they could fix things up if I had a stain on my shirt and they said absolutely not - they present…",
+    "id": "https://simonwillison.net/2026/Nov/26/hn-50651685",
+    "kind": "blog",
+    "link": "https://simonwillison.net/2026/Nov/26/hn-50651685/",
+    "published": "2026-11-26T05:08:46+00:00",
+    "score": 3.34,
+    "section": "ai_practice",
+    "sources": [
+     "Simon Willison's Weblog"
+    ],
+    "summary": "",
+    "title": "The New York Times warns photographers not to update Photoshop over AI features",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "",
+    "id": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+    "kind": "blog",
+    "link": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+    "published": "2026-11-26T05:05:36+00:00",
+    "score": 3.04,
+    "section": "ai_practice",
+    "sources": [
+     "Hugging Face Blog"
+    ],
+    "summary": "",
+    "title": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference",
+    "topic": "ai",
+    "why": ""
+   },
+   {
+    "excerpt": "Release: datasette-charts 0.2a1 Minor UI improvements: Collapsing the suggested charts section now leaves the chart visible. Following a link to a chart opens it with the suggestions collapsed for that visit. On table pages the panel now sits below the \"4,235 rows where country = CHN\" line. The \"Data\" table under each chart has been replaced by…",
+    "id": "https://simonwillison.net/2026/Nov/24/datasette-charts-2",
+    "kind": "blog",
+    "link": "https://simonwillison.net/2026/Nov/24/datasette-charts-2/",
+    "published": "2026-11-24T06:07:19+00:00",
+    "score": 2.08,
+    "section": "ai_practice",
+    "sources": [
+     "Simon Willison's Weblog"
+    ],
+    "summary": "",
+    "title": "datasette-charts 0.2a1",
+    "topic": "ai",
+    "why": ""
+   }
+  ],
+  "industry": [
+   {
+    "excerpt": "IQM Quantum Computers sold a 54-qubit Radiance R3 system to QAI Co., Ltd. in South Korea for EUR 8-10 million. The quantum computer will be installed in QAI's AI data center in Seoul by the end of 2027, making it IQM's first deployment in a private commercial data center in Asia. QAI will offer Quantum-as-a-Service to various organizations…",
+    "id": "https://quantumcomputingreport.com/iqm-quantum-computers-sells-54-qubit-radiance-r3-system-to-south-korean-quantum-ai-infrastructure-firm-qai",
+    "kind": "news",
+    "link": "https://quantumcomputingreport.com/iqm-quantum-computers-sells-54-qubit-radiance-r3-system-to-south-korean-quantum-ai-infrastructure-firm-qai/",
+    "published": "2026-11-26T02:18:06+00:00",
+    "score": 4.6,
+    "section": "industry",
+    "sources": [
+     "Quantum Computing Report"
+    ],
+    "summary": "",
+    "title": "IQM Quantum Computers Sells 54-Qubit Radiance R3 System to South Korean Quantum-AI Infrastructure Firm QAI",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "The European Commission has proposed the EU Quantum Act, a legislative framework for quantum technologies, and a €50 billion Sovereign Tech Equity Fund to boost industrial capacity by 2030. This initiative aims to align national and EU programs, address the private growth-capital gap, and establish global industrial leadership in quantum…",
+    "id": "https://quantumcomputingreport.com/european-commission-proposes-eu-quantum-act-and-sovereign-tech-equity-fund-to-scale-industrial-capacity-by-2030",
+    "kind": "news",
+    "link": "https://quantumcomputingreport.com/european-commission-proposes-eu-quantum-act-and-sovereign-tech-equity-fund-to-scale-industrial-capacity-by-2030/",
+    "published": "2026-11-26T02:57:24+00:00",
+    "score": 4.31,
+    "section": "industry",
+    "sources": [
+     "Quantum Computing Report"
+    ],
+    "summary": "",
+    "title": "European Commission Proposes EU Quantum Act and Sovereign Tech Equity Fund to Scale Industrial Capacity by 2030",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Insider Brief Nordic education and research ministers pledged Thursday to work more closely on quantum research facilities, workforce training and commercialization in a bid to attract researchers, companies and investment to the region. The Nordic Council of Ministers for Education and Research adopted the joint declaration in Copenhagen. The…",
+    "id": "https://thequantuminsider.com/2026/11/26/nordic-ministers-pledge-closer-cooperation-on-quantum-research",
+    "kind": "news",
+    "link": "https://thequantuminsider.com/2026/11/26/nordic-ministers-pledge-closer-cooperation-on-quantum-research/",
+    "published": "2026-11-26T08:53:16+00:00",
+    "score": 3.19,
+    "section": "industry",
+    "sources": [
+     "The Quantum Insider"
+    ],
+    "summary": "",
+    "title": "Nordic Ministers Pledge Closer Cooperation on Quantum Research",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "On the same day that Anthropic entered the public market, a painstakingly human video game became one of most successful entertainment launches of all time.",
+    "id": "https://techcrunch.com/2026/11/26/as-anthropic-ipos-grand-theft-auto-vi-proves-why-efficiency-isnt-a-virtue",
+    "kind": "news",
+    "link": "https://techcrunch.com/2026/11/26/as-anthropic-ipos-grand-theft-auto-vi-proves-why-efficiency-isnt-a-virtue/",
+    "published": "2026-11-26T16:00:00+00:00",
+    "score": 2.49,
+    "section": "industry",
+    "sources": [
+     "TechCrunch — AI"
+    ],
+    "summary": "",
+    "title": "Grand Theft Auto VI proves why efficiency isn’t a virtue",
+    "topic": "ai",
+    "why": ""
+   }
+  ],
+  "qec": [
+   {
+    "excerpt": "Implementing quantum error-correcting codes (QECCs) requires more than favorable algebraic parameters: the interactions among data qubits and ancillas must also fit physical hardware. Surface codes map naturally onto two-dimensional arrays, but many quantum LDPC codes have Tanner graphs with nonlocal connections. We develop a constructive pipeline…",
+    "id": "https://arxiv.org/abs/2611.33389",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33389",
+    "published": "2026-11-24T20:13:01+00:00",
+    "score": 7.28,
+    "section": "qec",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv — quantum error correction"
+    ],
+    "summary": "",
+    "title": "Constructively Embedding Quantum Error-Correcting Codes",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Bivariate bicycle (BB) codes reduce the physical-qubit overhead of quantum error correction compared to other codes such as Surface codes, but circuit-level faults create dependencies across measurement rounds that limit decoding throughput. We present a parallel-window GPU decoder that combines reusable fault patterns, compact shared-memory…",
+    "id": "https://arxiv.org/abs/2611.34481",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34481",
+    "published": "2026-11-25T14:43:40+00:00",
+    "score": 7.24,
+    "section": "qec",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv — quantum error correction"
+    ],
+    "summary": "",
+    "title": "High-Throughput GPU Decoding of Quantum Bivariate Bicycle Codes under Circuit-Level Noise",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Real-time decoding of the surface code is essential for fault-tolerant quantum computing, and scaling the decoder to large code distances in hardware remains a challenge. The locality of Union-Find (UF) decoding makes it a leading candidate for such a decoder in distributed hardware. Prior distributed UF decoders, however, map the…",
+    "id": "https://arxiv.org/abs/2611.33665",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33665",
+    "published": "2026-11-25T02:27:50+00:00",
+    "score": 6.47,
+    "section": "qec",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv — quantum error correction"
+    ],
+    "summary": "",
+    "title": "Amatlas: A 2D Array Architecture for Union-Find Decoding Without Global Coordination",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "As the fault-tolerant era approaches, the question shifts from ``is it possible'' to ``is it worthwhile.'' To assess practical quantum advantage against reliable classical baselines, we examine 26 benchmark instances including FeMoco, iron-sulfur clusters, cytochrome P450, and ruthenium catalysts using two selected configuration interaction…",
+    "id": "https://arxiv.org/abs/2611.34889",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34889",
+    "published": "2026-11-25T18:45:50+00:00",
+    "score": 6.39,
+    "section": "qec",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv — quantum error correction"
+    ],
+    "summary": "",
+    "title": "The Price of Quantum Advantage in Computational Chemistry",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Dynamical codes, including Floquet codes, can capture time-dependent phenomena in quantum error correction circuits that are absent from static stabilizer or subsystem codes, such as detecting regions and error propagation. They are also capable of preserving more logical qubits than corresponding schemes in which the same syndrome-extraction…",
+    "id": "https://arxiv.org/abs/2611.33337",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33337",
+    "published": "2026-11-24T19:23:14+00:00",
+    "score": 6.37,
+    "section": "qec",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv — quantum error correction"
+    ],
+    "summary": "",
+    "title": "Using a static spacetime subsystem code to calculate Floquet code distance",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Magic captures nonstabilizerness, a resource required for quantum computational speedups. We prove the existence of multi-qubit nonstabilizer states from which no pure magic can be distilled, even with arbitrarily many copies and rounds of stabilizer operations. Such bound magic states have previously been only known to exist in odd Hilbert-space…",
+    "id": "https://arxiv.org/abs/2611.34872",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34872",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 5.84,
+    "section": "qec",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Bound magic in multi-qubit systems",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Nitrogen-vacancy (NV) centers in diamond are a promising solid-state platform for quantum memory: the electron spin can be optically initialized and read out, while nearby nuclear spins have long coherence times and can serve as storage qubits. In this work, we develop a phonon-aware open quantum system model for electron-to-nuclear spin state…",
+    "id": "https://arxiv.org/abs/2611.33936",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33936",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 5.84,
+    "section": "qec",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Phonon-Aware Electron-to-Nuclear Spin Quantum Memory in NV Centers",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "A quantum memory can reduce exponentially the number of experiments needed to learn a physical process, but real memories are noisy. Here we show that, for Pauli memory noise with eigenvalues $\\lambda_X,\\lambda_Y,\\lambda_Z$, the advantage is governed by $\\lambda_X^2+\\lambda_Y^2+\\lambda_Z^2$. We prove that no protocol with an entangled probe gains…",
+    "id": "https://arxiv.org/abs/2611.34474",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34474",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 5.74,
+    "section": "qec",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv cs.AI"
+    ],
+    "summary": "",
+    "title": "Noise threshold for learning with quantum memory",
+    "topic": "quantum",
+    "why": ""
+   }
+  ],
+  "quantum": [
+   {
+    "excerpt": "Researchers from the University of Sussex and Universal Quantum have demonstrated a high-fidelity, all-electronic two-qubit entangling gate using Doppler-cooled ytterbium ions. This laser-free gate operates on the axial stretch mode, achieving Bell-state fidelities above fault-tolerant thresholds without ground-state cooling. The innovation offers…",
+    "id": "https://quantumcomputingreport.com/university-of-sussex-and-universal-quantum-demonstrate-laser-free-axial-mode-entangling-gate-on-doppler-cooled-trapped-ions",
+    "kind": "news",
+    "link": "https://quantumcomputingreport.com/university-of-sussex-and-universal-quantum-demonstrate-laser-free-axial-mode-entangling-gate-on-doppler-cooled-trapped-ions/",
+    "published": "2026-11-26T03:58:16+00:00",
+    "score": 5.72,
+    "section": "quantum",
+    "sources": [
+     "Quantum Computing Report"
+    ],
+    "summary": "",
+    "title": "University of Sussex and Universal Quantum Demonstrate Laser-Free Axial-Mode Entangling Gate on Doppler-Cooled Trapped Ions",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Deep learning models often struggle with sharp local optima and overfitting in limited-data regimes, and exhibit limited capacity for capturing high-order, complex probability distributions. Quantum Machine Learning (QML) models, by operating in exponentially large Hilbert spaces, can efficiently represent such distributions and provide favorable…",
+    "id": "https://arxiv.org/abs/2611.33806",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33806",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 5.54,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "QPAT: A Universal Quantum Machine Learning Framework for Quantum-Assisted Training and Classical Inference",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "We prove $\\mathsf{AC}^0 \\not\\subseteq \\mathsf{BQAC}^0/\\mathsf{qpoly}$ in the single-copy, single-output model via an explicit $\\mathsf{P}$-uniform family of linear-size monotone depth-2 CNFs. Every $\\mathsf{QAC}^0$ circuit with arbitrary quantum advice achieves only an inverse-polynomial worst-case advantage over random guessing on this family. To…",
+    "id": "https://arxiv.org/abs/2611.34803",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34803",
+    "published": "2026-11-25T17:53:53+00:00",
+    "score": 5.38,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv — quantum error correction"
+    ],
+    "summary": "",
+    "title": "$\\mathsf{AC}^0 \\not\\subseteq \\mathsf{BQAC}^0/\\mathsf{qpoly}$ via Sublinear-Degree Pauli Approximation",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "We propose an efficient unitary numerical time integration strategy for nonlinear dynamical systems: the integrable Lie-Trotter-Suzuki decomposition (I-LTS). First, express the generator as a sum of integrable parts. Second, approximate the full evolution operator using a Lie-Trotter-Suzuki (LTS) decomposition of the desired approximation order in…",
+    "id": "https://arxiv.org/abs/2611.34768",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34768",
+    "published": "2026-11-25T17:34:18+00:00",
+    "score": 5.38,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv — quantum error correction"
+    ],
+    "summary": "",
+    "title": "The integrable Lie-Trotter-Suzuki decomposition for nonlinear dynamics: Efficient Hamiltonian simulation of the Stepanoff flow",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "We present a quantum algorithm for the early fault-tolerant quantum computing (early-FTQC) era that estimates minute energy-level differences, such as energy gradients and molecular forces, at a lower sampling cost than existing phase-estimation methods. Such energy derivatives, accessed as the small energy difference induced by an infinitesimal…",
+    "id": "https://arxiv.org/abs/2611.34266",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34266",
+    "published": "2026-11-25T12:27:31+00:00",
+    "score": 5.31,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv — quantum error correction"
+    ],
+    "summary": "",
+    "title": "Quantum Algorithm for Direct Estimation of Energy-Level Differences via Quantum Dynamics Simulation",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Quantum chemistry calculations on a fault-tolerant quantum computer usually require many $\\text{T}$ gates. This cost depends on the simulation method and how precisely its rotations are implemented. In this paper, we used Nemotron 3.5 Lightning, a large language model (LLM), in a coding-agent loop to optimize the structure and rotation-synthesis…",
+    "id": "https://arxiv.org/abs/2611.33509",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33509",
+    "published": "2026-11-24T22:39:42+00:00",
+    "score": 5.11,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv — quantum error correction"
+    ],
+    "summary": "",
+    "title": "Reducing T gates in product formulas with agent loops",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Classiq has upgraded its Qmod quantum programming language and compiler, allowing the Shor's algorithm for a 2048-bit RSA-scale integer to compile in under ten seconds. The improvement addresses a bottleneck in quantum software by preserving classical control structures during synthesis and enabling symbolic indexing of quantum qubit arrays. The…",
+    "id": "https://quantumcomputingreport.com/classiq-updates-qmod-compiler-to-synthesize-2048-bit-shors-algorithm-in-under-10-seconds",
+    "kind": "news",
+    "link": "https://quantumcomputingreport.com/classiq-updates-qmod-compiler-to-synthesize-2048-bit-shors-algorithm-in-under-10-seconds/",
+    "published": "2026-11-26T04:13:57+00:00",
+    "score": 5.03,
+    "section": "quantum",
+    "sources": [
+     "Quantum Computing Report"
+    ],
+    "summary": "",
+    "title": "Classiq Updates Qmod Compiler to Synthesize 2048-Bit Shor’s Algorithm in Under 10 Seconds",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Zapata Quantum and the University of Maryland have launched ForShor.ai, a formal verification challenge combining formal theorem proving with AI to optimize quantum factoring subroutines. The initiative invites researchers to submit recursive arithmetic schedules, which are then verified for mathematical correctness and asymptotic gate complexity…",
+    "id": "https://quantumcomputingreport.com/zapata-quantum-and-university-of-maryland-launch-forshor-ai-formal-verification-challenge-for-ai-assisted-quantum-algorithm-design",
+    "kind": "news",
+    "link": "https://quantumcomputingreport.com/zapata-quantum-and-university-of-maryland-launch-forshor-ai-formal-verification-challenge-for-ai-assisted-quantum-algorithm-design/",
+    "published": "2026-11-26T02:05:25+00:00",
+    "score": 5.0,
+    "section": "quantum",
+    "sources": [
+     "Quantum Computing Report"
+    ],
+    "summary": "",
+    "title": "Zapata Quantum and University of Maryland Launch ForShor.ai Formal Verification Challenge for AI-Assisted Quantum Algorithm Design",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "The European Commission proposed a Quantum Act yesterday to commercialize European quantum research, strengthen supply chains and coordinate the transition to post-quantum cryptography. The proposal would bring EU and national programs together to fund research, expand access to shared facilities and help companies bring quantum technologies to…",
+    "id": "https://thequantuminsider.com/2026/11/26/european-quantum-community-reacts-to-new-quantum-strategy",
+    "kind": "news",
+    "link": "https://thequantuminsider.com/2026/11/26/european-quantum-community-reacts-to-new-quantum-strategy/",
+    "published": "2026-11-26T09:40:04+00:00",
+    "score": 4.8,
+    "section": "quantum",
+    "sources": [
+     "The Quantum Insider"
+    ],
+    "summary": "",
+    "title": "European Quantum Community Reacts to New Quantum Strategy",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Quantum computing offers the prospect of surpassing classical computation on certain tasks by leveraging quantum coherence and entanglement. However, a significant gap remains between current quantum hardware and the requirements to transcend what classical computers can achieve, with decoherence limiting the capacity of storing quantum…",
+    "id": "https://arxiv.org/abs/2611.33299",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33299",
+    "published": "2026-11-24T19:00:22+00:00",
+    "score": 4.76,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv — quantum error correction"
+    ],
+    "summary": "",
+    "title": "Quditology: harnessing many levels for quantum information processing",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Machine Learning (ML) is one promising application domain for Quantum Computing (QC) speedups, but asymptotic complexity considerations often mask the actual engineering costs of actual end-to-end workflows. For the use case of training a linearized Neural Network with a Quantum Linear Solver, a provably favorable quantum scaling has been…",
+    "id": "https://arxiv.org/abs/2611.33454",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33454",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.74,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph",
+     "arXiv cs.LG"
+    ],
+    "summary": "",
+    "title": "A Realistic End-to-End Runtime Crossover Estimation for Quantum-Enhanced Training of Large-Scale Machine Learning Models",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Bright sources of high-dimensional spatially entangled photon pairs are increasingly required for the rapid advancement of quantum technologies. However, simultaneously achieving high brightness and high-dimensional spatial entanglement through spontaneous parametric down-conversion (SPDC) remains challenging. Here, we demonstrate a bright source…",
+    "id": "https://arxiv.org/abs/2611.33852",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33852",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "A bright source of high-dimensional spatially entangled photon pairs based on beam-like Type-II SPDC",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Within the standard prepare-measure framework, it has been demonstrated that certain compositions of two elementary quantum systems can produce beyond-quantum correlations and can even lead to perfect discrimination of two non-orthogonal quantum states. In this Letter, we introduce the pseudo-quantum model (PQM) for a single system that…",
+    "id": "https://arxiv.org/abs/2611.34170",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34170",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Beyond-quantum correlations for single system in pseudo-quantum model",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Critical metrology conventionally exploits enhanced susceptibility to a system parameter near a phase transition. Here we identify a complementary mechanism for critically enhanced estimation of intrinsic system parameters via suppressed quantum noise rather than enhanced response. We demonstrate both mechanisms in coherently radiating spin states…",
+    "id": "https://arxiv.org/abs/2611.34916",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34916",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Complementary mechanisms of critical quantum metrology",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Real-hardware demonstrations of quantum contextuality have reached high precision on superconducting processors, exemplified by Google Quantum AI's Mermin-Peres magic square and stabilizer games on Willow (Science, 2026). Extending such benchmarks beyond the Clifford regime requires non-Clifford hypergraph states |\\psi_f> = 2^{-n/2} \\sum_x…",
+    "id": "https://arxiv.org/abs/2611.34683",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34683",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Experimental Quantum Hardware Benchmarks of Flat Non-Clifford Hypergraph States, Antipodal Obstructions, and Nonlocal Games on IBM Heron r2",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "While hybrid quantum-classical physics-informed neural networks (QCPINNs) are often described as efficient because they have fewer trainable parameters than classical PINNs, parameter count does not measure wall-clock cost. To examine this gap on a one-dimensional seawater temperature diffusion benchmark, with the quantum circuits simulated on a…",
+    "id": "https://arxiv.org/abs/2611.34755",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34755",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Fewer Parameters, Longer Runtimes: The Wall-Clock Cost of Hybrid Quantum Physics-Informed Neural Networks",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Blockchains that run on proof of stake, among them Ethereum and Solana, are secured by a vote: a transaction becomes irreversible once computers holding two thirds of the deposited money have signed it. Each signature is made with a secret key whose public counterpart is permanently visible, and a large quantum computer could compute the secret…",
+    "id": "https://arxiv.org/abs/2611.33413",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33413",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "How Many Keys Must a Quantum Computer Break to Take Over a Blockchain? A Quantum Nakamoto Coefficient for Fifteen Proof-of-Stake Networks",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Entanglement asymmetry has emerged as a powerful probe of symmetry restoration and the quantum Mpemba effect. However, its conventional R\\'enyi generalizations, defined as differences of R\\'enyi entropies, are not monotones in the resource-theoretic sense. Here, we investigate an alternative family of asymmetry quantifiers based on sandwiched…",
+    "id": "https://arxiv.org/abs/2611.34853",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34853",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Monotonic probes of asymmetry and robustness of the quantum Mpemba effect",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "The ability to prepare thermal states on gate-based quantum computers is an important building block for quantum computation, both with regard to the implementation of certain classes of quantum algorithms as well as to the study of quantum thermodynamics in and out of equilibrium. A useful generalization of the standard notion of a thermal state…",
+    "id": "https://arxiv.org/abs/2611.33461",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33461",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "NISQ Preparation of Conditional Thermal States for Precision Thermometry",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Quantum mechanisms satisfying quantum local differential privacy (QLDP) have been shown to achieve a quantum advantage over classical local differential privacy (LDP) mechanisms in certain hypothesis-testing problems. While previous demonstrations have considered the transmission of quantum states from users to a server, we investigate whether…",
+    "id": "https://arxiv.org/abs/2611.34029",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34029",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Quantum Advantage in Privacy-Preserving Hypothesis Testing via Entanglement-Assisted Classical Communication",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "We study the sample complexity of testing monotonicity of Boolean functions when the tester is given only copies of the quantum function state $|\\psi_f\\rangle=\\frac{1}{\\sqrt{2^n}}\\sum_{x\\in\\{0,1\\}^n}|x,f(x)\\rangle$. We give a tester with sample complexity $O\\left(\\min\\left\\{\\frac{n}{\\varepsilon^3}, \\frac{n^{3/2}}{\\varepsilon^2}\\right\\}\\right)$…",
+    "id": "https://arxiv.org/abs/2611.33340",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33340",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Quantum Copy Complexity of Testing Monotonicity and Other Properties",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Variational Quantum Algorithms (VQAs) are a promising class of hybrid quantum-classical algorithms that involve parameterised quantum circuits and classical optimisation. VQAs have found applications in simulation, optimisation, and machine learning. However, their scalability is hindered by flat landscapes-regions in the parameter space where…",
+    "id": "https://arxiv.org/abs/2611.34291",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34291",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Search-for-Gradient: Search-Based Restarts for Optimisation in Structured Flat Landscapes of Variational Quantum Algorithms",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Insider Brief A Stanford physicist has proposed a quantum theory of gravity that uses the paths of light to get a finite answer for a calculation that can otherwise run to infinity. If the approach holds up, it could help reconcile quantum mechanics, which governs the behavior of matter and energy at small scales, with […]",
+    "id": "https://thequantuminsider.com/2026/11/26/stanford-physicist-uses-ai-to-tackle-quantum-gravity-problem",
+    "kind": "news",
+    "link": "https://thequantuminsider.com/2026/11/26/stanford-physicist-uses-ai-to-tackle-quantum-gravity-problem/",
+    "published": "2026-11-26T12:32:21+00:00",
+    "score": 4.24,
+    "section": "quantum",
+    "sources": [
+     "The Quantum Insider"
+    ],
+    "summary": "",
+    "title": "Stanford Physicist Uses AI to Tackle Quantum Gravity Problem",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Radiation transport is an essential process in many physical simulations, including cosmological codes which track stellar and diffuse radiation. Many present codes utilize ray tracing or moment methods, but these grow increasingly difficult and expensive for large simulations. Quantum lattice Boltzmann methods exponentially reduce complexity by…",
+    "id": "https://arxiv.org/abs/2611.31340",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.31340",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "A novel quantum lattice Boltzmann methodology for cosmological radiation transport",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Non-Gaussianity is a resource for bosonic quantum information processing, providing a necessary ingredient for universal quantum computation in continuous-variable systems. Here we quantify non-Gaussianity in the ground state of the one-dimensional extended Bose-Hubbard model using quantum relative entropy (QRE), a measure determined solely by…",
+    "id": "https://arxiv.org/abs/2611.33306",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33306",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Bosonic Magic Resources at Quantum Criticality",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Quantum dynamical systems driven by both unitary evolution and measurements open a new landscape of nonequilibrium phases of matter. The role of topology in enriching this landscape remains less understood than that of entanglement and symmetry. A particularly interesting question concerns protected dynamical modes localized on spacetime domain…",
+    "id": "https://arxiv.org/abs/2611.33328",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33328",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Chiral Domain-Wall Modes in Topological Adaptive Quantum Dynamics",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "The discrete truncated Wigner approximation (DTWA) has been a workhorse for large-scale spin dynamics, but whether it captures dynamics across a quantum phase transition has not been tested systematically. In this work, we use the transverse-field Ising model (TFIM) to study the quantum phase transition with DTWA from one to three dimensions and…",
+    "id": "https://arxiv.org/abs/2611.34004",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34004",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Discrete truncated Wigner approximation of the quantum phase transition in the transverse-field Ising model",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "The Generalized Geography Game ($GGG$) is a two-player combinatorial game played on a directed graph, where players alternately move a token along edges without revisiting previously visited vertices. In the existing literature, determining whether an arbitrary position in a graph is a winning position for either player is a well-known…",
+    "id": "https://arxiv.org/abs/2611.33853",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33853",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Efficient Quantum Algorithm for the Generalised Geography Game",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Quantum-inspired machine learning in econophysics describes states of financial markets through matrix Hamiltonians, using ground-state expectations to predict returns and spectral gaps to identify crises. Although early work reports encouraging advances, it remains unclear whether these stem from genuine noncommutative quantum geometry or from…",
+    "id": "https://arxiv.org/abs/2611.33942",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33942",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Empirical De-Quantization and Norm-Controlled Spectral Audit of Quantum Cognition Machine Learning in an Emerging Equity Market",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Preparing an entangled state faithfully requires an amount of resource given by its entanglement cost. With less entanglement, the best achievable fidelity is governed by the R\\'enyi entanglement of formation of orders above one. We prove that, for any finite-energy multimode bosonic Gaussian state, all these quantities are additive and attained…",
+    "id": "https://arxiv.org/abs/2611.33955",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33955",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Gaussian Is All You Need: Renyi Optimizers and Optical Channel Simulation",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "The orbital angular momentum (OAM) degree of freedom provides an important resource for constructing high-dimensional optical quantum information systems. However, the generation of high-dimensional single-photon OAM comb state and its high-fidelity frequency conversion remain challenging due to limited spatial modulation resolution, imperfect…",
+    "id": "https://arxiv.org/abs/2611.33642",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33642",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "High-Dimensional Single-Photon Frequency Conversion for Orbital Angular Momentum Comb State",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "The traveling salesman problem (TSP) is a canonical NP-hard optimization problem. For general edge weights, the classical dynamic programs of Bellman and of Held and Karp solve TSP on $n$ cities in $O^*(2^n)$ time. To date, no $\\Oh(c^n)$-time classical algorithm is known for any $c<2$. Combining Grover search with the dynamic programming…",
+    "id": "https://arxiv.org/abs/2611.33730",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33730",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Improved Quantum Algorithms for TSP and More",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Higher-order interactions are common in applied optimization: parity checks, radar-code sidelobes, portfolio skewness and kurtosis, and marketing-channel synergies all yield cubic or quartic objectives. Quantum annealers and most Ising machines accept only quadratic objectives, and gate-based quantum processors build every higher-order term from…",
+    "id": "https://arxiv.org/abs/2611.34429",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34429",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Native higher-order optimization with entropy quantum computing",
+    "topic": "quantum",
+    "why": ""
+   },
+   {
+    "excerpt": "Post-selecting rare trajectories of monitored quantum dynamics requires exponentially many repeated experiments. We extend Bayes' rule to monitored many-body dynamics and bias the quantum trajectories by nonlinear functions of the post-measurement state. For functions that are constant on the sets of a suitable finite partition of the…",
+    "id": "https://arxiv.org/abs/2611.33472",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33472",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.24,
+    "section": "quantum",
+    "sources": [
+     "arXiv quant-ph"
+    ],
+    "summary": "",
+    "title": "Optimal Controlled Quantum Instrument for Monitored Many-Body Dynamics",
+    "topic": "quantum",
+    "why": ""
+   }
+  ]
+ },
+ "opportunities": [
+  {
+   "ai": false,
+   "announced": "2026-11-27",
+   "country": "Japan",
+   "deadline": "2027-04-15",
+   "eligibility": "Last two years of a bachelor's, any year of a master's, or bachelor's/master's graduates.",
+   "first_seen": "2026-10-28",
+   "id": "https://oist.jp/admissions/research-internship/apply-research-internship",
+   "last_seen": "2026-11-27",
+   "link": "https://www.oist.jp/admissions/research-internship/apply-research-internship",
+   "paid": true,
+   "program": true,
+   "qec": false,
+   "remote": false,
+   "source": "Watchlist",
+   "stipend": "¥2,400 per working day, return flight and housing",
+   "summary": "Paid visiting research internship in an OIST lab in Okinawa.",
+   "title": "OIST Research Internship (Japan)",
+   "type": "internship",
+   "updated": "",
+   "window": "Two rounds a year: apply by 15 April (autumn internship) or 15 October (spring internship)."
+  },
+  {
+   "ai": false,
+   "announced": "2026-11-27",
+   "country": "Netherlands",
+   "deadline": "",
+   "eligibility": "",
+   "first_seen": "2026-10-28",
+   "id": "https://qutech.nl/job-opportunities",
+   "last_seen": "2026-11-27",
+   "link": "https://qutech.nl/job-opportunities/",
+   "paid": false,
+   "program": true,
+   "qec": true,
+   "remote": false,
+   "source": "Watchlist",
+   "stipend": "",
+   "summary": "QuTech (TU Delft & TNO) hosts several QEC theory and experiment groups.",
+   "title": "QuTech job opportunities (Delft)",
+   "type": "phd",
+   "updated": "",
+   "window": "Positions posted year-round."
+  },
+  {
+   "ai": false,
+   "announced": "2026-11-27",
+   "country": "Germany",
+   "deadline": "",
+   "eligibility": "",
+   "first_seen": "2026-10-28",
+   "id": "https://imprs-quantum.mpg.de/",
+   "last_seen": "2026-11-27",
+   "link": "https://www.imprs-quantum.mpg.de/",
+   "paid": false,
+   "program": true,
+   "qec": false,
+   "remote": false,
+   "source": "Watchlist",
+   "stipend": "",
+   "summary": "Max Planck graduate school in quantum science and technology (MPQ, LMU, TUM).",
+   "title": "IMPRS for Quantum Science and Technology (Munich)",
+   "type": "phd",
+   "updated": "",
+   "window": "Yearly call for PhD applications; check the page."
+  },
+  {
+   "ai": false,
+   "announced": "2026-11-27",
+   "country": "",
+   "deadline": "",
+   "eligibility": "",
+   "first_seen": "2026-10-28",
+   "id": "https://qce.quantum.ieee.org/",
+   "last_seen": "2026-11-27",
+   "link": "https://qce.quantum.ieee.org/",
+   "paid": false,
+   "program": true,
+   "qec": false,
+   "remote": false,
+   "source": "Watchlist",
+   "stipend": "",
+   "summary": "Large quantum computing conference with QEC tracks and workshops.",
+   "title": "IEEE Quantum Week (QCE)",
+   "type": "event",
+   "updated": "2026-11-05",
+   "window": "Calls for papers, workshops and tutorials usually close in spring."
+  },
+  {
+   "ai": false,
+   "announced": "2026-11-27",
+   "country": "",
+   "deadline": "",
+   "eligibility": "",
+   "first_seen": "2026-10-28",
+   "id": "https://qosf.org/qc_mentorship",
+   "last_seen": "2026-11-27",
+   "link": "https://qosf.org/qc_mentorship/",
+   "paid": false,
+   "program": true,
+   "qec": false,
+   "remote": true,
+   "source": "Watchlist",
+   "stipend": "",
+   "summary": "Free remote mentorship: a 3-month project with a quantum researcher. A good way to build a first QEC project before PhD applications.",
+   "title": "QOSF Quantum Computing Mentorship",
+   "type": "program",
+   "updated": "",
+   "window": "Cohorts open a few times a year; check the page."
+  },
+  {
+   "ai": false,
+   "announced": "2026-11-27",
+   "country": "Switzerland",
+   "deadline": "",
+   "eligibility": "",
+   "first_seen": "2026-10-28",
+   "id": "https://sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html",
+   "last_seen": "2026-11-27",
+   "link": "https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html",
+   "paid": false,
+   "program": true,
+   "qec": false,
+   "remote": false,
+   "source": "Watchlist",
+   "stipend": "",
+   "summary": "Funding for foreign researchers to do a PhD or research stay at a Swiss university.",
+   "title": "Swiss Government Excellence Scholarships",
+   "type": "grant",
+   "updated": "",
+   "window": "Deadlines are set per country, usually in the autumn before the academic year. Check the India factsheet."
+  },
+  {
+   "ai": false,
+   "announced": "2026-11-27",
+   "country": "",
+   "deadline": "",
+   "eligibility": "",
+   "first_seen": "2026-10-28",
+   "id": "https://unitary.foundation/grants",
+   "last_seen": "2026-11-27",
+   "link": "https://unitary.foundation/grants/",
+   "paid": false,
+   "program": true,
+   "qec": false,
+   "remote": true,
+   "source": "Watchlist",
+   "stipend": "",
+   "summary": "Small grants for open-source quantum projects, e.g. a QEC decoder or simulation tool.",
+   "title": "Unitary Foundation microgrants",
+   "type": "grant",
+   "updated": "2026-11-20",
+   "window": "Rolling applications."
+  }
+ ],
+ "opportunities_more": 0,
+ "sections": {
+  "ai": [
+   {
+    "excerpt": "We propose the Audio-Visual Query Transformer (AVQFormer), a highly efficient architecture built upon a 2.7B parameter LLM featuring a fixed-length $K=16$ semantic alignment module, stabilized via Adaptive Self-Critical Sequence Training (ASCST) with Entropy Regularization. Multimodal Large Language Models (LLMs) often rely on global audio…",
+    "id": "https://arxiv.org/abs/2611.33409",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33409",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.LG"
+    ],
+    "summary": "Researchers proposed the Audio-Visual Query Transformer, a compact 2.7-billion parameter language model architecture designed to handle audio-visual video captioning. They found that standard evaluation metrics suffer from temporal alignment friction, often favoring video-only models over combined audio-visual inputs.",
+    "title": "A Semantics-First Approach to Multimodal Video Captioning with Frozen Encoders and Stabilized Reinforcement Learning",
+    "topic": "ai",
+    "why": "This highlights a structural bias in current video evaluation metrics, offering a baseline for improving smaller multimodal models."
+   },
+   {
+    "excerpt": "AI wearables, such as smart glasses, extend the context available to agents beyond digital environments to users' physical surroundings. With these devices, computer tasks can originate from users' ongoing activities rather than solely from explicit instructions. Through first-person observations, agents can identify objects and activities…",
+    "id": "https://arxiv.org/abs/2611.34466",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34466",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.74,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI"
+    ],
+    "summary": "Researchers introduced EgoUseBench, a new benchmark designed to evaluate computer-use AI agents operating under evolving first-person contexts from wearable devices like smart glasses. Built on over 74 hours of real-world recordings, the benchmark tests how well agents adapt their digital tasks as user intent and physical environments change.",
+    "title": "EgoUseBench: Benchmarking Computer-Use Agents under Evolving First-Person Contexts",
+    "topic": "ai",
+    "why": "This benchmark addresses the growing need to test AI agents that must seamlessly bridge physical surroundings and digital tasks in real time."
+   },
+   {
+    "excerpt": "Precipitation nowcasting requires accurate short-term predictions under rapidly evolving spatiotemporal dynamics. Generative diffusion models can produce detailed and competitive radar forecasts by modeling conditional distributions. However, most existing approaches rely on separately trained components, such as deterministic branches or latent…",
+    "id": "https://arxiv.org/abs/2611.34101",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.34101",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "Researchers developed AlignPre, a streamlined framework for short-term weather forecasting that predicts precipitation directly at the pixel level without latent compression. By turning forecast verification scores into direct training feedback, the model outperforms existing generative and deterministic baselines.",
+    "title": "AlignPre: Skill-Aligned Post-Training for Latent-Free Generative Precipitation Nowcasting",
+    "topic": "ai",
+    "why": "It provides a more accurate approach to weather forecasting by directly aligning generative AI models with real-world meteorological skill metrics."
+   },
+   {
+    "excerpt": "AI agents built on large language models (LLMs) demonstrate strong capabilities in automated decision-making. However, LLMs may produce incorrect answers with high confidence, limiting their applicability in decisions that affect individuals and organizations. Reliable confidence scores are necessary to gate such decisions, and existing estimates…",
+    "id": "https://arxiv.org/abs/2611.33394",
+    "kind": "paper",
+    "link": "https://arxiv.org/abs/2611.33394",
+    "published": "2026-11-26T05:00:00+00:00",
+    "score": 4.54,
+    "section": "ai",
+    "sources": [
+     "arXiv cs.AI",
+     "arXiv cs.LG"
+    ],
+    "summary": "Researchers trained secondary models to predict when large language models will give correct answers, allowing systems to automatically respond when confident and route uncertain answers to humans. By attaching a linear confidence score head to the final layer of a frozen language model, the system outperformed existing methods at handling workloads accurately. This approach helps prevent AI from confidently giving wrong answers in high-stakes decisions.",
+    "title": "Confidence scores for gated automation of large language models",
+    "topic": "ai",
+    "why": "It improves the safety and reliability of automated AI agents by ensuring uncertain decisions are caught and reviewed by humans."
+   }
+  ],
+  "ai_practice": [
+   {
+    "excerpt": "sqlite3_rsync: Database Remote-Copy Tool For SQLite This additional SQLite tool has been around for a while now - it was added as \"experimental\" in SQLite 3.47.0 in October 2024 and enhanced in SQLite 3.50.0 in May 2025 . It was only today that I understood one of its most attractive characteristics. Normally, if you want to grab a snapshot copy…",
+    "id": "https://simonwillison.net/2026/Nov/26/sqlite3-rsync",
+    "kind": "blog",
+    "link": "https://simonwillison.net/2026/Nov/26/sqlite3-rsync/",
+    "published": "2026-11-26T06:08:25+00:00",
+    "score": 3.95,
+    "section": "ai_practice",
+    "sources": [
+     "Simon Willison's Weblog"
+    ],
+    "summary": "The blog post discusses sqlite3_rsync, a tool for SQLite that allows users to copy database snapshots over an SSH connection without needing extra local disk space for a duplicate. It works similarly to regular rsync by comparing cryptographic hashes of data pages to transmit only what has changed.",
+    "title": "sqlite3_rsync: Database Remote-Copy Tool For SQLite",
+    "topic": "ai",
+    "why": "It provides a memory-efficient way to back up or synchronize SQLite databases on small instances without local duplication limits."
+   },
+   {
+    "excerpt": "Release: datasette-charts 0.3a0 I added chart annotations to datasette-charts ! You can now render a chart and then annotate it with lines, shaded areas, labels, or a combination of the three. A chart with annotations looks like this: Here's that same chart in Datasette Lite , where you can tweak the annotations using the chart builder UI: If you…",
+    "id": "https://simonwillison.net/2026/Nov/25/datasette-charts",
+    "kind": "blog",
+    "link": "https://simonwillison.net/2026/Nov/25/datasette-charts/",
+    "published": "2026-11-25T18:16:50+00:00",
+    "score": 3.79,
+    "section": "ai_practice",
+    "sources": [
+     "Simon Willison's Weblog"
+    ],
+    "summary": "The release of datasette-charts 0.3a0 introduces chart annotations, allowing users to add lines, shaded areas, and labels to rendered charts. Users can tweak these annotations in Datasette Lite or have an AI agent generate them automatically through Datasette Agent.",
+    "title": "datasette-charts 0.3a0",
+    "topic": "ai",
+    "why": "This update makes data visualization more flexible and interactive by combining automated chart generation with customizable visual annotations."
+   },
+   {
+    "excerpt": "How $1,500 could qualify every company in the world, why customers hate the model selector, and how Clay is building go-to-market infrastructure for every agent",
+    "id": "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai",
+    "kind": "blog",
+    "link": "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/",
+    "published": "2026-11-26T23:02:48+00:00",
+    "score": 3.69,
+    "section": "ai_practice",
+    "sources": [
+     "Latent Space"
+    ],
+    "summary": "An overview by Jeff Barg explores how Clay builds go-to-market infrastructure for AI agents, discussing how small budgets can qualify companies globally and examining user frustrations with model selectors.",
+    "title": "How Clay Builds GTM Agents — Jeff Barg, Head of AI",
+    "topic": "ai",
+    "why": "It offers practical insights into the infrastructure and user experience challenges involved in deploying commercial AI agents."
+   }
+  ],
+  "industry": [
+   {
+    "excerpt": "Insider Brief PRESS RELEASE — SAP and planqc are expanding their collaboration in quantum computing. At the Quantum Day Munich by SAP, the two companies demonstrated the first live integration of a planqc neutral-atom quantum computer into an SAP environment. This marks an important step towards making quantum computing capabilities directly…",
+    "id": "https://thequantuminsider.com/2026/11/26/sap-and-planqc-expand-quantum-computing-partnership-plan-hardware-tests-in-2027",
+    "kind": "news",
+    "link": "https://thequantuminsider.com/2026/11/26/sap-and-planqc-expand-quantum-computing-partnership-plan-hardware-tests-in-2027/",
+    "published": "2026-11-26T14:30:00+00:00",
+    "score": 4.47,
+    "section": "industry",
+    "sources": [
+     "The Quantum Insider"
+    ],
+    "summary": "SAP and planqc successfully integrated a neutral-atom quantum computer into an SAP software environment during a live demonstration. The companies plan to conduct hardware tests in 2027 to bring quantum capabilities directly to business software.",
+    "title": "SAP and planqc Expand Quantum Computing Partnership, Plan Hardware Tests in 2027",
+    "topic": "quantum",
+    "why": "It bridges the gap between raw quantum hardware and practical enterprise applications."
+   },
+   {
+    "excerpt": "Insider Brief PRESS RELEASE — The foundation behind Ozempic and an early Canva backer are expected to join a growing lineup of international investment heavyweights heading to Sydney to scout Australia’s quantum industry for investment opportunities. Denmark’s Novo Nordisk Foundation is expected to join Bill Tai’s US-based ACTAI Ventures…",
+    "id": "https://thequantuminsider.com/2026/11/26/global-investors-explore-australia-quantum-industry-2027-conference",
+    "kind": "news",
+    "link": "https://thequantuminsider.com/2026/11/26/global-investors-explore-australia-quantum-industry-2027-conference/",
+    "published": "2026-11-26T09:21:40+00:00",
+    "score": 3.8,
+    "section": "industry",
+    "sources": [
+     "The Quantum Insider"
+    ],
+    "summary": "Major international investors, including Denmark's Novo Nordisk Foundation and US-based ACTAI Ventures, are scheduled to attend a 2027 conference in Sydney. They plan to explore investment opportunities within Australia's emerging quantum technology industry.",
+    "title": "Global Investors to Explore Australia’s Quantum Industry at 2027 Conference",
+    "topic": "quantum",
+    "why": "Increased global venture capital interest highlights Australia's growing role in the worldwide quantum ecosystem."
+   },
+   {
+    "excerpt": "Insider Brief PRESS RELEASE — Quantum eMotion Corp. (NYSE American: QNC) (TSXV: QNC) (FSE: 34Q0) (“QeM”) and Plurilock Security Inc. (TSXV: PLUR | OTCQB: PLCKF) (“Plurilock”) are pleased to announce the completion of their previously announced plan of arrangement (the “Arrangement”), pursuant to which QeM acquired all of the issued and outstanding…",
+    "id": "https://thequantuminsider.com/2026/11/26/quantum-emotion-completes-acquisition-plurilock-security",
+    "kind": "news",
+    "link": "https://thequantuminsider.com/2026/11/26/quantum-emotion-completes-acquisition-plurilock-security/",
+    "published": "2026-11-26T09:14:50+00:00",
+    "score": 3.49,
+    "section": "industry",
+    "sources": [
+     "The Quantum Insider"
+    ],
+    "summary": "Quantum eMotion Corp. has completed its acquisition of Plurilock Security Inc. following a previously announced arrangement. As a result, Quantum eMotion now owns all issued and outstanding common shares of Plurilock.",
+    "title": "Quantum eMotion Completes Acquisition of Plurilock Security",
+    "topic": "quantum",
+    "why": "This corporate merger combines the two companies' respective security and technology portfolios."
+   }
+  ],
+  "qec": [
+   {
+    "excerpt": "The Quantum Error Correction Report 2026 indicates a shift in the quantum computing industry from physics demonstrations to full-stack engineering of fault-tolerant machines. Key findings show significant growth in QEC research, patent activity, and public funding, with a notable trend towards high-rate quantum low-density parity-check (qLDPC)…",
+    "id": "https://quantumcomputingreport.com/riverlane-and-nature-research-intelligence-release-2026-quantum-error-correction-report-highlighting-shift-to-full-stack-engineering",
+    "kind": "news",
+    "link": "https://quantumcomputingreport.com/riverlane-and-nature-research-intelligence-release-2026-quantum-error-correction-report-highlighting-shift-to-full-stack-engineering/",
+    "published": "2026-11-26T05:14:05+00:00",
+    "score": 7.54,
+    "section": "qec",
+    "sources": [
+     "Quantum Computing Report"
+    ],
+    "summary": "The 2026 Quantum Error Correction Report shows that the quantum computing industry is shifting from basic physics experiments to engineering large-scale, fault-tolerant machines. It highlights major growth in funding and patents, alongside ongoing challenges in real-time error decoding and system integration.",
+    "title": "Riverlane and Nature Research Intelligence Release 2026 Quantum Error Correction Report Highlighting Shift to Full-Stack Engineering",
+    "topic": "quantum",
+    "why": "This signals a maturing industry moving closer to commercially viable, large-scale quantum computers."
+   }
+  ]
+ },
+ "top": [
+  {
+   "excerpt": "Fault-tolerant quantum computing (FTQC) requires a large number of physical qubits to encode logical qubits with sufficiently low error rates. Silicon spin qubits are a promising platform because of their small footprint, compatibility with semiconductor manufacturing technologies, and demonstrated high-fidelity operations. However, realizing a…",
+   "id": "https://arxiv.org/abs/2611.33590",
+   "kind": "paper",
+   "link": "https://arxiv.org/abs/2611.33590",
+   "published": "2026-11-25T01:00:02+00:00",
+   "score": 7.65,
+   "section": "qec",
+   "sources": [
+    "arXiv quant-ph",
+    "arXiv — quantum error correction"
+   ],
+   "summary": "Researchers proposed a scalable architecture for silicon spin qubits that integrates memory, data lanes, and cross junctions to support large-scale fault-tolerant quantum computing. Using standard manufacturing parameters, the design shows that over 120,000 logical qubits could fit on a single chip while maintaining extremely low error rates.",
+   "title": "A scalable dense silicon qubit architecture with logical operations",
+   "topic": "quantum",
+   "why": "This design offers a promising pathway for scaling up silicon quantum computers using conventional semiconductor manufacturing techniques."
+  },
+  {
+   "excerpt": "Qubit loss is a significant source of error in many quantum hardware platforms, requiring circuits that periodically replace or reset qubits to maintain fault-tolerance. When the reset process includes loss-resolving measurements, this information can improve decoding and substantially reduce overhead compared to the case where this information is…",
+   "id": "https://arxiv.org/abs/2611.34891",
+   "kind": "paper",
+   "link": "https://arxiv.org/abs/2611.34891",
+   "published": "2026-11-25T18:47:12+00:00",
+   "score": 7.59,
+   "section": "qec",
+   "sources": [
+    "arXiv quant-ph",
+    "arXiv — quantum error correction"
+   ],
+   "summary": "Researchers developed a new convolutional neural-network decoder that efficiently handles qubit loss errors in quantum error correction. By using a specialized sampler called slim, the system matches the accuracy of expensive decoders at much lower latency and significantly lowers logical error rates.",
+   "title": "Neural Network Decoders For Qubit Loss",
+   "topic": "quantum",
+   "why": "It solves a major computational bottleneck in decoding advanced quantum error-correcting codes when physical qubits are lost."
+  },
+  {
+   "excerpt": "Reinforcement learning (RL) emerges as a prominent approach to quantum architecture search (QAS), the automated design of quantum circuits. However, transferring what an agent has learned from one number of qubits to another is still weakly explored: the state, the action space and the neural network of a state-of-the-art RL-QAS agent all grow…",
+   "id": "https://arxiv.org/abs/2611.34634",
+   "kind": "paper",
+   "link": "https://arxiv.org/abs/2611.34634",
+   "published": "2026-11-25T16:20:02+00:00",
+   "score": 6.36,
+   "section": "quantum",
+   "sources": [
+    "arXiv quant-ph",
+    "arXiv — quantum error correction",
+    "arXiv cs.AI",
+    "arXiv cs.LG"
+   ],
+   "summary": "Researchers introduced LatentRL-QAS, a framework that uses latent space reinforcement learning to automate the design of quantum circuits across different qubit counts. By mapping circuits into a unified latent space using an autoencoder, the artificial intelligence agent can successfully discover complex quantum states without scaling its network size.",
+   "title": "LatentRL-QAS: Transfer via Latent Reinforcement Learning for Quantum Architecture Search",
+   "topic": "quantum",
+   "why": "It overcomes a key limitation in transfer learning for quantum architecture search, enabling automated circuit design to scale efficiently."
+  },
+  {
+   "excerpt": "At SC26, Equal1, NVIDIA, and Dell Technologies showcased a real-time hybrid quantum-classical computing integration. They demonstrated Equal1's RacQ quantum computer integrated with Dell servers in a standard rack. This setup utilizes NVIDIA's software for gate tuning and low-latency communication, with Dell's QIO orchestrating hybrid execution…",
+   "id": "https://quantumcomputingreport.com/equal1-nvidia-and-dell-technologies-demonstrate-real-time-hybrid-quantum-classical-rack-integration-at-sc26",
+   "kind": "news",
+   "link": "https://quantumcomputingreport.com/equal1-nvidia-and-dell-technologies-demonstrate-real-time-hybrid-quantum-classical-rack-integration-at-sc26/",
+   "published": "2026-11-26T04:48:05+00:00",
+   "score": 5.73,
+   "section": "quantum",
+   "sources": [
+    "Quantum Computing Report"
+   ],
+   "summary": "Equal1, NVIDIA, and Dell Technologies demonstrated a real-time hybrid quantum-classical computing setup inside a standard server rack. The system combines Equal1's quantum computer with Dell servers using NVIDIA software for low-latency communication and gate tuning.",
+   "title": "Equal1, NVIDIA, and Dell Technologies Demonstrate Real-Time Hybrid Quantum-Classical Rack Integration at SC26",
+   "topic": "quantum",
+   "why": "It showcases practical hardware and software integration for running hybrid quantum-classical algorithms in standard data center environments."
+  },
+  {
+   "excerpt": "Quantum eMotion Corp. has completed its C$31.98 million acquisition of Plurilock Security Inc., a Canadian cybersecurity company. This strategic move combines Quantum eMotion's quantum cryptography with Plurilock's cybersecurity operations, enhancing their offerings in critical services, identity management, and cloud security across North America…",
+   "id": "https://quantumcomputingreport.com/quantum-emotion-completes-c32-million-22-5-million-usd-acquisition-of-cybersecurity-provider-plurilock-security",
+   "kind": "news",
+   "link": "https://quantumcomputingreport.com/quantum-emotion-completes-c32-million-22-5-million-usd-acquisition-of-cybersecurity-provider-plurilock-security/",
+   "published": "2026-11-26T03:53:09+00:00",
+   "score": 4.92,
+   "section": "industry",
+   "sources": [
+    "Quantum Computing Report"
+   ],
+   "summary": "Quantum eMotion has completed a $22.5 million USD acquisition of the Canadian cybersecurity provider Plurilock Security. This combines quantum cryptography with established cybersecurity operations to improve cloud security and identity management services.",
+   "title": "Quantum eMotion Completes C$32 Million ($22.5 Million USD) Acquisition of Cybersecurity Provider Plurilock Security",
+   "topic": "quantum",
+   "why": "It marks a strategic business consolidation of quantum-based security technology with traditional cybersecurity services for North American and NATO markets."
+  }
+ ]
+}

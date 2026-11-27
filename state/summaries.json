@@ -284,6 +284,41 @@
   "summary": "Researchers tested whether frontier large language models could directly fix the accuracy loss caused by quantizing a small neural network to 4 bits without using external tools or data. Given both original and quantized weights, a model named Opus 5.5 successfully recovered most of the lost accuracy by reasoning over the integer weights and balancing rounding errors.",
   "why": "It shows that advanced language models can perform direct weight-space mathematical reasoning and optimization at the level of neural network parameters."
  },
+ "https://arxiv.org/abs/2611.33394": {
+  "date": "2026-11-27",
+  "summary": "Researchers trained secondary models to predict when large language models will give correct answers, allowing systems to automatically respond when confident and route uncertain answers to humans. By attaching a linear confidence score head to the final layer of a frozen language model, the system outperformed existing methods at handling workloads accurately. This approach helps prevent AI from confidently giving wrong answers in high-stakes decisions.",
+  "why": "It improves the safety and reliability of automated AI agents by ensuring uncertain decisions are caught and reviewed by humans."
+ },
+ "https://arxiv.org/abs/2611.33409": {
+  "date": "2026-11-27",
+  "summary": "Researchers proposed the Audio-Visual Query Transformer, a compact 2.7-billion parameter language model architecture designed to handle audio-visual video captioning. They found that standard evaluation metrics suffer from temporal alignment friction, often favoring video-only models over combined audio-visual inputs.",
+  "why": "This highlights a structural bias in current video evaluation metrics, offering a baseline for improving smaller multimodal models."
+ },
+ "https://arxiv.org/abs/2611.33590": {
+  "date": "2026-11-27",
+  "summary": "Researchers proposed a scalable architecture for silicon spin qubits that integrates memory, data lanes, and cross junctions to support large-scale fault-tolerant quantum computing. Using standard manufacturing parameters, the design shows that over 120,000 logical qubits could fit on a single chip while maintaining extremely low error rates.",
+  "why": "This design offers a promising pathway for scaling up silicon quantum computers using conventional semiconductor manufacturing techniques."
+ },
+ "https://arxiv.org/abs/2611.34101": {
+  "date": "2026-11-27",
+  "summary": "Researchers developed AlignPre, a streamlined framework for short-term weather forecasting that predicts precipitation directly at the pixel level without latent compression. By turning forecast verification scores into direct training feedback, the model outperforms existing generative and deterministic baselines.",
+  "why": "It provides a more accurate approach to weather forecasting by directly aligning generative AI models with real-world meteorological skill metrics."
+ },
+ "https://arxiv.org/abs/2611.34466": {
+  "date": "2026-11-27",
+  "summary": "Researchers introduced EgoUseBench, a new benchmark designed to evaluate computer-use AI agents operating under evolving first-person contexts from wearable devices like smart glasses. Built on over 74 hours of real-world recordings, the benchmark tests how well agents adapt their digital tasks as user intent and physical environments change.",
+  "why": "This benchmark addresses the growing need to test AI agents that must seamlessly bridge physical surroundings and digital tasks in real time."
+ },
+ "https://arxiv.org/abs/2611.34634": {
+  "date": "2026-11-27",
+  "summary": "Researchers introduced LatentRL-QAS, a framework that uses latent space reinforcement learning to automate the design of quantum circuits across different qubit counts. By mapping circuits into a unified latent space using an autoencoder, the artificial intelligence agent can successfully discover complex quantum states without scaling its network size.",
+  "why": "It overcomes a key limitation in transfer learning for quantum architecture search, enabling automated circuit design to scale efficiently."
+ },
+ "https://arxiv.org/abs/2611.34891": {
+  "date": "2026-11-27",
+  "summary": "Researchers developed a new convolutional neural-network decoder that efficiently handles qubit loss errors in quantum error correction. By using a specialized sampler called slim, the system matches the accuracy of expensive decoders at much lower latency and significantly lowers logical error rates.",
+  "why": "It solves a major computational bottleneck in decoding advanced quantum error-correcting codes when physical qubits are lost."
+ },
  "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
   "date": "2026-11-04",
   "summary": "Google Antigravity introduces new Cheminformatics Skills designed to accelerate drug discovery. The tools help search chemical compounds and propose novel rigidified macrocycles (large ring-shaped molecules often used in drug design).",
@@ -303,6 +338,11 @@
   "date": "2026-11-01",
   "summary": "A discussion by Arca's head of AI explores the use of AI agents for complex financial tasks that take days to complete. The piece highlights the importance of persistent memory, custom harnesses, and multi-day agentic workflows.",
   "why": "It illustrates how AI is moving toward handling long-term, multi-step professional workflows rather than just quick prompts."
+ },
+ "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai": {
+  "date": "2026-11-27",
+  "summary": "An overview by Jeff Barg explores how Clay builds go-to-market infrastructure for AI agents, discussing how small budgets can qualify companies globally and examining user frustrations with model selectors.",
+  "why": "It offers practical insights into the infrastructure and user experience challenges involved in deploying commercial AI agents."
  },
  "https://openai.com/business/customer-stories/richpanel-ai-customer-support": {
   "date": "2026-11-24",
@@ -539,6 +579,11 @@
   "summary": "BMO Financial Group, DUTH, and IBM used quantum processors to run a game-theoretic machine learning workflow for selecting financial features. The quantum method achieved quality comparable to classical techniques while using significantly fewer algorithmic samples.",
   "why": "It demonstrates practical quantum utility in solving real-world financial machine learning problems."
  },
+ "https://quantumcomputingreport.com/equal1-nvidia-and-dell-technologies-demonstrate-real-time-hybrid-quantum-classical-rack-integration-at-sc26": {
+  "date": "2026-11-27",
+  "summary": "Equal1, NVIDIA, and Dell Technologies demonstrated a real-time hybrid quantum-classical computing setup inside a standard server rack. The system combines Equal1's quantum computer with Dell servers using NVIDIA software for low-latency communication and gate tuning.",
+  "why": "It showcases practical hardware and software integration for running hybrid quantum-classical algorithms in standard data center environments."
+ },
  "https://quantumcomputingreport.com/firstqfm-demonstrates-quantum-reservoir-computing-on-rigettis-108-qubit-processor-to-outperform-classical-financial-benchmarks": {
   "date": "2026-11-04",
   "summary": "FirstQFM, SW7 Group, and Rigetti Computing used a 108-qubit quantum processor to run a financial forecasting pilot called quantum reservoir computing. The system outperformed traditional machine learning models and time-series foundation models on financial benchmarks. It demonstrates that near-term quantum processors can be used efficiently for quantitative finance tasks.",
@@ -604,6 +649,11 @@
   "summary": "Quantinuum's Chief Scientist argues that high physical gate accuracy is much more important for fault-tolerant scaling than raw operating speed. He points to their trapped-ion architecture as an example, noting its very low error rates, and states that Quantinuum plans to accelerate its slower gate speeds by 2029. This strategy prioritizes precision over speed in the race to build commercially viable quantum machines.",
   "why": "It highlights a key design philosophy in hardware development that could dictate how future fault-tolerant quantum computers are engineered."
  },
+ "https://quantumcomputingreport.com/quantum-emotion-completes-c32-million-22-5-million-usd-acquisition-of-cybersecurity-provider-plurilock-security": {
+  "date": "2026-11-27",
+  "summary": "Quantum eMotion has completed a $22.5 million USD acquisition of the Canadian cybersecurity provider Plurilock Security. This combines quantum cryptography with established cybersecurity operations to improve cloud security and identity management services.",
+  "why": "It marks a strategic business consolidation of quantum-based security technology with traditional cybersecurity services for North American and NATO markets."
+ },
  "https://quantumcomputingreport.com/qubit-pharmaceuticals-sorbonne-universite-and-q-ctrl-demonstrate-3d-protein-hydration-site-prediction-on-ibm-heron-processors": {
   "date": "2026-11-22",
   "summary": "Teams from Qubit Pharmaceuticals, Sorbonne Université, and Q-CTRL used up to 123 qubits on IBM Heron processors to predict 3D protein hydration sites for drug discovery. Their quantum method outperformed certain classical techniques by finding lower-energy solutions and better sampling probabilities.",
@@ -618,6 +668,11 @@
   "date": "2026-11-21",
   "summary": "Researchers introduced QECLean, an open-source framework built with the Lean 4 proof assistant to formally verify quantum error-correcting codes. The framework successfully verified complex codes, including an IBM 360-qubit code and infinite planar code families.",
   "why": "This provides a rigorous way to validate AI-discovered codes and future quantum compilers using mathematical proof."
+ },
+ "https://quantumcomputingreport.com/riverlane-and-nature-research-intelligence-release-2026-quantum-error-correction-report-highlighting-shift-to-full-stack-engineering": {
+  "date": "2026-11-27",
+  "summary": "The 2026 Quantum Error Correction Report shows that the quantum computing industry is shifting from basic physics experiments to engineering large-scale, fault-tolerant machines. It highlights major growth in funding and patents, alongside ongoing challenges in real-time error decoding and system integration.",
+  "why": "This signals a maturing industry moving closer to commercially viable, large-scale quantum computers."
  },
  "https://quantumcomputingreport.com/sandia-and-quantinuum-introduce-logical-gate-set-tomography-to-map-fault-tolerant-qubit-noise": {
   "date": "2026-11-01",
@@ -743,6 +798,16 @@
   "date": "2026-11-25",
   "summary": "A keynote reflection on the past year of artificial intelligence highlights three major inflection points in the capabilities of large language models and coding agents. It focuses heavily on the milestone release of advanced models like Claude Opus 4.5, which marked a shift where coding agents became genuinely reliable for tackling complex, multi-system bugs autonomously. This reliability turned coding agents into true daily accelerators for developers.",
   "why": "It marks the historical shift when AI coding assistants evolved from experimental tools into dependable, day-to-day productivity multipliers."
+ },
+ "https://simonwillison.net/2026/Nov/25/datasette-charts": {
+  "date": "2026-11-27",
+  "summary": "The release of datasette-charts 0.3a0 introduces chart annotations, allowing users to add lines, shaded areas, and labels to rendered charts. Users can tweak these annotations in Datasette Lite or have an AI agent generate them automatically through Datasette Agent.",
+  "why": "This update makes data visualization more flexible and interactive by combining automated chart generation with customizable visual annotations."
+ },
+ "https://simonwillison.net/2026/Nov/26/sqlite3-rsync": {
+  "date": "2026-11-27",
+  "summary": "The blog post discusses sqlite3_rsync, a tool for SQLite that allows users to copy database snapshots over an SSH connection without needing extra local disk space for a duplicate. It works similarly to regular rsync by comparing cryptographic hashes of data pages to transmit only what has changed.",
+  "why": "It provides a memory-efficient way to back up or synchronize SQLite databases on small instances without local duplication limits."
  },
  "https://simonwillison.net/2026/Nov/3/datasette-agent": {
   "date": "2026-11-05",
@@ -1083,6 +1148,21 @@
   "date": "2026-11-26",
   "summary": "The European Quantum Industry Consortium (QuIC) publicly welcomed the European Commission's proposal for a European Quantum Act. QuIC pledged to mobilize industry efforts to help achieve Europe's goal of becoming a global leader in quantum technologies.",
   "why": "It highlights major upcoming policy and industry coordination that could significantly accelerate quantum technology development and commercialization across Europe."
+ },
+ "https://thequantuminsider.com/2026/11/26/global-investors-explore-australia-quantum-industry-2027-conference": {
+  "date": "2026-11-27",
+  "summary": "Major international investors, including Denmark's Novo Nordisk Foundation and US-based ACTAI Ventures, are scheduled to attend a 2027 conference in Sydney. They plan to explore investment opportunities within Australia's emerging quantum technology industry.",
+  "why": "Increased global venture capital interest highlights Australia's growing role in the worldwide quantum ecosystem."
+ },
+ "https://thequantuminsider.com/2026/11/26/quantum-emotion-completes-acquisition-plurilock-security": {
+  "date": "2026-11-27",
+  "summary": "Quantum eMotion Corp. has completed its acquisition of Plurilock Security Inc. following a previously announced arrangement. As a result, Quantum eMotion now owns all issued and outstanding common shares of Plurilock.",
+  "why": "This corporate merger combines the two companies' respective security and technology portfolios."
+ },
+ "https://thequantuminsider.com/2026/11/26/sap-and-planqc-expand-quantum-computing-partnership-plan-hardware-tests-in-2027": {
+  "date": "2026-11-27",
+  "summary": "SAP and planqc successfully integrated a neutral-atom quantum computer into an SAP software environment during a live demonstration. The companies plan to conduct hardware tests in 2027 to bring quantum capabilities directly to business software.",
+  "why": "It bridges the gap between raw quantum hardware and practical enterprise applications."
  },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
