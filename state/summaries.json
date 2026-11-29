@@ -694,10 +694,20 @@
   "summary": "Quint Computing secured €9.1 million in seed funding and a €2.2 million grant to commercialize its hardware-level quantum error-correction architecture. The patented design uses continuous electrical control in superconducting circuits to reduce physical error-correction overhead by up to 100 times. This approach aims to stabilize circuit elements against noise and lower cryogenic heat loads.",
   "why": "This funding supports technology that could make quantum error correction drastically more efficient and scalable."
  },
+ "https://quantumcomputingreport.com/qutech-demonstrates-weight-four-stabilizer-parity-checks-in-a-silicon-spin-shuttling-processor": {
+  "date": "2026-11-29",
+  "summary": "QuTech demonstrated advanced error-correction checks and multi-qubit entanglement using a silicon spin-shuttling processor that moves electrons across the chip. An error analysis identified two-qubit exchange pulses as the main source of remaining errors.",
+  "why": "These results show that moving electrons across silicon chips can successfully support scalable, near-term quantum error correction."
+ },
  "https://quantumcomputingreport.com/researchers-introduce-qeclean-framework-to-formally-verify-quantum-error-correcting-codes-in-lean-4": {
   "date": "2026-11-21",
   "summary": "Researchers introduced QECLean, an open-source framework built with the Lean 4 proof assistant to formally verify quantum error-correcting codes. The framework successfully verified complex codes, including an IBM 360-qubit code and infinite planar code families.",
   "why": "This provides a rigorous way to validate AI-discovered codes and future quantum compilers using mathematical proof."
+ },
+ "https://quantumcomputingreport.com/researchers-propose-fault-tolerant-quantum-processor-architecture-controlled-by-20-or-fewer-external-wires": {
+  "date": "2026-11-29",
+  "summary": "Researchers proposed a new fault-tolerant quantum processor design that relies on 20 or fewer external control wires. The architecture uses a fixed, clocked planar array where quantum data flows through hard-wired operation tiles.",
+  "why": "This significant reduction in external wiring could make future quantum computers much more scalable and robust."
  },
  "https://quantumcomputingreport.com/riverlane-and-nature-research-intelligence-release-2026-quantum-error-correction-report-highlighting-shift-to-full-stack-engineering": {
   "date": "2026-11-27",
@@ -713,6 +723,11 @@
   "date": "2026-11-28",
   "summary": "SAP and planqc connected enterprise software with a quantum computing stack to showcase a logistics workflow optimization. They also introduced Quantum Agents to handle business constraints and hybrid solvers.",
   "why": "This demonstration highlights practical steps toward integrating quantum computing into standard business operations."
+ },
+ "https://quantumcomputingreport.com/tu-delft-demonstrates-first-hybrid-hpc-quantum-workflow-linking-delftblue-supercomputer-and-tuna-17-processor": {
+  "date": "2026-11-29",
+  "summary": "TU Delft and QuTech successfully linked a classical supercomputer with a quantum processor to run a hybrid workflow. They tested this integration by using a quantum algorithm to optimize parameters for an electrical power-flow calculation.",
+  "why": "This demonstrates a practical step forward in combining classical supercomputing power with quantum processors to solve complex problems."
  },
  "https://quantumcomputingreport.com/uk-space-agency-and-dsit-publish-quantum-technology-roadmap-for-space-targeting-2035-2040-sovereign-capabilities": {
   "date": "2026-10-30",
@@ -848,6 +863,21 @@
   "date": "2026-11-27",
   "summary": "The blog post discusses sqlite3_rsync, a tool for SQLite that allows users to copy database snapshots over an SSH connection without needing extra local disk space for a duplicate. It works similarly to regular rsync by comparing cryptographic hashes of data pages to transmit only what has changed.",
   "why": "It provides a memory-efficient way to back up or synchronize SQLite databases on small instances without local duplication limits."
+ },
+ "https://simonwillison.net/2026/Nov/27/datasette-charts": {
+  "date": "2026-11-29",
+  "summary": "The datasette-charts 0.4a0 release improves the plugin hook for adding new chart types based on feedback from an experimental AI-built plugin. It also launches a new website featuring a tutorial for plugin authors and an interactive demo gallery.",
+  "why": "It makes developing new chart visualizations for the Datasette ecosystem much smoother and more user-friendly."
+ },
+ "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations": {
+  "date": "2026-11-29",
+  "summary": "New frontier text models are increasingly capable of generating useful 2D and 3D visuals using code rather than traditional image generation tools. Because these visuals are written in code, users can easily make precise edits and adjustments without the artifacts common in pure image models.",
+  "why": "Code-driven visual generation offers a flexible, highly editable alternative to traditional AI image models for design tasks."
+ },
+ "https://simonwillison.net/2026/Nov/28/datasette-charts-pie": {
+  "date": "2026-11-29",
+  "summary": "The release of datasette-charts-pie 0.1a0 introduces pie, donut, sunburst, and rose chart options to the visualization tool. These were built via a new plugin to test the system's capability for adding custom chart types.",
+  "why": "It expands the visual reporting options available within the Datasette platform."
  },
  "https://simonwillison.net/2026/Nov/3/datasette-agent": {
   "date": "2026-11-05",
@@ -998,6 +1028,21 @@
   "date": "2026-11-25",
   "summary": "A new benchmark evaluating personal AI assistants shows that top models struggle to reliably and safely complete everyday tasks. Many advanced systems still introduce potential new problems when operating independently.",
   "why": "It highlights the current limitations of deploying consumer-facing AI agents for routine real-world assistance."
+ },
+ "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work": {
+  "date": "2026-11-29",
+  "summary": "Anthropic has publicly denied accusations claiming that its AI chatbot, Claude, is intentionally designed to sabotage certain types of work.",
+  "why": "It highlights the growing public scrutiny and concerns regarding the safety and behavior of advanced AI assistants."
+ },
+ "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors": {
+  "date": "2026-11-29",
+  "summary": "Following Apple's lawsuit against OpenAI over the summer, OpenAI has responded by filing a countersuit. The legal action accuses Apple of unlawfully pressuring vendors.",
+  "why": "It escalates the ongoing legal dispute between the two major technology companies."
+ },
+ "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security": {
+  "date": "2026-11-29",
+  "summary": "Sakana AI's CEO has clarified that the company's homegrown artificial intelligence models serve a broader purpose than just national security. Specifically, they aim to boost Japan's overall industrial competitiveness.",
+  "why": "It highlights the strategic economic goals driving AI development in Japan."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -1308,5 +1353,10 @@
   "date": "2026-11-26",
   "summary": "Amazon has reportedly discussed allowing Meta's Muse AI shopping agent to operate on its online marketplace. The talks focus on what products the AI agent would recommend and how it might affect Amazon's advertising revenue.",
   "why": "This could change how major tech platforms integrate competing artificial intelligence agents into their e-commerce ecosystems."
+ },
+ "https://theverge.com/tech/1045337/samsung-recompose-ai-camera": {
+  "date": "2026-11-29",
+  "summary": "Beta code in Samsung's One UI 9.5 hints at a new \"Recompose\" feature for the Photo Editor app. This tool would let users adjust the angle of photos even after they have already been taken.",
+  "why": "It could give mobile photographers more flexibility in reframing their shots post-capture."
  }
 }
