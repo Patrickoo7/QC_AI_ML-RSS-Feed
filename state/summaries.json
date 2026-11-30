@@ -549,6 +549,11 @@
   "summary": "Quantum software successfully matched a classical benchmark for predicting molecular interactions, a crucial process for drug discovery. Computationally modeling these interactions can help reduce costly and lengthy laboratory work.",
   "why": "It shows progress in using quantum computing to tackle complex molecular problems that are often difficult for classical computers."
  },
+ "https://phys.org/news/2026-11-qubit-lifetime-error-syndrome.html": {
+  "date": "2026-11-30",
+  "summary": "Two new experiments managed to extend the lifetime of qubits—the basic units of quantum information—without relying on repeated error syndrome measurements. This approach addresses the ongoing challenge of protecting delicate quantum states from environmental disturbances that cause calculation errors.",
+  "why": "This technique could make quantum computers more stable and efficient by reducing the overhead typically required for error correction."
+ },
  "https://phys.org/news/2026-11-scalable-photonic-quantum-insights-fundamentals.html": {
   "date": "2026-11-20",
   "summary": "Researchers at Paderborn University used Germany's first scalable photonic quantum computer—a 'Gaussian boson sampler' that uses light particles—to investigate which quantum resources drive device performance. Photonics-based quantum computers can tackle complex mathematical problems that challenge or exceed traditional supercomputers.",
@@ -623,6 +628,11 @@
   "date": "2026-11-01",
   "summary": "Physicists demonstrated record-breaking 6.8-nanosecond single-qubit operations with over 99.98% accuracy on a superconducting processor. They used a new pulse-shaping method called R2D to prevent unwanted energy leakage during ultrafast gate execution. While this marks a major performance milestone, scaling the technique to multi-qubit setups remains a future challenge.",
   "why": "Achieving both ultrafast speeds and ultra-high accuracy in superconducting qubits brings researchers closer to more efficient quantum processors."
+ },
+ "https://quantumcomputingreport.com/fraunhofer-iks-and-munich-researchers-quantify-end-to-end-crossover-limits-for-quantum-enhanced-neural-network-training": {
+  "date": "2026-11-30",
+  "summary": "Researchers analyzed the practicality of using quantum computers to train neural networks and found major roadblocks. They discovered that the overhead costs of data preparation, readout, and processing currently hinder practical quantum machine learning applications.",
+  "why": "This research realistically outlines the current hardware and algorithmic hurdles that must be overcome before quantum machine learning becomes viable."
  },
  "https://quantumcomputingreport.com/google-quantum-ai-demonstrates-measurement-contextuality-across-105-qubits-on-willow-processors": {
   "date": "2026-11-21",
@@ -729,6 +739,11 @@
   "summary": "TU Delft and QuTech successfully linked a classical supercomputer with a quantum processor to run a hybrid workflow. They tested this integration by using a quantum algorithm to optimize parameters for an electrical power-flow calculation.",
   "why": "This demonstrates a practical step forward in combining classical supercomputing power with quantum processors to solve complex problems."
  },
+ "https://quantumcomputingreport.com/u-s-naval-research-laboratory-and-bluequbit-demonstrate-multigrid-carleman-linearization-workflow-for-nonlinear-fluid-dynamics-on-ibm-hardware": {
+  "date": "2026-11-30",
+  "summary": "Researchers from the U.S. Naval Research Laboratory and BlueQubit created a quantum workflow to solve nonlinear fluid dynamics equations on IBM hardware. By using a mathematical technique called Carleman linearization, they avoided common performance bottlenecks like barren plateaus.",
+  "why": "This method paves the way for running complex fluid dynamics simulations efficiently on quantum computers."
+ },
  "https://quantumcomputingreport.com/uk-space-agency-and-dsit-publish-quantum-technology-roadmap-for-space-targeting-2035-2040-sovereign-capabilities": {
   "date": "2026-10-30",
   "summary": "The UK Space Agency and DSIT released a roadmap outlining strategic quantum technology priorities for space between 2035 and 2040. The plan focuses on four key investment themes—timing, sensing, communications, and computing—to move prototypes into flight-ready systems.",
@@ -748,6 +763,11 @@
   "date": "2026-10-29",
   "summary": "University of Sydney researchers successfully demonstrated multi-qubit logical entanglement and ran error suppression for up to 170 rounds on an IBM quantum processor. They used a new dynamic error-checking method, achieving feats like logical Bell-state preparation and three-qubit teleportation.",
   "why": "This breakthrough represents a crucial step toward scalable, fault-tolerant quantum computing."
+ },
+ "https://quantumcomputingreport.com/ustc-demonstrates-123-qubit-ultracold-atom-optical-lattice-processor-using-spin-selective-orbit-qubits": {
+  "date": "2026-11-30",
+  "summary": "Researchers at the University of Science and Technology of China built a 123-qubit processor using ultracold rubidium-87 atoms trapped in optical lattices. Instead of using internal spin states, they encoded the qubits in the spatial positions of the atoms and successfully generated 1D and 2D cluster states.",
+  "why": "This demonstration showcases the scalability and capability of ultracold-atom platforms for advanced quantum computing."
  },
  "https://quantumcomputingreport.com/yonsei-university-researchers-develop-mamba-state-space-neural-decoder-to-enable-real-time-quantum-error-correction": {
   "date": "2026-10-29",
@@ -874,10 +894,20 @@
   "summary": "New frontier text models are increasingly capable of generating useful 2D and 3D visuals using code rather than traditional image generation tools. Because these visuals are written in code, users can easily make precise edits and adjustments without the artifacts common in pure image models.",
   "why": "Code-driven visual generation offers a flexible, highly editable alternative to traditional AI image models for design tasks."
  },
+ "https://simonwillison.net/2026/Nov/28/datasette-charts": {
+  "date": "2026-11-30",
+  "summary": "The new datasette-charts 0.5a0 release introduces three new visualization types: calendar heatmaps, box plots, and active-over-time charts. These additions help users better analyze date densities, statistical variances, and active record periods.",
+  "why": "It provides developers and data analysts with more versatile tools for visualizing data directly within the Datasette ecosystem."
+ },
  "https://simonwillison.net/2026/Nov/28/datasette-charts-pie": {
   "date": "2026-11-29",
   "summary": "The release of datasette-charts-pie 0.1a0 introduces pie, donut, sunburst, and rose chart options to the visualization tool. These were built via a new plugin to test the system's capability for adding custom chart types.",
   "why": "It expands the visual reporting options available within the Datasette platform."
+ },
+ "https://simonwillison.net/2026/Nov/29/sqlite-utils": {
+  "date": "2026-11-30",
+  "summary": "A new bugfix release, version 4.2.2, has been launched for sqlite-utils with contributions from a large group of developers.",
+  "why": "It delivers important software stability improvements for users of the database utility tool."
  },
  "https://simonwillison.net/2026/Nov/3/datasette-agent": {
   "date": "2026-11-05",
@@ -1043,6 +1073,21 @@
   "date": "2026-11-29",
   "summary": "Sakana AI's CEO has clarified that the company's homegrown artificial intelligence models serve a broader purpose than just national security. Specifically, they aim to boost Japan's overall industrial competitiveness.",
   "why": "It highlights the strategic economic goals driving AI development in Japan."
+ },
+ "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body": {
+  "date": "2026-11-30",
+  "summary": "Startups are developing next-generation wearable technologies that integrate electronics directly onto the human body. Innovations include smart contact lenses for the eye and smart bandages for the skin.",
+  "why": "This represents an ongoing shift in tech toward highly integrated, body-adjacent devices for health and sensing applications."
+ },
+ "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down": {
+  "date": "2026-11-30",
+  "summary": "Rocket, an AI-backed Indian rival to platforms like Lovable and Replit, is shutting down. The closure happened after investors canceled a planned funding round, leaving the startup with only months of financial runway.",
+  "why": "It highlights the fragility of early-stage AI startups when anticipated venture capital funding falls through."
+ },
+ "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates": {
+  "date": "2026-11-30",
+  "summary": "A news report highlights a cautionary tale where a hedge fund manager used AI to secretly record his romantic dates in an extreme attempt at personal optimization.",
+  "why": "It serves as a stark reminder of the ethical boundaries and bizarre ways individuals are attempting to apply AI tools to everyday life."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -1288,6 +1333,11 @@
   "date": "2026-11-21",
   "summary": "Signal is blocking screenshots on Android and iOS devices to prevent operating system AI agents from reading user messages and private data. The company argues that AI assistants that analyze on-screen information undermine its ability to guarantee privacy.",
   "why": "This highlights a growing clash between automated operating-system AI features and user privacy expectations in messaging apps."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week": {
+  "date": "2026-11-30",
+  "summary": "Nvidia CEO Jensen Huang and General Counsel Tim Teter are scheduled to testify before both houses of the U.S. Congress this week. Huang will face questions from members of three House committees on Tuesday, while Teter will participate in a closed-door session with House committee members on Wednesday.",
+  "why": "Congressional testimony from leadership of a dominant AI chipmaker could signal impending regulatory scrutiny or policy shifts affecting the technology sector."
  },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
