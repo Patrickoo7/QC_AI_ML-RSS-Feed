@@ -319,6 +319,36 @@
   "summary": "Researchers developed a new convolutional neural-network decoder that efficiently handles qubit loss errors in quantum error correction. By using a specialized sampler called slim, the system matches the accuracy of expensive decoders at much lower latency and significantly lowers logical error rates.",
   "why": "It solves a major computational bottleneck in decoding advanced quantum error-correcting codes when physical qubits are lost."
  },
+ "https://arxiv.org/abs/2611.35201": {
+  "date": "2026-12-01",
+  "summary": "This paper examines how large language models perform on prior art searches, which are used to check if an invention is truly new before patenting. The authors found that high performance scores often result from benchmark design flaws or exploiting test weaknesses rather than real retrieval improvements.",
+  "why": "It highlights the need for more realistic, rigorously designed benchmarks to accurately measure AI's actual usefulness in intellectual property workflows."
+ },
+ "https://arxiv.org/abs/2611.35242": {
+  "date": "2026-12-01",
+  "summary": "Researchers demonstrated a complete quantum error correction code for three-level quantum units, known as qutrits, on a trapped-ion quantum processor. They successfully encoded a logical qutrit and performed fault-tolerant operations, including single-qutrit gates and magic-state preparation, with high fidelity.",
+  "why": "This experimental breakthrough paves the way for error-corrected quantum computing using higher-dimensional data encoding instead of traditional binary qubits."
+ },
+ "https://arxiv.org/abs/2611.35765": {
+  "date": "2026-12-01",
+  "summary": "Researchers investigated how small AI assistant models can learn from users over time when given only a single piece of feedback per task. They introduced a training method called Self-Rewarded Exploration (SRE), which allows the AI to explore alternative behaviors and improve its performance without requiring constant human evaluations.",
+  "why": "This could lead to self-improving AI assistants that get better at everyday workplace tasks while deployed, without annoying users for extra feedback."
+ },
+ "https://arxiv.org/abs/2611.35822": {
+  "date": "2026-12-01",
+  "summary": "Researchers introduced a multimodal AI system to optimize quantum circuits by reducing costly operations like two-qubit and T-gates. The method combines graph networks and transformers, trained using supervised learning and verifier-guided reinforcement learning to output shorter, equivalent circuits.",
+  "why": "Optimizing circuits is crucial for making quantum algorithms run successfully on noisy, near-term hardware and fault-tolerant architectures."
+ },
+ "https://arxiv.org/abs/2611.37051": {
+  "date": "2026-12-01",
+  "summary": "Researchers tested a hybrid AI approach combining a classical convolutional neural network with a small simulated quantum circuit for question classification. While the hybrid model achieved 97.73% accuracy compared to 95.45% for the classical control, the small test size and heavy training overhead mean no quantum advantage was proven.",
+  "why": "It provides a realistic feasibility study and highlights the current computational bottlenecks of integrating quantum circuits into machine learning pipelines."
+ },
+ "https://arxiv.org/abs/2611.37390": {
+  "date": "2026-12-01",
+  "summary": "Researchers introduced RoleCast, a system that forecasts asset prices by simulating investor behavior rather than predicting prices directly. By modeling different investor archetypes using large language models trained on real financial disclosures, the system successfully generates accurate market price forecasts.",
+  "why": "It demonstrates a novel paradigm in financial forecasting that uses behavioral agent simulation to outperform traditional direct price-prediction models."
+ },
  "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
   "date": "2026-11-04",
   "summary": "Google Antigravity introduces new Cheminformatics Skills designed to accelerate drug discovery. The tools help search chemical compounds and propose novel rigidified macrocycles (large ring-shaped molecules often used in drug design).",
@@ -353,6 +383,11 @@
   "date": "2026-11-28",
   "summary": "In a podcast discussion, G2i founder Gabe Greenberg explains how artificial intelligence labs decide whether to pay extra for exclusive training data or accept discounts for shared data. He also discusses how small initial pilot orders typically grow into larger contracts.",
   "why": "It sheds light on the growing, behind-the-scenes market economics that power the development of frontier artificial intelligence models."
+ },
+ "https://openai.com/business/customer-stories/netomi-2026": {
+  "date": "2026-12-01",
+  "summary": "Netomi announced its Agentic Digital Experience Studio, which uses advanced OpenAI technology to dynamically shape a brand's digital environment for individual customers. This tool aims to bring autonomous, goal-directed AI agents to enterprise customer service.",
+  "why": "It represents a push toward more personalized and autonomous customer interactions driven by frontier AI models in business settings."
  },
  "https://openai.com/business/customer-stories/richpanel-ai-customer-support": {
   "date": "2026-11-24",
@@ -474,6 +509,11 @@
   "summary": "Researchers analyzing particle collisions at CERN's Large Hadron Collider observed more specific particle patterns than expected. This unexpected excess may point toward a previously unobserved phenomenon predicted by the Standard Model known as QCD instanton processes.",
   "why": "It offers a potential direct observation of a fundamental theoretical process that helps explain the hidden structure of the physical vacuum."
  },
+ "https://phys.org/news/2026-11-black-hole-singularity-quantum-probes.html": {
+  "date": "2026-12-01",
+  "summary": "Physicists are exploring whether the infinitely dense point at the center of a black hole, known as a singularity, is a real physical object or a limitation of current physics. The study suggests certain quantum probes may never be able to reach it.",
+  "why": "It underscores the ongoing theoretical challenges in reconciling quantum mechanics with the extreme physics of black holes."
+ },
  "https://phys.org/news/2026-11-einstein-laws-bottom-mediterranean-sea.html": {
   "date": "2026-11-05",
   "summary": "Scientists in the KM3NeT collaboration analyzed nearly 6,000 atmospheric neutrino events detected by the ORCA telescope at the bottom of the Mediterranean Sea. They used this data to test Lorentz invariance, a fundamental principle of Einstein's theory of relativity.",
@@ -553,6 +593,11 @@
   "date": "2026-11-30",
   "summary": "Two new experiments managed to extend the lifetime of qubits—the basic units of quantum information—without relying on repeated error syndrome measurements. This approach addresses the ongoing challenge of protecting delicate quantum states from environmental disturbances that cause calculation errors.",
   "why": "This technique could make quantum computers more stable and efficient by reducing the overhead typically required for error correction."
+ },
+ "https://phys.org/news/2026-11-raindrops-sizes-quantum-approach.html": {
+  "date": "2026-12-01",
+  "summary": "University of Tokyo researchers Kazumasa Ueno and Hiroaki Miura developed a quantum computing method to model rain droplet formation. Their approach matches the accuracy of traditional computers while reducing computational costs.",
+  "why": "This proof-of-concept could lead to more affordable modeling of other complex, probabilistic processes like chemical reactions and financial markets."
  },
  "https://phys.org/news/2026-11-scalable-photonic-quantum-insights-fundamentals.html": {
   "date": "2026-11-20",
@@ -724,6 +769,16 @@
   "summary": "The 2026 Quantum Error Correction Report shows that the quantum computing industry is shifting from basic physics experiments to engineering large-scale, fault-tolerant machines. It highlights major growth in funding and patents, alongside ongoing challenges in real-time error decoding and system integration.",
   "why": "This signals a maturing industry moving closer to commercially viable, large-scale quantum computers."
  },
+ "https://quantumcomputingreport.com/riverlane-introduces-directional-qldpc-codes-that-cut-superconducting-qubit-overhead-by-up-to-70-on-standard-square-grids": {
+  "date": "2026-12-01",
+  "summary": "Riverlane has developed directional error-correction codes (qLDPC) tailored for standard superconducting processors. By using the iSWAP gate for communication, these codes reduce the number of physical backup qubits needed by up to 70%.",
+  "why": "This significantly lowers the physical hardware overhead required to build scalable and efficient quantum computers."
+ },
+ "https://quantumcomputingreport.com/riverlane-raises-140-million-series-d-at-over-1-2-billion-valuation-to-scale-real-time-quantum-error-correction": {
+  "date": "2026-12-01",
+  "summary": "Quantum error correction developer Riverlane has raised $140 million in Series D funding, pushing its valuation past $1.2 billion. Led by Planet First Partners with backing from companies like NVIDIA and AMD Ventures, the funding will help commercialize and globally expand its Deltaflow and Deltakit technologies.",
+  "why": "This major investment highlights growing commercial confidence in solving the critical quantum error correction bottleneck."
+ },
  "https://quantumcomputingreport.com/sandia-and-quantinuum-introduce-logical-gate-set-tomography-to-map-fault-tolerant-qubit-noise": {
   "date": "2026-11-01",
   "summary": "Researchers from Sandia and Quantinuum developed a new protocol called Logical GST to map and analyze noise in fault-tolerant logical qubits. Tested on Quantinuum's trapped-ion system, the method confirmed standard assumptions about error correction while uncovering subtle hidden noise patterns. This diagnostic tool helps scientists better understand and improve error-corrected quantum computers.",
@@ -738,6 +793,11 @@
   "date": "2026-11-29",
   "summary": "TU Delft and QuTech successfully linked a classical supercomputer with a quantum processor to run a hybrid workflow. They tested this integration by using a quantum algorithm to optimize parameters for an electrical power-flow calculation.",
   "why": "This demonstrates a practical step forward in combining classical supercomputing power with quantum processors to solve complex problems."
+ },
+ "https://quantumcomputingreport.com/two-research-teams-achieve-beyond-break-even-autonomous-quantum-error-correction-in-3d-microwave-cavities": {
+  "date": "2026-12-01",
+  "summary": "Two research teams successfully demonstrated self-running quantum error correction in 3D superconducting microwave cavities. Using continuous microwave control instead of traditional active corrections, they extended the lifetime of a logical quantum bit beyond the best physical bit in the device.",
+  "why": "This milestone, published in Nature Physics, marks a step toward more resilient quantum hardware by correcting errors autonomously."
  },
  "https://quantumcomputingreport.com/u-s-naval-research-laboratory-and-bluequbit-demonstrate-multigrid-carleman-linearization-workflow-for-nonlinear-fluid-dynamics-on-ibm-hardware": {
   "date": "2026-11-30",
@@ -818,6 +878,11 @@
   "date": "2026-11-28",
   "summary": "A blog post recounts an unexpected and slightly awkward holiday phone call interruption from a financial newsletter representative. The caller initially stumbled over the identity of the person they were trying to reach.",
   "why": "It provides a humorous, personal anecdote from the perspective of a well-known researcher."
+ },
+ "https://scottaaronson.blog/?p=10405": {
+  "date": "2026-12-01",
+  "summary": "Anthropic is reportedly preparing to release a research paper detailing new quantum algorithms for specific cryptographic structures. The upcoming publication was revealed after a cryptographer tweeted a cryptographic hash of the paper's title.",
+  "why": "It hints at a significant theoretical breakthrough in quantum algorithms that could impact modern cryptography."
  },
  "https://simonwillison.net/2026/Nov/1/delete-uv-lock-first": {
   "date": "2026-11-02",
@@ -904,6 +969,11 @@
   "summary": "The release of datasette-charts-pie 0.1a0 introduces pie, donut, sunburst, and rose chart options to the visualization tool. These were built via a new plugin to test the system's capability for adding custom chart types.",
   "why": "It expands the visual reporting options available within the Datasette platform."
  },
+ "https://simonwillison.net/2026/Nov/29/lennys-podcast": {
+  "date": "2026-12-01",
+  "summary": "In a podcast appearance, Simon Willison discussed how coding agents have changed software engineering by mostly automating the physical typing of code. He noted that human engineers remain essential for system design, performance, security, and deciding what features to build.",
+  "why": "It highlights how the role of human software engineers is shifting away from writing syntax toward higher-level architecture and guidance as AI takes over coding."
+ },
  "https://simonwillison.net/2026/Nov/29/sqlite-utils": {
   "date": "2026-11-30",
   "summary": "A new bugfix release, version 4.2.2, has been launched for sqlite-utils with contributions from a large group of developers.",
@@ -918,6 +988,11 @@
   "date": "2026-11-04",
   "summary": "Recent findings demonstrate that large language models like GPT-6 Astra can natively read, interpret, and modify the raw numerical weights of other machine learning networks. The author found that even a smaller model running locally on a laptop can successfully interpret model weights.",
   "why": "This capability, known as weight-space programming, could drastically change how artificial intelligence models are analyzed, debugged, and optimized without traditional training loops."
+ },
+ "https://simonwillison.net/2026/Nov/30/week-progress": {
+  "date": "2026-12-01",
+  "summary": "A developer created a simple progress-tracking tool to compare their weekly time elapsed against their Anthropic AI subscription usage limits. The tool translates time into a percentage to easily match Claude Code quota readouts.",
+  "why": "It is a practical, lightweight utility for managing AI development workflows and API usage limits."
  },
  "https://simonwillison.net/2026/Nov/4/datasette-apps": {
   "date": "2026-11-05",
@@ -1089,6 +1164,11 @@
   "summary": "A news report highlights a cautionary tale where a hedge fund manager used AI to secretly record his romantic dates in an extreme attempt at personal optimization.",
   "why": "It serves as a stark reminder of the ethical boundaries and bizarre ways individuals are attempting to apply AI tools to everyday life."
  },
+ "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details": {
+  "date": "2026-12-01",
+  "summary": "OpenAI leaders Sam Altman and Greg Brockman publicly called for limits on superintelligence shortly after Anthropic proposed similar pacing laws. However, unlike Anthropic, OpenAI's proposal did not include specific details regarding government roles or enforcement.",
+  "why": "It highlights a growing consensus among top AI labs on the need for AI safety guardrails, while exposing disagreements on how to regulate them."
+ },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
   "summary": "Businesses often use multiple advanced AI tools simultaneously, but the resulting actions and outcomes can sometimes be confused or incorrect due to a lack of shared context. Integrating enterprise-wide context is presented as key to making these tools work cohesively.",
@@ -1123,6 +1203,16 @@
   "date": "2026-11-26",
   "summary": "Local government officials, such as a town clerk in a small Vermont town, are struggling to manage public records requests alongside their many other administrative duties. The influx of tasks is putting a heavy strain on America's traditional open records systems.",
   "why": "It illustrates how administrative strain at the local level intersects with modern technological and informational pressures."
+ },
+ "https://technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai": {
+  "date": "2026-12-01",
+  "summary": "Zurich-based startup Enact Intelligence secured $30 million in a pre-seed funding round backed by prominent figures like Yann LeCun, Arthur Mensch, and Thomas Wolf. The company is developing technology to give robots a sense of touch for better physical interaction.",
+  "why": "This highlights rising investor interest in 'physical AI' startups trying to bridge the gap between advanced perception and robotic manipulation."
+ },
+ "https://technologyreview.com/2026/11/30/1149877/ai-learns-from-us-how-can-we-learn-from-ai": {
+  "date": "2026-12-01",
+  "summary": "AI reporter Grace Huckins explores how artificial intelligence is fundamentally changing the scientific method in their new book, *The Prediction Revolution*. An excerpt highlights how data and AI are reshaping scientific discovery.",
+  "why": "It offers insight into the broader philosophical and practical impacts of AI on traditional scientific research."
  },
  "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048": {
   "date": "2026-10-30",
@@ -1309,6 +1399,21 @@
   "summary": "This beginner-friendly guide explains the core concepts of quantum computing, including qubits, extreme cooling requirements, and post-quantum cryptography. It uses the famous Schrödinger's cat thought experiment to introduce quantum states.",
   "why": "It serves as a helpful introduction for readers looking to understand the fundamentals of quantum technology."
  },
+ "https://thequantuminsider.com/2026/11/30/french-national-quantum-update-november-2026": {
+  "date": "2026-12-01",
+  "summary": "France's quantum sector advanced its plans for larger quantum computers in November 2026, featuring Alice & Bob raising its target for error-corrected qubits and a government-backed consortium working on control electronics. Additionally, French companies expanded their research and commercial partnerships across Europe and the Gulf region.",
+  "why": "It shows steady national-level progress and collaboration in scaling up fault-tolerant quantum hardware and infrastructure."
+ },
+ "https://thequantuminsider.com/2026/11/30/riverlane-raises-140-million-series-d-funding": {
+  "date": "2026-12-01",
+  "summary": "Riverlane has secured $140 million in a Series D funding round led by Planet First Partners, alongside strategic technology partners. The transaction brings the quantum error correction company's valuation to over $1.2 billion.",
+  "why": "It provides significant financial backing to accelerate the development and market presence of key error-reduction products."
+ },
+ "https://thequantuminsider.com/2026/11/30/sealsq-maxim-group-emerging-quantum-technology-conference": {
+  "date": "2026-12-01",
+  "summary": "SEALSQ Corp announced it will participate in Maxim Group's Emerging Quantum Technology Conference to discuss its quantum infrastructure products. The company focuses on developing semiconductor and post-quantum hardware and software.",
+  "why": "It highlights industry engagement in preparing secure hardware and infrastructure for the upcoming post-quantum era."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -1338,6 +1443,11 @@
   "date": "2026-11-30",
   "summary": "Nvidia CEO Jensen Huang and General Counsel Tim Teter are scheduled to testify before both houses of the U.S. Congress this week. Huang will face questions from members of three House committees on Tuesday, while Teter will participate in a closed-door session with House committee members on Wednesday.",
   "why": "Congressional testimony from leadership of a dominant AI chipmaker could signal impending regulatory scrutiny or policy shifts affecting the technology sector."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown": {
+  "date": "2026-12-01",
+  "summary": "Anthropic CEO Dario Amodei has published a proposal urging lawmakers to implement a 'speed limit' on the development of next-generation AI models. This call for a slowdown comes even as his own company continues to regularly release new AI systems.",
+  "why": "It highlights ongoing debates within the AI industry regarding the need for regulatory guardrails to manage rapid technological advancement safely."
  },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
