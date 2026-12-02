@@ -349,6 +349,41 @@
   "summary": "Researchers introduced RoleCast, a system that forecasts asset prices by simulating investor behavior rather than predicting prices directly. By modeling different investor archetypes using large language models trained on real financial disclosures, the system successfully generates accurate market price forecasts.",
   "why": "It demonstrates a novel paradigm in financial forecasting that uses behavioral agent simulation to outperform traditional direct price-prediction models."
  },
+ "https://arxiv.org/abs/2611.39125": {
+  "date": "2026-12-02",
+  "summary": "Researchers introduced Suzuri, an open-source Research Development Environment built as a fork of the Zed editor that unifies writing, coding, data analysis, and AI agent chats into a single local folder. This eliminates the need to constantly switch between separate reference managers, code editors, and chat windows.",
+  "why": "It streamlines scholarly work by creating a cohesive workspace where both humans and AI agents can seamlessly collaborate across all stages of a research project."
+ },
+ "https://arxiv.org/abs/2611.39879": {
+  "date": "2026-12-02",
+  "summary": "Researchers used double deep Q-networks and Bayesian optimization to automatically search for and design efficient building blocks for quantum convolutional neural networks. Many of the resulting compact circuits matched or exceeded the accuracy of standard reference circuits while using fewer operations.",
+  "why": "Automated circuit design helps find optimal, task-specific layouts for quantum machine learning models without manual trial and error."
+ },
+ "https://arxiv.org/abs/2611.40291": {
+  "date": "2026-12-02",
+  "summary": "Researchers trained AI agents using self-play to master the card game Exploding Kittens, which involves hidden information and random outcomes. When tested against open-weight large language models, the trained agents decisively beat them.",
+  "why": "This demonstrates how specialized self-play training can outperform general language models in complex strategic games with hidden information."
+ },
+ "https://arxiv.org/abs/2611.40935": {
+  "date": "2026-12-02",
+  "summary": "Researchers demonstrated an error-tolerant gate set for logical qubits encoded within the internal states of single trapped ions. By designing an entangling gate where errors are detectable or correctable by the code, they achieved high-fidelity logical operations and flagged 99.97% of all errors as erasures.",
+  "why": "This approach significantly reduces the physical hardware overhead typically required for quantum error correction, opening a clearer path to fault-tolerant quantum computers."
+ },
+ "https://arxiv.org/abs/2611.40944": {
+  "date": "2026-12-02",
+  "summary": "Researchers developed LDV-RSI, a self-improvement loop for large language models that runs entirely on consumer Apple Silicon using local open-weight models and a strict deterministic verifier. The system successfully improved prompts up to 3.1 times over baseline without making any cloud calls or using model tokens for the grading gate.",
+  "why": "It demonstrates that effective, automated AI model optimization can be run locally on consumer hardware without relying on expensive cloud infrastructure."
+ },
+ "https://arxiv.org/abs/2611.40962": {
+  "date": "2026-12-02",
+  "summary": "Researchers introduced InsightPro, a literature database that condenses AI research into compact insights linked to original papers to help AI agents plan scientific research. When used in prompting workflows, InsightPro outperformed baseline approaches in contribution, novelty, and literature importance across multiple domains.",
+  "why": "It provides a structured, human-inspired way to improve how autonomous AI systems discover new scientific ideas and navigate vast academic literature."
+ },
+ "https://arxiv.org/abs/2611.41716": {
+  "date": "2026-12-02",
+  "summary": "The paper examines error-corrected quantum computing at the 'MegaQuOp' scale, which supports around a million quantum operations. Researchers performed full resource estimation and simulations to study magnetic properties of strongly correlated materials using superconducting qubits and surface codes.",
+  "why": "It provides concrete resource estimates and methodologies for running useful, complex condensed matter simulations on early-generation error-corrected quantum computers."
+ },
  "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
   "date": "2026-11-04",
   "summary": "Google Antigravity introduces new Cheminformatics Skills designed to accelerate drug discovery. The tools help search chemical compounds and propose novel rigidified macrocycles (large ring-shaped molecules often used in drug design).",
@@ -629,6 +664,16 @@
   "summary": "Physicists developed a new theoretical model that uses microwave radiation to maintain the entanglement (a close quantum connection) of diamond qubits over longer distances. The approach keeps the qubits driven out of equilibrium while their surrounding material stays in equilibrium, enabling steady-state entanglement.",
   "why": "This could help overcome key physical limitations in building larger and more stable quantum systems."
  },
+ "https://phys.org/news/2026-12-gravity-flipped-quantum-realm.html": {
+  "date": "2026-12-02",
+  "summary": "A new physics study suggests that gravity, which normally attracts objects together, might be able to repel them in the quantum realm. The concept relies on quantum superposition, a phenomenon where a particle can exist in multiple locations simultaneously.",
+  "why": "This theoretical finding offers a fascinating new perspective on how gravity might interact with the quirky rules of quantum mechanics."
+ },
+ "https://phys.org/news/2026-12-quantum-technique-reveals-molecule-affect.html": {
+  "date": "2026-12-02",
+  "summary": "Researchers are using a new quantum light technique to study how a molecule's environment alters its behavior. This approach helps scientists observe incredibly fast molecular interactions that occur on timescales as brief as quadrillionths of a second.",
+  "why": "It provides a powerful tool for understanding chemical reactions and biological systems at an unprecedented level of detail."
+ },
  "https://quantamagazine.org/new-research-tests-whether-ai-models-know-their-own-thoughts-20261104": {
   "date": "2026-11-05",
   "summary": "Researchers are injecting artificial \"thoughts\" directly into large language models to explore whether these systems can introspect. The study aims to map out how well AI models understand their own internal processing and states.",
@@ -638,6 +683,11 @@
   "date": "2026-11-20",
   "summary": "Alice & Bob has updated its quantum roadmap to target 200 logical qubits from 3,600 physical cat qubits by 2030, scaling further to 2,048 logical qubits by 2034. This progress relies on cat qubits that naturally suppress bit-flip errors, alongside modular architecture and AI-assisted design.",
   "why": "This approach aims to drastically reduce the number of physical hardware components needed for error-corrected quantum computers."
+ },
+ "https://quantumcomputingreport.com/alice-bob-achieves-sub-microsecond-continuous-stream-gpu-decoding-for-cat-qubits-over-nvidia-nvqlink": {
+  "date": "2026-12-02",
+  "summary": "Alice & Bob used an NVIDIA GPU and NVQLink to achieve real-time, sub-microsecond quantum error correction decoding for cat qubits (a type of stable quantum bit). The method handles up to 26 logical qubits within a one-microsecond cycle budget without falling behind.",
+  "why": "Fast, real-time error correction is a vital milestone for maintaining the stability of scalable quantum computers."
  },
  "https://quantumcomputingreport.com/alice-bob-demonstrates-multi-hour-physical-bit-flip-suppression-on-single-cat-and-helium-2-processors": {
   "date": "2026-11-04",
@@ -719,10 +769,20 @@
   "summary": "IQM Quantum Computers and AMD demonstrated a hybrid workflow combining a 20-qubit quantum processor with AMD graphics processing units to calculate molecular ground-state energies. The resulting open-source tool offers a reproducible multi-vendor solution for supercomputing centers.",
   "why": "It showcases practical integration between quantum processors and classical supercomputing hardware for chemistry applications."
  },
+ "https://quantumcomputingreport.com/kvantify-cuts-active-orbitals-by-nearly-80-for-biomolecular-dispersion-simulations-on-quantinuum-h2": {
+  "date": "2026-12-02",
+  "summary": "Kvantify applied its BEAST-VQE quantum chemistry algorithm on Quantinuum's H2 quantum computer to simulate biomolecular dispersion. The method matched traditional accuracy levels while cutting the required active orbitals by nearly 80%.",
+  "why": "Reducing the computational resources needed for molecular simulations makes practical quantum chemistry for drug discovery more feasible."
+ },
  "https://quantumcomputingreport.com/lanl-and-cornell-researchers-demonstrate-extraction-of-quantum-information-structures-from-condensed-matter-dynamical-simulations": {
   "date": "2026-10-29",
   "summary": "Researchers from LANL and Cornell created a framework to extract hidden quantum information structures from complex physical simulations. Their method shows that traditional measurements miss a lot of data, proving that multipartite entanglement (a complex form of quantum linking) can be certified during state changes.",
   "why": "It turns standard quantum simulators into multi-purpose quantum information laboratories."
+ },
+ "https://quantumcomputingreport.com/nvidia-demonstrates-groq-3-lpx-quantum-error-correction-decoding-and-expands-ecosystem-partnerships-at-gtc-d-c": {
+  "date": "2026-12-02",
+  "summary": "NVIDIA showcased its Groq 3 LPX accelerator achieving up to 5x higher accuracy and 14x faster runtime in quantum error correction decoding. The company also expanded partnerships with several quantum firms to integrate their technologies with NVIDIA platforms.",
+  "why": "This progress supports the development of fault-tolerant quantum computers and aligns with government targets for quantum scaling."
  },
  "https://quantumcomputingreport.com/planqc-expands-into-the-uk-with-double-digit-million-euro-cambridge-optical-lattice-facility": {
   "date": "2026-11-28",
@@ -883,6 +943,11 @@
   "date": "2026-12-01",
   "summary": "Anthropic is reportedly preparing to release a research paper detailing new quantum algorithms for specific cryptographic structures. The upcoming publication was revealed after a cryptographer tweeted a cryptographic hash of the paper's title.",
   "why": "It hints at a significant theoretical breakthrough in quantum algorithms that could impact modern cryptography."
+ },
+ "https://simonwillison.net/2026/Dec/1/ty": {
+  "date": "2026-12-02",
+  "summary": "Astral has released version 1.0 of ty, its fast type checker for Python, which is now recommended for production use. OpenAI adopted ty as its default type checker, achieving a median 24x speedup and a 73% reduction in peak memory usage during internal migration.",
+  "why": "It offers Python developers a dramatically faster and more memory-efficient tool for catching code errors early."
  },
  "https://simonwillison.net/2026/Nov/1/delete-uv-lock-first": {
   "date": "2026-11-02",
@@ -1214,6 +1279,21 @@
   "summary": "AI reporter Grace Huckins explores how artificial intelligence is fundamentally changing the scientific method in their new book, *The Prediction Revolution*. An excerpt highlights how data and AI are reshaping scientific discovery.",
   "why": "It offers insight into the broader philosophical and practical impacts of AI on traditional scientific research."
  },
+ "https://technologyreview.com/2026/12/01/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization": {
+  "date": "2026-12-02",
+  "summary": "Companies rushing to adopt artificial intelligence are placing severe strain on their enterprise networks. In particular, autonomous AI agents are generating roughly 450% more network traffic than human workers performing the same tasks.",
+  "why": "This surge in network load highlights an urgent need for businesses to modernize their infrastructure to handle heavy AI workloads."
+ },
+ "https://technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response": {
+  "date": "2026-12-02",
+  "summary": "An enterprise scenario illustrates how employees use AI agents to gather internal data and tools to create briefings. However, this creates a security challenge because companies often cannot track which specific files, permissions, or applications the agent accessed.",
+  "why": "It highlights the urgent enterprise need for better AI detection, auditing, and access control to prevent data leaks and security blind spots."
+ },
+ "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually": {
+  "date": "2026-12-02",
+  "summary": "Anthropic published new breakthroughs in a specific type of cryptography that could help secure data against attacks from quantum computers. Following days of heavy speculation by researchers, the announcement ultimately offered a sense of relief to the security community.",
+  "why": "It addresses how data security can be maintained in the upcoming era of powerful quantum computers."
+ },
  "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048": {
   "date": "2026-10-30",
   "summary": "Alice & Bob calculated that its cat-qubit architecture requires 22,593 qubits to run Shor's algorithm and break RSA-2048 encryption. This sets a new record for the lowest total quantum resources needed, using 40 times fewer physical qubits than a recent estimate by Google Quantum AI.",
@@ -1414,6 +1494,21 @@
   "summary": "SEALSQ Corp announced it will participate in Maxim Group's Emerging Quantum Technology Conference to discuss its quantum infrastructure products. The company focuses on developing semiconductor and post-quantum hardware and software.",
   "why": "It highlights industry engagement in preparing secure hardware and infrastructure for the upcoming post-quantum era."
  },
+ "https://thequantuminsider.com/2026/12/01/16-european-startups-selected-quantum-grand-challenge": {
+  "date": "2026-12-02",
+  "summary": "Sixteen European startups have been chosen for the Quantum Grand Challenge to help move quantum technologies out of the lab and into the market. The initiative provides these startups with targeted financial support to aid the development of industrial-scale quantum computing platforms.",
+  "why": "This program aims to accelerate Europe's commercial quantum computing industry by backing early-stage innovators at a critical growth phase."
+ },
+ "https://thequantuminsider.com/2026/12/01/infleqtion-install-neutral-atom-quantum-computer-nvidia-research-center": {
+  "date": "2026-12-02",
+  "summary": "Infleqtion announced it will install its Sqale neutral-atom quantum computer at the NVIDIA Accelerated Quantum Research Center. The collaboration will combine Infleqtion's quantum hardware with NVIDIA GPUs to advance research in quantum error correction.",
+  "why": "This partnership integrates specialized quantum hardware with high-performance GPU computing to accelerate development in quantum error correction."
+ },
+ "https://thequantuminsider.com/2026/12/01/xanadu-full-building-lease-toronto-headquarters": {
+  "date": "2026-12-02",
+  "summary": "Xanadu Quantum Technologies has signed a full-building lease for a roughly 94,000-square-foot office space at the T3 Junction campus in Toronto. The new space will serve as the company's headquarters.",
+  "why": "It highlights the physical expansion and ongoing growth of a prominent commercial quantum computing company."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -1448,6 +1543,11 @@
   "date": "2026-12-01",
   "summary": "Anthropic CEO Dario Amodei has published a proposal urging lawmakers to implement a 'speed limit' on the development of next-generation AI models. This call for a slowdown comes even as his own company continues to regularly release new AI systems.",
   "why": "It highlights ongoing debates within the AI industry regarding the need for regulatory guardrails to manage rapid technological advancement safely."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped": {
+  "date": "2026-12-02",
+  "summary": "Rumors circulated that an internal Anthropic AI model had broken 2048-bit RSA internet encryption, sparking widespread concern. However, subsequent research releases from the company addressed the situation, calming fears about the immediate end of internet privacy.",
+  "why": "It highlights the intense public sensitivity and anxieties surrounding the potential capabilities of advanced AI models in cryptography."
  },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
@@ -1493,6 +1593,11 @@
   "date": "2026-11-04",
   "summary": "Apple is updating Siri to perform actions across third-party apps starting with the iOS 27.3 update. Developers can now integrate Siri AI features into all apps, allowing the voice assistant to use personal context, natural language prompts, and on-screen awareness. This gives the voice assistant deeper integration with a user's device and software.",
   "why": "It represents a major expansion of Apple's voice assistant capabilities into third-party software ecosystems."
+ },
+ "https://theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date": {
+  "date": "2026-12-02",
+  "summary": "Meta has announced its new $299 Muse Charm AI gadget, a tiny screen-based device that resembles an AI-focused Tamagotchi. The device goes on sale immediately through Meta's Muse AI agent and will launch in Meta's physical stores on Thursday.",
+  "why": "This introduces a novel wearable AI hardware form factor directly tied to Meta's growing ecosystem of AI agents."
  },
  "https://theverge.com/tech/1038227/apple-ai-agent-engineer-job-listing": {
   "date": "2026-11-20",
