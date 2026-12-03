@@ -384,6 +384,41 @@
   "summary": "The paper examines error-corrected quantum computing at the 'MegaQuOp' scale, which supports around a million quantum operations. Researchers performed full resource estimation and simulations to study magnetic properties of strongly correlated materials using superconducting qubits and surface codes.",
   "why": "It provides concrete resource estimates and methodologies for running useful, complex condensed matter simulations on early-generation error-corrected quantum computers."
  },
+ "https://arxiv.org/abs/2612.00613": {
+  "date": "2026-12-03",
+  "summary": "Researchers introduced NimbusAI, a multi-agent artificial intelligence system that connects open-weight language models with advanced weather and air quality forecasting models. The platform allows non-expert users to access complex meteorological forecasts using natural language.",
+  "why": "It bridges the gap between sophisticated, data-driven weather emulators and the everyday decision-makers who rely on accurate environmental data."
+ },
+ "https://arxiv.org/abs/2612.01130": {
+  "date": "2026-12-03",
+  "summary": "This study evaluated five small language models in a local legal retrieval-augmented generation pipeline to see how well they handle legal documents, citations, and inference speed. The results showed that structural usability, citation accuracy, and speed vary widely and are distinct properties among these models.",
+  "why": "It provides a controlled benchmark for deploying smaller, local AI models safely in specialized domains like law where citation compliance is critical."
+ },
+ "https://arxiv.org/abs/2612.01835": {
+  "date": "2026-12-03",
+  "summary": "Researchers proposed a new method for first-quantization electronic structure problems on quantum computers that uses operator-level penalty terms instead of explicit antisymmetrization circuits. This approach eliminates the overhead of extra circuits that usually hinder practical implementation on noisy quantum devices.",
+  "why": "It offers a more efficient way to simulate molecular systems by reducing the resource overhead required for quantum calculations."
+ },
+ "https://arxiv.org/abs/2612.01970": {
+  "date": "2026-12-03",
+  "summary": "Researchers introduced a new magic state distillation protocol that uses a two-qubit repetition code, making it smaller than previous qubit stabilizer code protocols. They showed that this protocol can purify noisy inputs and reduce gate synthesis costs.",
+  "why": "Minimizing the size of magic state distillation protocols reduces the resource overhead needed for fault-tolerant quantum computing."
+ },
+ "https://arxiv.org/abs/2612.02257": {
+  "date": "2026-12-03",
+  "summary": "Researchers demonstrated real-time universal fault-tolerant quantum computation by linking a 98-qubit trapped-ion processor to an NVIDIA GPU. They used a high-rate quantum code and a technique called \"quantum kirigami\" to reduce time overheads and speed up computation.",
+  "why": "This demonstrates a crucial step toward scalable, low-latency fault-tolerant quantum computing by efficiently combining hardware and real-time GPU decoding."
+ },
+ "https://arxiv.org/abs/2612.02298": {
+  "date": "2026-12-03",
+  "summary": "Researchers developed WebRelay, a framework for browser agents that plans long-horizon tasks using a structured information graph before language models execute them. They also created a testing benchmark called LH-LiveWeb and an infrastructure called BrowseHarness to evaluate agent performance more accurately.",
+  "why": "It addresses a major flaw in AI web agents where traditional grading methods overstate success by failing to track intermediate execution steps."
+ },
+ "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
+  "date": "2026-12-03",
+  "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
+  "why": "It tests whether AI agents can perform realistic, multi-hour computer science research and development work rather than simple puzzles."
+ },
  "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
   "date": "2026-11-04",
   "summary": "Google Antigravity introduces new Cheminformatics Skills designed to accelerate drug discovery. The tools help search chemical compounds and propose novel rigidified macrocycles (large ring-shaped molecules often used in drug design).",
@@ -428,6 +463,16 @@
   "date": "2026-11-24",
   "summary": "Richpanel uses advanced AI models like GPT-6 Astra, Sol, and Luna to power its automated customer support platform. These tools equip AI support agents with necessary procedures and handle customer conversations.",
   "why": "It helps companies automate half of their customer support operations within a short 30-day timeframe."
+ },
+ "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt": {
+  "date": "2026-12-03",
+  "summary": "OpenAI's proactive assistant feature, Dots, is now available worldwide for ChatGPT Plus subscribers. It helps users manage everyday tasks, work across various apps, and assist both at home and at work.",
+  "why": "This broadens user access to advanced AI assistant capabilities that were previously restricted to higher pricing tiers."
+ },
+ "https://openai.com/index/expanding-our-salesforce-partnership": {
+  "date": "2026-12-03",
+  "summary": "OpenAI and Salesforce have broadened their partnership to integrate Salesforce workflows into ChatGPT and dots using an updated plugin. This update covers sales, marketing, and revenue operations workflows.",
+  "why": "It streamlines business operations by connecting enterprise software directly with conversational AI tools."
  },
  "https://openai.com/index/fair-use-benefits-everyone": {
   "date": "2026-10-31",
@@ -734,6 +779,11 @@
   "summary": "Google Quantum AI demonstrated quantum measurement contextuality across large two-dimensional arrays of 72 and 105 qubits on Willow processors. The experiments confirmed that quantum properties do not have predetermined values independent of how they are measured.",
   "why": "This establishes a vital hardware benchmark for coherent control errors that impacts fault-tolerant computing and molecular simulations."
  },
+ "https://quantumcomputingreport.com/haiqu-launches-orqid-toolkit-and-open-qecx-exchange-standard-for-early-fault-tolerant-quantum-applications-research": {
+  "date": "2026-12-03",
+  "summary": "Haiqu has released Orqid, a modular software toolkit, alongside QECX, an open-source exchange standard. Together, they aim to streamline quantum error correction workflows and simplify the development of fault-tolerant quantum applications.",
+  "why": "This release helps unify error correction design and testing, which is a major hurdle in building practical quantum computers."
+ },
  "https://quantumcomputingreport.com/harvard-quera-and-caltech-design-single-shot-magic-state-factories-for-quantum-ldpc-codes-with-10-40x-lower-overhead": {
   "date": "2026-11-22",
   "summary": "Researchers from Harvard, QuEra, and Caltech created a new fault-tolerant quantum magic state factory design for qLDPC codes. This architecture uses 3D and 4D balanced-product codes to lower space-time resource costs by 10 to 40 times while reaching very low logical error rates.",
@@ -779,6 +829,11 @@
   "summary": "Researchers from LANL and Cornell created a framework to extract hidden quantum information structures from complex physical simulations. Their method shows that traditional measurements miss a lot of data, proving that multipartite entanglement (a complex form of quantum linking) can be certified during state changes.",
   "why": "It turns standard quantum simulators into multi-purpose quantum information laboratories."
  },
+ "https://quantumcomputingreport.com/mit-and-quantum-machines-demonstrate-real-time-reinforcement-learning-atom-cooling-in-7-3-microseconds-on-opx": {
+  "date": "2026-12-03",
+  "summary": "Researchers at MIT and Quantum Machines used an FPGA-based quantum controller to cool a single cesium atom using real-time reinforcement learning in just 7.3 microseconds. The method used a neural network trained via sim-to-real transfer learning to reduce the atom's longitudinal energy.",
+  "why": "It provides a fast, robust control solution that overcomes traditional model-based limitations for quantum computing and sensing."
+ },
  "https://quantumcomputingreport.com/nvidia-demonstrates-groq-3-lpx-quantum-error-correction-decoding-and-expands-ecosystem-partnerships-at-gtc-d-c": {
   "date": "2026-12-02",
   "summary": "NVIDIA showcased its Groq 3 LPX accelerator achieving up to 5x higher accuracy and 14x faster runtime in quantum error correction decoding. The company also expanded partnerships with several quantum firms to integrate their technologies with NVIDIA platforms.",
@@ -793,6 +848,11 @@
   "date": "2026-11-01",
   "summary": "Quantinuum's Chief Scientist argues that high physical gate accuracy is much more important for fault-tolerant scaling than raw operating speed. He points to their trapped-ion architecture as an example, noting its very low error rates, and states that Quantinuum plans to accelerate its slower gate speeds by 2029. This strategy prioritizes precision over speed in the race to build commercially viable quantum machines.",
   "why": "It highlights a key design philosophy in hardware development that could dictate how future fault-tolerant quantum computers are engineered."
+ },
+ "https://quantumcomputingreport.com/quantinuum-demonstrates-real-time-gpu-decoded-universal-fault-tolerant-computation-on-98-qubit-helios-processor": {
+  "date": "2026-12-03",
+  "summary": "Quantinuum performed universal fault-tolerant logical quantum computation on its 98-qubit Helios processor using real-time GPU decoding. This setup encoded eight logical qubits and successfully improved error correction and operational fidelity.",
+  "why": "It represents a crucial step forward in developing scalable, fault-tolerant quantum computer systems."
  },
  "https://quantumcomputingreport.com/quantum-emotion-completes-c32-million-22-5-million-usd-acquisition-of-cybersecurity-provider-plurilock-security": {
   "date": "2026-11-27",
@@ -943,6 +1003,16 @@
   "date": "2026-12-01",
   "summary": "Anthropic is reportedly preparing to release a research paper detailing new quantum algorithms for specific cryptographic structures. The upcoming publication was revealed after a cryptographer tweeted a cryptographic hash of the paper's title.",
   "why": "It hints at a significant theoretical breakthrough in quantum algorithms that could impact modern cryptography."
+ },
+ "https://scottaaronson.blog/?p=10425": {
+  "date": "2026-12-03",
+  "summary": "A new quantum algorithm for a specific cryptographic problem runs in quasipolynomial time, meaning it grows slightly faster than polynomial time. However, huge constants and the current lack of powerful quantum computers mean this attack cannot be used right away.",
+  "why": "It sheds light on theoretical vulnerabilities in cryptography that are not yet practical threats."
+ },
+ "https://scottaaronson.blog/?p=10430": {
+  "date": "2026-12-03",
+  "summary": "The NSA released a warning urging an immediate shift to post-quantum cryptography to safeguard national security systems. This follows reports that companies have responsibly disclosed new discoveries affecting the security of certain cryptographic systems currently in use.",
+  "why": "It emphasizes the growing pressure from security agencies to update encryption standards ahead of future quantum capabilities."
  },
  "https://simonwillison.net/2026/Dec/1/ty": {
   "date": "2026-12-02",
@@ -1234,6 +1304,11 @@
   "summary": "OpenAI leaders Sam Altman and Greg Brockman publicly called for limits on superintelligence shortly after Anthropic proposed similar pacing laws. However, unlike Anthropic, OpenAI's proposal did not include specific details regarding government roles or enforcement.",
   "why": "It highlights a growing consensus among top AI labs on the need for AI safety guardrails, while exposing disagreements on how to regulate them."
  },
+ "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time": {
+  "date": "2026-12-03",
+  "summary": "Anthropic's Claude artificial intelligence model is now available on-premises in customers' data centers for the first time through Amazon Web Services' AI Factories infrastructure.",
+  "why": "This gives organizations with strict data governance requirements direct access to advanced AI models within their own private infrastructure."
+ },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
   "summary": "Businesses often use multiple advanced AI tools simultaneously, but the resulting actions and outcomes can sometimes be confused or incorrect due to a lack of shared context. Integrating enterprise-wide context is presented as key to making these tools work cohesively.",
@@ -1509,6 +1584,21 @@
   "summary": "Xanadu Quantum Technologies has signed a full-building lease for a roughly 94,000-square-foot office space at the T3 Junction campus in Toronto. The new space will serve as the company's headquarters.",
   "why": "It highlights the physical expansion and ongoing growth of a prominent commercial quantum computing company."
  },
+ "https://thequantuminsider.com/2026/12/02/kvantify-launches-qrunch-2-nvidia-gpu-acceleration": {
+  "date": "2026-12-03",
+  "summary": "Kvantify has launched Qrunch 2, a software tool that uses NVIDIA's cuQuantum SDK to accelerate quantum algorithms for chemistry on GPUs. Kvantify and Servier will use the software to model molecular chemistry for drug discovery.",
+  "why": "Accelerating quantum chemical simulations on GPUs helps bridge the gap between theoretical quantum algorithms and practical pharmaceutical research."
+ },
+ "https://thequantuminsider.com/2026/12/02/nsa-faster-post-quantum-cryptography-migration": {
+  "date": "2026-12-03",
+  "summary": "The NSA is strongly advising owners and operators of National Security Systems to speed up their transition to post-quantum cryptography. Waiting to modernize threatens sensitive data and can disrupt critical missions as new quantum threats emerge.",
+  "why": "It highlights the urgent push by government agencies to secure vital infrastructure against future quantum computing threats."
+ },
+ "https://thequantuminsider.com/2026/12/02/quantinuum-real-time-gpu-decoding-quantum-computation": {
+  "date": "2026-12-03",
+  "summary": "Quantinuum published details on what it calls the industry's first universal, fault-tolerant logical computation using real-time GPU decoding. The experiment connected the Helios quantum computer to NVIDIA architecture using NVQLink technology.",
+  "why": "It highlights advances in combining quantum processors with high-performance GPUs to handle error correction in real time."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -1548,6 +1638,11 @@
   "date": "2026-12-02",
   "summary": "Rumors circulated that an internal Anthropic AI model had broken 2048-bit RSA internet encryption, sparking widespread concern. However, subsequent research releases from the company addressed the situation, calming fears about the immediate end of internet privacy.",
   "why": "It highlights the intense public sensitivity and anxieties surrounding the potential capabilities of advanced AI models in cryptography."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign": {
+  "date": "2026-12-03",
+  "summary": "OpenAI has lowered the price barrier for its Dots AI agents by moving them from the $100-per-month Pro tier to the $20-per-month ChatGPT Plus tier. Additionally, Dots are now expanding availability to the European Economic Area.",
+  "why": "Lowering the cost and expanding geographic reach makes advanced AI agent tools accessible to a significantly larger user base."
  },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
@@ -1623,5 +1718,10 @@
   "date": "2026-11-29",
   "summary": "Beta code in Samsung's One UI 9.5 hints at a new \"Recompose\" feature for the Photo Editor app. This tool would let users adjust the angle of photos even after they have already been taken.",
   "why": "It could give mobile photographers more flexibility in reframing their shots post-capture."
+ },
+ "https://theverge.com/tech/1048977/google-gemini-4-live-launch": {
+  "date": "2026-12-03",
+  "summary": "Google is introducing Gemini 4 Live, a voice AI model that responds three times faster than its predecessor. Additionally, developers gain access to a proactive video option enabling the AI to analyze live camera and screen feeds.",
+  "why": "It represents a significant speed and capability upgrade in real-time multimodal AI assistants."
  }
 }
