@@ -414,6 +414,41 @@
   "summary": "Researchers developed WebRelay, a framework for browser agents that plans long-horizon tasks using a structured information graph before language models execute them. They also created a testing benchmark called LH-LiveWeb and an infrastructure called BrowseHarness to evaluate agent performance more accurately.",
   "why": "It addresses a major flaw in AI web agents where traditional grading methods overstate success by failing to track intermediate execution steps."
  },
+ "https://arxiv.org/abs/2612.02465": {
+  "date": "2026-12-04",
+  "summary": "This article proposes using orbiting satellite data centers alongside ground and aerial networks to handle heavy AI workloads through a collaborative framework called SAGE-SD. The system uses lightweight ground-based token drafting combined with orbital platforms for verification and caching, successfully increasing token throughput and reducing latency.",
+  "why": "It offers a scalable solution to strain on ground-centric cloud infrastructure by extending AI inference into space."
+ },
+ "https://arxiv.org/abs/2612.02666": {
+  "date": "2026-12-04",
+  "summary": "Researchers proposed a quantum machine learning approach using adaptive quantum kernels and a two-stage training procedure for small-data classification. Tested across five real-world datasets, the optimized quantum model outperformed selected classical baselines in the majority of comparisons.",
+  "why": "It demonstrates that adaptive quantum machine learning models can achieve superior classification accuracy on small datasets compared to traditional classical methods."
+ },
+ "https://arxiv.org/abs/2612.02712": {
+  "date": "2026-12-04",
+  "summary": "Researchers developed a framework called Language-Native representations that allows perceptual encoders for vision, audio, and other modalities to connect directly to any unseen language model without retraining. By splitting features into shared and private subspaces, a modality aligns once in a few hours and connects to new language models in under a minute with zero data pairs.",
+  "why": "It decouples perception encoders from specific language models, allowing any multimodal encoder to plug into any future AI model instantly."
+ },
+ "https://arxiv.org/abs/2612.03206": {
+  "date": "2026-12-04",
+  "summary": "Researchers introduced 'DoG', a method that restructures linear AI agent execution paths into directed graphs to better estimate their confidence in complex tasks. By mapping how final answers depend on intermediate steps and tool outputs, DoG outperforms standard calibration methods on several benchmarks.",
+  "why": "It improves the reliability and interpretability of AI agents by accurately detecting overconfidence in high-stakes tasks."
+ },
+ "https://arxiv.org/abs/2612.03352": {
+  "date": "2026-12-04",
+  "summary": "Researchers created a lightweight, deep-learning framework using an encoder-decoder architecture to estimate Hamiltonian and dissipation parameters for open quantum systems. The model infers parameters rapidly from sparse, time-resolved data without requiring heavy optimization for every new trajectory.",
+  "why": "It provides a fast, scalable alternative to conventional quantum system characterization, which typically becomes prohibitively costly as system sizes grow."
+ },
+ "https://arxiv.org/abs/2612.04257": {
+  "date": "2026-12-04",
+  "summary": "Researchers developed Crashtral, the first AI foundation model for frontal full-vehicle crash simulation, trained on a massive dataset of 55,000 simulations. Using a novel multi-scale transformer architecture called Armadillo, the model predicts crash outcomes in seconds rather than the hours or days required by traditional methods.",
+  "why": "It can accelerate vehicle safety development cycles by orders of magnitude compared to traditional physical tests and simulations."
+ },
+ "https://arxiv.org/abs/2612.04259": {
+  "date": "2026-12-04",
+  "summary": "Researchers benchmarked error detection against zero-noise extrapolation for logical magic states in a specific 3D color code across IBM and IonQ hardware. They successfully certified encoded magic without discarding data (un-post-selected) on IBM Heron processors, proving consistent performance across all syndrome sectors.",
+  "why": "This demonstrates advanced quantum error-handling capabilities on current hardware, which is a crucial step toward fault-tolerant quantum computing."
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -453,6 +488,11 @@
   "date": "2026-11-28",
   "summary": "In a podcast discussion, G2i founder Gabe Greenberg explains how artificial intelligence labs decide whether to pay extra for exclusive training data or accept discounts for shared data. He also discusses how small initial pilot orders typically grow into larger contracts.",
   "why": "It sheds light on the growing, behind-the-scenes market economics that power the development of frontier artificial intelligence models."
+ },
+ "https://openai.com/business/customer-stories/intuit": {
+  "date": "2026-12-04",
+  "summary": "Intuit and OpenAI developed NightFalcon, a tool that pairs business context with cybersecurity capabilities. It automates security investigations and provides guidance on how to fix issues.",
+  "why": "It streamlines and secures complex enterprise workflows by combining domain expertise with advanced AI threat detection."
  },
  "https://openai.com/business/customer-stories/netomi-2026": {
   "date": "2026-12-01",
@@ -709,6 +749,11 @@
   "summary": "Physicists developed a new theoretical model that uses microwave radiation to maintain the entanglement (a close quantum connection) of diamond qubits over longer distances. The approach keeps the qubits driven out of equilibrium while their surrounding material stays in equilibrium, enabling steady-state entanglement.",
   "why": "This could help overcome key physical limitations in building larger and more stable quantum systems."
  },
+ "https://phys.org/news/2026-12-giant-atom-reshapes-interact.html": {
+  "date": "2026-12-04",
+  "summary": "Researchers at EPFL created the first \"giant atom\" in a controlled light environment. This breakthrough creates new possibilities for quantum communication, quantum simulation, and studying light-matter interactions.",
+  "why": "It advances our ability to manipulate light and matter at the quantum level for future technologies."
+ },
  "https://phys.org/news/2026-12-gravity-flipped-quantum-realm.html": {
   "date": "2026-12-02",
   "summary": "A new physics study suggests that gravity, which normally attracts objects together, might be able to repel them in the quantum realm. The concept relies on quantum superposition, a phenomenon where a particle can exist in multiple locations simultaneously.",
@@ -794,6 +839,11 @@
   "summary": "A high-profile consortium including Harvard, QuEra, NVIDIA, Anthropic, and three National Labs received a $12 million award from the Department of Energy. The ASQC initiative will use artificial intelligence to design quantum error correction methods tailored specifically for scientific computing. This aims to reduce the hardware overhead required for fault-tolerant quantum computers.",
   "why": "It brings together top-tier academic, industrial, and national laboratory expertise to make quantum error correction practical for complex scientific workloads."
  },
+ "https://quantumcomputingreport.com/ibm-details-three-wave-post-quantum-cryptography-migration-roadmap-targeting-2029-enterprise-resilience": {
+  "date": "2026-12-04",
+  "summary": "IBM announced a structured three-wave roadmap to help enterprises migrate to post-quantum cryptography by 2029. The strategy combines new security algorithms with automated software tools to successively protect data in transit, data at rest, and digital identity layers.",
+  "why": "It provides organizations with a concrete timeline and framework to protect sensitive systems against future, powerful quantum computers."
+ },
  "https://quantumcomputingreport.com/ibm-quantum-and-quics-deploy-ai-agents-to-discover-over-500-high-efficiency-magic-state-factories": {
   "date": "2026-11-05",
   "summary": "Researchers from IBM Quantum and QuICS used AI agents and solvers to discover over 500 new high-efficiency \"magic-state factories.\" These factories generate specialized states needed for quantum computing with much lower resource requirements.",
@@ -834,6 +884,11 @@
   "summary": "Researchers at MIT and Quantum Machines used an FPGA-based quantum controller to cool a single cesium atom using real-time reinforcement learning in just 7.3 microseconds. The method used a neural network trained via sim-to-real transfer learning to reduce the atom's longitudinal energy.",
   "why": "It provides a fast, robust control solution that overcomes traditional model-based limitations for quantum computing and sensing."
  },
+ "https://quantumcomputingreport.com/nec-demonstrates-japans-first-outdoor-daytime-free-space-quantum-key-distribution-over-340-meters-using-cv-qkd": {
+  "date": "2026-12-04",
+  "summary": "NEC successfully demonstrated Japan's first outdoor, fiber-free quantum key distribution during the daytime over a 340-meter distance. The continuous-variable system operates reliably across various weather conditions without requiring single-photon detectors.",
+  "why": "This robust approach advances secure communications for critical infrastructure and sets the foundation for satellite-to-ground quantum cryptography."
+ },
  "https://quantumcomputingreport.com/nvidia-demonstrates-groq-3-lpx-quantum-error-correction-decoding-and-expands-ecosystem-partnerships-at-gtc-d-c": {
   "date": "2026-12-02",
   "summary": "NVIDIA showcased its Groq 3 LPX accelerator achieving up to 5x higher accuracy and 14x faster runtime in quantum error correction decoding. The company also expanded partnerships with several quantum firms to integrate their technologies with NVIDIA platforms.",
@@ -843,6 +898,11 @@
   "date": "2026-11-28",
   "summary": "German quantum computing company planqc opened a new UK subsidiary in Cambridge with a multi-million euro investment. The facility focuses on developing next-generation optical-lattice architectures to scale neutral-atom processors.",
   "why": "This expansion strengthens international collaboration and advances hardware development for neutral-atom quantum computers."
+ },
+ "https://quantumcomputingreport.com/qarakal-quantum-demonstrates-unconditional-68-ns-superconducting-qubit-reset-cutting-qec-reset-time-45x": {
+  "date": "2026-12-04",
+  "summary": "Qarakal Quantum developed an unconditional 68-nanosecond superconducting qubit reset using a calibrated flux-modulation pulse. This technique reduces reset times by 45 times compared to traditional methods without needing mid-circuit readout or classical feedback.",
+  "why": "It accelerates quantum error correction cycles by ensuring consistent ground-state initialization much faster than before."
  },
  "https://quantumcomputingreport.com/quantinuum-chief-scientist-argues-physical-fidelity-trumps-gate-speed-in-fault-tolerant-scaling-race": {
   "date": "2026-11-01",
@@ -963,6 +1023,11 @@
   "date": "2026-11-21",
   "summary": "This blog post discusses how Google Duplex technology has evolved to make phone calls to businesses on your behalf using the Gemini artificial intelligence model. It highlights the integration of automated calling capabilities into Google's advanced generative AI system.",
   "why": "It shows how conversational AI is moving from simple digital assistants to performing real-world tasks like making phone calls for users."
+ },
+ "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers": {
+  "date": "2026-12-04",
+  "summary": "MedGemma 2 has been introduced as an open model designed specifically for health AI developers. It aims to provide advanced generative AI capabilities tailored to the healthcare sector.",
+  "why": "It offers developers a powerful, open-access tool to build healthcare-focused AI applications."
  },
  "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants": {
   "date": "2026-11-26",
@@ -1369,6 +1434,11 @@
   "summary": "Anthropic published new breakthroughs in a specific type of cryptography that could help secure data against attacks from quantum computers. Following days of heavy speculation by researchers, the announcement ultimately offered a sense of relief to the security community.",
   "why": "It addresses how data security can be maintained in the upcoming era of powerful quantum computers."
  },
+ "https://technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work": {
+  "date": "2026-12-04",
+  "summary": "Businesses must decide when to use AI as an assistant versus letting it act autonomously by evaluating if a human improves the outcome. As Gartner predicts AI will handle 80% of routine customer service issues by 2029, companies are defining these boundaries.",
+  "why": "It helps organizations strategically balance human oversight and AI automation as technology adoption grows."
+ },
  "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048": {
   "date": "2026-10-30",
   "summary": "Alice & Bob calculated that its cat-qubit architecture requires 22,593 qubits to run Shor's algorithm and break RSA-2048 encryption. This sets a new record for the lowest total quantum resources needed, using 40 times fewer physical qubits than a recent estimate by Google Quantum AI.",
@@ -1599,6 +1669,21 @@
   "summary": "Quantinuum published details on what it calls the industry's first universal, fault-tolerant logical computation using real-time GPU decoding. The experiment connected the Helios quantum computer to NVIDIA architecture using NVQLink technology.",
   "why": "It highlights advances in combining quantum processors with high-performance GPUs to handle error correction in real time."
  },
+ "https://thequantuminsider.com/2026/12/03/classiq-carahsoft-quantum-software-government": {
+  "date": "2026-12-04",
+  "summary": "Classiq has partnered with Carahsoft to distribute its quantum software platform to the U.S. public sector. Through this agreement, government agencies can access enterprise-grade quantum development tools via Carahsoft's network of resellers.",
+  "why": "It expands access to advanced quantum application development tools for government and public sector organizations."
+ },
+ "https://thequantuminsider.com/2026/12/03/creotech-quantum-merqury-cybersecurity-qkd-integration-agreement": {
+  "date": "2026-12-04",
+  "summary": "Creotech Quantum and Merqury Cybersecurity have signed an agreement to integrate their technologies. The collaboration combines Creotech's quantum developments with Merqury's expertise in quantum cybersecurity and cryptographic key management.",
+  "why": "This partnership aims to strengthen commercial quantum-secure communication and key distribution networks."
+ },
+ "https://thequantuminsider.com/2026/12/03/parityqc-and-partners-launch-copana-project-in-innsbruck": {
+  "date": "2026-12-04",
+  "summary": "ParityQC, Pasqal, and Thales have launched the CoPaNA project in Innsbruck to build a scalable and fault-tolerant quantum computer. The three-year initiative combines specialized quantum software architecture with neutral atom hardware platforms.",
+  "why": "It aligns hardware and algorithmic design to tackle major scalability hurdles in practical quantum computing."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -1723,5 +1808,10 @@
   "date": "2026-12-03",
   "summary": "Google is introducing Gemini 4 Live, a voice AI model that responds three times faster than its predecessor. Additionally, developers gain access to a proactive video option enabling the AI to analyze live camera and screen feeds.",
   "why": "It represents a significant speed and capability upgrade in real-time multimodal AI assistants."
+ },
+ "https://theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming": {
+  "date": "2026-12-04",
+  "summary": "Google announced an experimental AI-powered game-making tool called Pillowfort, built on the Gemini 4 model family. The tool is designed for human-AI co-creation, enabling users to build, iterate on, and publish 2D and 3D games.",
+  "why": "It showcases new applications of generative AI models in creative industries like interactive game development."
  }
 }
