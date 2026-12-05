@@ -449,6 +449,41 @@
   "summary": "Researchers benchmarked error detection against zero-noise extrapolation for logical magic states in a specific 3D color code across IBM and IonQ hardware. They successfully certified encoded magic without discarding data (un-post-selected) on IBM Heron processors, proving consistent performance across all syndrome sectors.",
   "why": "This demonstrates advanced quantum error-handling capabilities on current hardware, which is a crucial step toward fault-tolerant quantum computing."
  },
+ "https://arxiv.org/abs/2612.04458": {
+  "date": "2026-12-05",
+  "summary": "Researchers developed a reinforcement learning agent for automated cyber defense that incorporates a causal rewards model to better adapt to adversarial threats. Tested in simulated network scenarios, this causally aware agent outperformed traditional models across key metrics, such as reducing the number of isolated network nodes.",
+  "why": "This approach improves the adaptability and effectiveness of AI systems tasked with protecting complex network infrastructures from cyberattacks."
+ },
+ "https://arxiv.org/abs/2612.05014": {
+  "date": "2026-12-05",
+  "summary": "Researchers built a deep learning model called Forma-Comps to identify financially similar comparable firms for business valuation using quarterly financial statements. The model significantly outperformed traditional industry-based comparisons and frontier large language models at predicting valuation multiples.",
+  "why": "It demonstrates a more accurate, data-driven way to perform financial valuation by looking beyond traditional industry classifications."
+ },
+ "https://arxiv.org/abs/2612.05422": {
+  "date": "2026-12-05",
+  "summary": "Researchers proposed GAPMem, a new framework to help personalized language model agents manage and retrieve user preferences using structured graph relationships and boundary filters. Testing on a small set of cases showed varying improvements in retrieval performance metrics like F1 score.",
+  "why": "It represents an approach to making AI agents better at remembering, updating, and applying user-specific preferences accurately."
+ },
+ "https://arxiv.org/abs/2612.05657": {
+  "date": "2026-12-05",
+  "summary": "This study examines how the software infrastructure (or \"harness\") surrounding AI coding agents impacts their cost and success rates across multiple benchmarks. The researchers found that while different harnesses rarely change a model's success rate, they can drastically alter operational costs due to factors like repeated context and tool definitions.",
+  "why": "Understanding these cost differences helps developers build more economical and efficient AI-powered coding assistants."
+ },
+ "https://arxiv.org/abs/2612.05973": {
+  "date": "2026-12-05",
+  "summary": "A new framework uses curriculum learning and reinforcement learning to tackle approximate quantum state preparation, a task where finding the optimal circuit is traditionally very difficult. An agent builds quantum circuits step-by-step, balancing target-state accuracy with minimizing the number of gates used. Tests were successfully run on W states, Dicke2 states, and random states.",
+  "why": "It demonstrates how machine learning agents can efficiently design optimized quantum circuits despite exponentially large search spaces."
+ },
+ "https://arxiv.org/abs/2612.05984": {
+  "date": "2026-12-05",
+  "summary": "Researchers developed a resource-efficient method for producing magic states—specialized quantum states required for universal quantum computing—using high-rate quantum error-correcting codes. By routing states through code switches and postselection, the protocol dramatically reduces the space-time volume required while achieving very low error rates. This approach supports large-scale fault-tolerant computations and enables addressable logical gates on arbitrary subsets of qubits.",
+  "why": "It significantly lowers the resource overhead for fault-tolerant quantum computation, bringing large-scale quantum processors closer to reality."
+ },
+ "https://arxiv.org/abs/2612.06300": {
+  "date": "2026-12-05",
+  "summary": "This study shows that the classical information-theoretic compressibility of randomized measurement records can reveal complex quantum phenomena like phase transitions and entanglement. The authors introduced the randomized measurement entropy (RME) and proposed data-driven approaches using lossless compression and generative neural networks to analyze it. These techniques directly connect classical data analysis to underlying quantum states.",
+  "why": "It offers a practical, data-driven way to probe difficult-to-measure quantum properties using classical tools like neural networks and data compression."
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -759,6 +794,11 @@
   "summary": "A new physics study suggests that gravity, which normally attracts objects together, might be able to repel them in the quantum realm. The concept relies on quantum superposition, a phenomenon where a particle can exist in multiple locations simultaneously.",
   "why": "This theoretical finding offers a fascinating new perspective on how gravity might interact with the quirky rules of quantum mechanics."
  },
+ "https://phys.org/news/2026-12-midpoint-amplifier-key-barrier-distance.html": {
+  "date": "2026-12-05",
+  "summary": "Griffith University researchers demonstrated a midpoint amplifier designed to boost quantum communication signals. This approach addresses the major challenge of signal loss over long distances.",
+  "why": "It helps overcome a key barrier in building large-scale, long-distance quantum networks."
+ },
  "https://phys.org/news/2026-12-quantum-technique-reveals-molecule-affect.html": {
   "date": "2026-12-02",
   "summary": "Researchers are using a new quantum light technique to study how a molecule's environment alters its behavior. This approach helps scientists observe incredibly fast molecular interactions that occur on timescales as brief as quadrillionths of a second.",
@@ -894,6 +934,16 @@
   "summary": "NVIDIA showcased its Groq 3 LPX accelerator achieving up to 5x higher accuracy and 14x faster runtime in quantum error correction decoding. The company also expanded partnerships with several quantum firms to integrate their technologies with NVIDIA platforms.",
   "why": "This progress supports the development of fault-tolerant quantum computers and aligns with government targets for quantum scaling."
  },
+ "https://quantumcomputingreport.com/parityqc-and-university-of-innsbruck-chart-nisq-to-fault-tolerance-roadmap-for-exchange-only-spin-qubits": {
+  "date": "2026-12-05",
+  "summary": "ParityQC and the University of Innsbruck outlined a roadmap for exchange-only semiconductor spin qubits, showing they can efficiently run quantum algorithms with fewer steps. Their analysis validates the Parity Twine architecture and sets hardware targets for future fault-tolerant systems.",
+  "why": "This research provides a clear path for scaling semiconductor quantum processors from near-term devices to fully fault-tolerant computers."
+ },
+ "https://quantumcomputingreport.com/parityqc-pasqal-and-thales-launch-e4-million-4-3-million-usd-copana-fault-tolerant-neutral-atom-project-under-european-defence-fund": {
+  "date": "2026-12-05",
+  "summary": "ParityQC, Pasqal, and Thales Nederland launched the 36-month CoPaNA project backed by a €4 million European Defence Fund grant. The partnership aims to build an architectural blueprint for scalable, fault-tolerant neutral-atom quantum computers tailored for defense simulations and cybersecurity. Pasqal will handle hardware, ParityQC will provide architecture and error correction, and Thales will define the use cases.",
+  "why": "This collaboration accelerates the development of fault-tolerant neutral-atom quantum systems for high-stakes security and defense applications."
+ },
  "https://quantumcomputingreport.com/planqc-expands-into-the-uk-with-double-digit-million-euro-cambridge-optical-lattice-facility": {
   "date": "2026-11-28",
   "summary": "German quantum computing company planqc opened a new UK subsidiary in Cambridge with a multi-million euro investment. The facility focuses on developing next-generation optical-lattice architectures to scale neutral-atom processors.",
@@ -968,6 +1018,11 @@
   "date": "2026-11-28",
   "summary": "SAP and planqc connected enterprise software with a quantum computing stack to showcase a logistics workflow optimization. They also introduced Quantum Agents to handle business constraints and hybrid solvers.",
   "why": "This demonstration highlights practical steps toward integrating quantum computing into standard business operations."
+ },
+ "https://quantumcomputingreport.com/silent-waves-raises-e8-million-8-65-million-usd-to-expand-cryogenic-quantum-amplifier-production-capacity-by-5x": {
+  "date": "2026-12-05",
+  "summary": "Silent Waves secured €8 million to build a new cleanroom facility called L'Arsenal in Grenoble. The funding will allow the company to increase production of its cryogenic Traveling Wave Parametric Amplifiers by five times. These amplifiers help solve a major hardware bottleneck in scaling up superconducting quantum computers.",
+  "why": "Expanding cryogenic amplifier manufacturing is critical for scaling the hardware infrastructure of superconducting quantum computers."
  },
  "https://quantumcomputingreport.com/tu-delft-demonstrates-first-hybrid-hpc-quantum-workflow-linking-delftblue-supercomputer-and-tuna-17-processor": {
   "date": "2026-11-29",
@@ -1079,10 +1134,25 @@
   "summary": "The NSA released a warning urging an immediate shift to post-quantum cryptography to safeguard national security systems. This follows reports that companies have responsibly disclosed new discoveries affecting the security of certain cryptographic systems currently in use.",
   "why": "It emphasizes the growing pressure from security agencies to update encryption standards ahead of future quantum capabilities."
  },
+ "https://scottaaronson.blog/?p=10448": {
+  "date": "2026-12-05",
+  "summary": "This blog post introduces a computer science theory survey discussing how artificial intelligence impacts mathematics. It highlights the shifting landscape of mathematical research now that generating proofs has become much cheaper and easier.",
+  "why": "It highlights how rapidly advancing AI capabilities are beginning to transform traditional mathematical research and theory."
+ },
  "https://simonwillison.net/2026/Dec/1/ty": {
   "date": "2026-12-02",
   "summary": "Astral has released version 1.0 of ty, its fast type checker for Python, which is now recommended for production use. OpenAI adopted ty as its default type checker, achieving a median 24x speedup and a 73% reduction in peak memory usage during internal migration.",
   "why": "It offers Python developers a dramatically faster and more memory-efficient tool for catching code errors early."
+ },
+ "https://simonwillison.net/2026/Dec/4/november": {
+  "date": "2026-12-05",
+  "summary": "The author released their November sponsors-only monthly newsletter covering topics like large language model inflection points, coding agents, and model releases. The newsletter also humorously mentions Claude assisting in solving the Riemann hypothesis.",
+  "why": "It offers exclusive insights into the latest practical engineering impacts and developments of language models."
+ },
+ "https://simonwillison.net/2026/Dec/4/talk-python": {
+  "date": "2026-12-05",
+  "summary": "The author appeared as a guest on the Talk Python podcast with Michael Kennedy to discuss various topics. They covered Datasette tools, Python version upgrades, the Python Software Foundation fundraiser, and PyCon US 2027.",
+  "why": "It provides a window into current community discussions and practical updates within the Python programming ecosystem."
  },
  "https://simonwillison.net/2026/Nov/1/delete-uv-lock-first": {
   "date": "2026-11-02",
@@ -1684,6 +1754,21 @@
   "summary": "ParityQC, Pasqal, and Thales have launched the CoPaNA project in Innsbruck to build a scalable and fault-tolerant quantum computer. The three-year initiative combines specialized quantum software architecture with neutral atom hardware platforms.",
   "why": "It aligns hardware and algorithmic design to tackle major scalability hurdles in practical quantum computing."
  },
+ "https://thequantuminsider.com/2026/12/04/abu-dhabi-government-post-quantum-security-readiness-programme": {
+  "date": "2026-12-05",
+  "summary": "Abu Dhabi's Department of Government Enablement launched a program with QuantumGate to help government entities prepare for cybersecurity threats from quantum computers. The initiative is guided by the UAE Cyber Security Council.",
+  "why": "It helps government infrastructure proactively defend against future cyber threats posed by advanced quantum computing."
+ },
+ "https://thequantuminsider.com/2026/12/04/eigenq-svaq-business-combination-sec-registration": {
+  "date": "2026-12-05",
+  "summary": "EigenQ and Silicon Valley Acquisition Corp. announced that the SEC declared effective the registration statement for their proposed business combination. This marks a key regulatory step toward finalizing their merger.",
+  "why": "It paves the way for EigenQ to advance its business objectives through the public markets."
+ },
+ "https://thequantuminsider.com/2026/12/04/room-temperature-spooky-action-may-lead-to-more-efficient-quantum-sensors": {
+  "date": "2026-12-05",
+  "summary": "Researchers are exploring room-temperature quantum entanglement, a phenomenon where particles share a connected state regardless of distance. Harnessing this effect at room temperature could improve measurement technologies.",
+  "why": "It could lead to the development of much more efficient and practical quantum sensors outside of extreme laboratory conditions."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -1813,5 +1898,10 @@
   "date": "2026-12-04",
   "summary": "Google announced an experimental AI-powered game-making tool called Pillowfort, built on the Gemini 4 model family. The tool is designed for human-AI co-creation, enabling users to build, iterate on, and publish 2D and 3D games.",
   "why": "It showcases new applications of generative AI models in creative industries like interactive game development."
+ },
+ "https://theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach": {
+  "date": "2026-12-05",
+  "summary": "DoorDash experienced a data breach in November that exposed user addresses and contact details. The company reported that the hackers accessed their systems using automated artificial intelligence tools.",
+  "why": "It illustrates a growing trend of cyber attackers leveraging automated AI tools to execute successful data breaches."
  }
 }
