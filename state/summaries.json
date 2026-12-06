@@ -489,6 +489,16 @@
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
   "why": "It tests whether AI agents can perform realistic, multi-hour computer science research and development work rather than simple puzzles."
  },
+ "https://bair.berkeley.edu/blog/2026/12/03/fcs2": {
+  "date": "2026-12-06",
+  "summary": "FrontierCS 2 is a new benchmark featuring 48 open-ended computer science research tasks where AI agents must rewrite deleted paper contributions to beat the original authors' code. Tested across 20 models, Claude Opus 5.5 led by passing 28 tasks, closely followed by Gemini 4 Carbon and Argon with 26 each.",
+  "why": "It tests whether AI agents can handle routine, real-world computer science research tasks rather than simple coding puzzles."
+ },
+ "https://bair.berkeley.edu/blog/2026/12/05/fantasticml": {
+  "date": "2026-12-06",
+  "summary": "The creators of FantasticML built an expert-verified benchmark of 48 active research tasks to measure machine learning progress reliably. Testing frontier AI agents on these tasks showed that while they can surpass human state-of-the-art performance, they mostly reuse existing techniques rather than deeply diagnosing flaws.",
+  "why": "It addresses the lack of trustworthy verification in empirical machine learning, offering a clearer picture of how well AI models can actually automate research."
+ },
  "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
   "date": "2026-11-04",
   "summary": "Google Antigravity introduces new Cheminformatics Skills designed to accelerate drug discovery. The tools help search chemical compounds and propose novel rigidified macrocycles (large ring-shaped molecules often used in drug design).",
@@ -503,6 +513,11 @@
   "date": "2026-11-28",
   "summary": "This blog post discusses using Amazon's Trainium3 specialized chips to generate videos using the LTX-2.5 video model. The text is very brief, focusing on the technical integration of hardware and video generation capabilities.",
   "why": "It highlights advancements in hardware acceleration for computationally heavy generative artificial intelligence tasks like video creation."
+ },
+ "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve": {
+  "date": "2026-12-06",
+  "summary": "Anthropic released its pretraining curve data, joining companies like OpenAI and MAI. The announcement was briefly noted with a reference to training loss trends.",
+  "why": "Sharing pretraining curves offers visibility into how model performance scales with compute and data over time."
  },
  "https://latent.space/p/ainews-google-admits-ai-mode-hurts-search-revenue-15-500b-drop-worst-since-2004-ipo-ai-bear-market-c": {
   "date": "2026-11-01",
@@ -578,6 +593,11 @@
   "date": "2026-11-21",
   "summary": "MedChemBench is a tool designed to evaluate how effectively AI models can understand molecular structures, reason using experimental data, and select chemical compounds. It focuses on testing early-stage drug discovery capabilities.",
   "why": "It provides a standardized way to measure and improve AI's utility in finding promising new medicines."
+ },
+ "https://openai.com/index/joint-statement-recent-advances-cryptography": {
+  "date": "2026-12-06",
+  "summary": "OpenAI and Anthropic issued a joint statement revealing weaknesses in certain current online cryptography methods. They advised a faster transition to NIST's post-quantum cryptography standards, which remain unaffected.",
+  "why": "It highlights emerging cryptographic vulnerabilities and accelerates the urgency for adopting quantum-safe security measures."
  },
  "https://openai.com/index/legora": {
   "date": "2026-10-29",
@@ -804,6 +824,11 @@
   "summary": "Researchers are using a new quantum light technique to study how a molecule's environment alters its behavior. This approach helps scientists observe incredibly fast molecular interactions that occur on timescales as brief as quadrillionths of a second.",
   "why": "It provides a powerful tool for understanding chemical reactions and biological systems at an unprecedented level of detail."
  },
+ "https://phys.org/news/2026-12-room-temperature-spooky-action-efficient.html": {
+  "date": "2026-12-06",
+  "summary": "Researchers are exploring room-temperature quantum entanglement, the phenomenon where connected particles share a special link regardless of distance. Measuring one particle instantly reveals information about its entangled partner.",
+  "why": "Harnessing this effect at room temperature could lead to the development of much more efficient quantum sensors."
+ },
  "https://quantamagazine.org/new-research-tests-whether-ai-models-know-their-own-thoughts-20261104": {
   "date": "2026-11-05",
   "summary": "Researchers are injecting artificial \"thoughts\" directly into large language models to explore whether these systems can introspect. The study aims to map out how well AI models understand their own internal processing and states.",
@@ -828,6 +853,11 @@
   "date": "2026-11-21",
   "summary": "BMO Financial Group, DUTH, and IBM used quantum processors to run a game-theoretic machine learning workflow for selecting financial features. The quantum method achieved quality comparable to classical techniques while using significantly fewer algorithmic samples.",
   "why": "It demonstrates practical quantum utility in solving real-world financial machine learning problems."
+ },
+ "https://quantumcomputingreport.com/cornell-and-harvard-demonstrate-quantum-displacement-sensing-inside-a-superconducting-cavity-exceeding-1000-thermal-photons": {
+  "date": "2026-12-06",
+  "summary": "Researchers from Cornell and Harvard created a quantum displacement sensing protocol that operates inside a superconducting microwave cavity despite the presence of over 1,000 thermal photons. This technique removes the strict requirement to cool the sensor mode down to its absolute vacuum ground state.",
+  "why": "It enables advanced sensing tasks that outperform classical methods, which could accelerate searches for dark matter and improve coupling with mechanical resonators."
  },
  "https://quantumcomputingreport.com/diraq-finalizes-38-million-chips-rd-award-with-u-s-department-of-commerce-for-silicon-spin-quantum-chips": {
   "date": "2026-11-28",
@@ -888,6 +918,11 @@
   "date": "2026-11-05",
   "summary": "Researchers from IBM Quantum and QuICS used AI agents and solvers to discover over 500 new high-efficiency \"magic-state factories.\" These factories generate specialized states needed for quantum computing with much lower resource requirements.",
   "why": "Lowering resource requirements is a key step toward making fault-tolerant quantum computing practical."
+ },
+ "https://quantumcomputingreport.com/ibm-research-cuts-logical-qubit-and-toffoli-gate-costs-by-over-50-for-structured-integer-factoring": {
+  "date": "2026-12-06",
+  "summary": "IBM Research developed a new quantum factoring algorithm that cuts the required logical qubits and Toffoli gates by more than 50% for structured integers. By using techniques like modular-reduction preprocessing, the method can factor 960-bit integers in minutes to hours instead of decades.",
+  "why": "This major reduction in resource costs brings practical quantum advantage for specific mathematical problems much closer to reality."
  },
  "https://quantumcomputingreport.com/idemia-secure-transactions-and-ionq-validate-qkd-interoperability-with-idemia-sphere-cybersecurity-platform": {
   "date": "2026-11-25",
@@ -963,6 +998,11 @@
   "date": "2026-12-03",
   "summary": "Quantinuum performed universal fault-tolerant logical quantum computation on its 98-qubit Helios processor using real-time GPU decoding. This setup encoded eight logical qubits and successfully improved error correction and operational fidelity.",
   "why": "It represents a crucial step forward in developing scalable, fault-tolerant quantum computer systems."
+ },
+ "https://quantumcomputingreport.com/quantized-technologies-raises-us5-5-million-seed-round-for-quantum-entanglement-networking-infrastructure": {
+  "date": "2026-12-06",
+  "summary": "Quantized Technologies Inc. secured $5.5 million in seed funding to develop hardware that connects quantum processors and memories over standard fiber optics. This university spin-off aims to build quantum entanglement networking infrastructure to overcome single-chip scaling limits.",
+  "why": "Networking multiple quantum systems together is vital for enabling distributed quantum workloads and scaling future computing power."
  },
  "https://quantumcomputingreport.com/quantum-emotion-completes-c32-million-22-5-million-usd-acquisition-of-cybersecurity-provider-plurilock-security": {
   "date": "2026-11-27",
@@ -1138,6 +1178,11 @@
   "date": "2026-12-05",
   "summary": "This blog post introduces a computer science theory survey discussing how artificial intelligence impacts mathematics. It highlights the shifting landscape of mathematical research now that generating proofs has become much cheaper and easier.",
   "why": "It highlights how rapidly advancing AI capabilities are beginning to transform traditional mathematical research and theory."
+ },
+ "https://scottaaronson.blog/?p=10454": {
+  "date": "2026-12-06",
+  "summary": "A social media post falsely claimed that OpenAI possessed a proof that P equals BQP, causing a brief drop in quantum computing stock valuations. The rumor was traced back to a short-seller of quantum companies.",
+  "why": "It demonstrates how speculative rumors can temporarily and significantly impact the market value of quantum technology companies."
  },
  "https://simonwillison.net/2026/Dec/1/ty": {
   "date": "2026-12-02",
@@ -1443,6 +1488,16 @@
   "date": "2026-12-03",
   "summary": "Anthropic's Claude artificial intelligence model is now available on-premises in customers' data centers for the first time through Amazon Web Services' AI Factories infrastructure.",
   "why": "This gives organizations with strict data governance requirements direct access to advanced AI models within their own private infrastructure."
+ },
+ "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat": {
+  "date": "2026-12-06",
+  "summary": "OpenAI and Anthropic clarified in a joint statement that newly discovered cryptography vulnerabilities do not pose an immediate danger. The research had previously raised concerns among federal security agencies.",
+  "why": "It reassures the public and stakeholders about the actual short-term risk level of newly identified security flaws."
+ },
+ "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts": {
+  "date": "2026-12-06",
+  "summary": "YouTube decided to exclude fully artificial intelligence-generated music tracks from its subscription payouts. However, the platform stopped short of entirely removing or demonetizing this type of content.",
+  "why": "This policy shift marks a significant step by a major platform in addressing how AI-created art is monetized and valued."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -1769,6 +1824,21 @@
   "summary": "Researchers are exploring room-temperature quantum entanglement, a phenomenon where particles share a connected state regardless of distance. Harnessing this effect at room temperature could improve measurement technologies.",
   "why": "It could lead to the development of much more efficient and practical quantum sensors outside of extreme laboratory conditions."
  },
+ "https://thequantuminsider.com/2026/12/05/ionq-selected-for-uks-proqure-national-quantum-computing-program": {
+  "date": "2026-12-06",
+  "summary": "IonQ was chosen for a Phase 1 contract under the UK government's ProQure program. The initiative aims to identify and grow world-leading quantum computing capabilities in the UK.",
+  "why": "It integrates IonQ's technology into the UK's flagship national quantum scaling program."
+ },
+ "https://thequantuminsider.com/2026/12/05/oqc-wins-proqure-contract-to-test-quantum-error-correction-and-algorithms": {
+  "date": "2026-12-06",
+  "summary": "OQC won a ProQure contract to test quantum error correction and algorithms, partnering with British quantum companies Riverlane and Phasecraft. The collaboration aims to build the foundation for the UK's future fault-tolerant quantum computing infrastructure.",
+  "why": "This initiative strengthens national technological capabilities and helps coordinate the UK's leading quantum organizations toward fault-tolerant computing."
+ },
+ "https://thequantuminsider.com/2026/12/05/rigetti-wins-uk-quantum-computing-contract-worth-up-to-8-4-million": {
+  "date": "2026-12-06",
+  "summary": "Rigetti UK Limited has been selected to participate in Phase 1 of the UK government's ProQure program. The contract is worth up to £8.4 million to help accelerate quantum computing development.",
+  "why": "This partnership supports the UK's efforts to develop and deploy advanced national quantum computing capabilities."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -1814,6 +1884,16 @@
   "summary": "OpenAI has lowered the price barrier for its Dots AI agents by moving them from the $100-per-month Pro tier to the $20-per-month ChatGPT Plus tier. Additionally, Dots are now expanding availability to the European Economic Area.",
   "why": "Lowering the cost and expanding geographic reach makes advanced AI agent tools accessible to a significantly larger user base."
  },
+ "https://theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography": {
+  "date": "2026-12-06",
+  "summary": "OpenAI and Anthropic issued a joint statement revealing they independently found fundamental mathematical weaknesses in current internet cryptography. Both companies immediately disclosed these security flaws to the US government.",
+  "why": "It highlights potential vulnerabilities in the foundational security systems that protect the internet."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party": {
+  "date": "2026-12-06",
+  "summary": "The non-profit arts venue Pioneer Works faced severe criticism from resident artists and the community after hosting a holiday party for data analytics company Palantir. The backlash resulted in the venue issuing an apology and canceling its upcoming literary arts festival.",
+  "why": "It highlights the growing tensions and ethical clashes between local arts communities and tech companies involved in defense and security work."
+ },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
   "summary": "This newsletter discusses how artificial intelligence is changing technology development, often referred to as vibe-coding or vibe-hacking. It explores how these trends are expanding to all kinds of gadgets.",
@@ -1843,6 +1923,11 @@
   "date": "2026-11-22",
   "summary": "This podcast episode features a discussion with The Verge's senior AI reporter Hayden Field about Anthropic's IPO. It explores the financial and strategic questions surrounding the AI lab behind Claude going public on the Nasdaq.",
   "why": "It examines the tensions between commercialization and safety commitments as major AI labs enter public markets."
+ },
+ "https://theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation": {
+  "date": "2026-12-06",
+  "summary": "Odyssey CEO Oliver Cameron appeared on a live episode of Decoder at the AWS re:Invent conference to discuss training robots. His company builds AI \"world models\" designed to control robots and mechanical devices in the physical world.",
+  "why": "It highlights how advancements in AI world models are driving progress in physical robotics and autonomous systems."
  },
  "https://theverge.com/policy/1022880/wikipedia-openai-new-york-times-copyright": {
   "date": "2026-10-31",
