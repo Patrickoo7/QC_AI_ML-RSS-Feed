@@ -979,6 +979,11 @@
   "summary": "ParityQC, Pasqal, and Thales Nederland launched the 36-month CoPaNA project backed by a €4 million European Defence Fund grant. The partnership aims to build an architectural blueprint for scalable, fault-tolerant neutral-atom quantum computers tailored for defense simulations and cybersecurity. Pasqal will handle hardware, ParityQC will provide architecture and error correction, and Thales will define the use cases.",
   "why": "This collaboration accelerates the development of fault-tolerant neutral-atom quantum systems for high-stakes security and defense applications."
  },
+ "https://quantumcomputingreport.com/planqc-announces-first-stage-of-series-b-financing-co-led-by-scaleup-europe-fund-artal-group-and-firgun-ventures": {
+  "date": "2026-12-07",
+  "summary": "Munich-based quantum company planqc secured the first stage of its Series B funding round. The investment will fund manufacturing expansion, international growth, public contracts for 100-qubit and 1,000-qubit systems, and commercial initiatives like an SAP cloud interface.",
+  "why": "This funding supports planqc's global scaling and the development of much larger quantum processor systems."
+ },
  "https://quantumcomputingreport.com/planqc-expands-into-the-uk-with-double-digit-million-euro-cambridge-optical-lattice-facility": {
   "date": "2026-11-28",
   "summary": "German quantum computing company planqc opened a new UK subsidiary in Cambridge with a multi-million euro investment. The facility focuses on developing next-generation optical-lattice architectures to scale neutral-atom processors.",
@@ -1034,6 +1039,11 @@
   "summary": "Researchers proposed a new fault-tolerant quantum processor design that relies on 20 or fewer external control wires. The architecture uses a fixed, clocked planar array where quantum data flows through hard-wired operation tiles.",
   "why": "This significant reduction in external wiring could make future quantum computers much more scalable and robust."
  },
+ "https://quantumcomputingreport.com/rigetti-computing-research-shows-qaoa-navigates-spin-glass-optimization-landscapes-without-exploiting-classical-parisi-structure": {
+  "date": "2026-12-07",
+  "summary": "Rigetti Computing researchers showed that the Quantum Approximate Optimization Algorithm (QAOA) can navigate complex optimization problems without using the classical mathematical structures relied upon by traditional solvers. The study found that QAOA can reach near-optimal energy levels independently of typical classical overlap geometries.",
+  "why": "It provides new insights into how quantum algorithms solve complex optimization problems differently than classical methods."
+ },
  "https://quantumcomputingreport.com/riverlane-and-nature-research-intelligence-release-2026-quantum-error-correction-report-highlighting-shift-to-full-stack-engineering": {
   "date": "2026-11-27",
   "summary": "The 2026 Quantum Error Correction Report shows that the quantum computing industry is shifting from basic physics experiments to engineering large-scale, fault-tolerant machines. It highlights major growth in funding and patents, alongside ongoing challenges in real-time error decoding and system integration.",
@@ -1078,6 +1088,11 @@
   "date": "2026-11-30",
   "summary": "Researchers from the U.S. Naval Research Laboratory and BlueQubit created a quantum workflow to solve nonlinear fluid dynamics equations on IBM hardware. By using a mathematical technique called Carleman linearization, they avoided common performance bottlenecks like barren plateaus.",
   "why": "This method paves the way for running complex fluid dynamics simulations efficiently on quantum computers."
+ },
+ "https://quantumcomputingreport.com/uk-government-awards-over-140-million-181-8-million-usd-across-11-quantum-computing-firms-under-proqure-phase-1": {
+  "date": "2026-12-07",
+  "summary": "The UK government has distributed over £140 million to 11 quantum computing companies through Phase 1 of the ProQure program. The funding backs prototype development, manufacturing growth, and independent benchmarking across different qubit technologies.",
+  "why": "It provides substantial public investment to accelerate the path toward large-scale, error-resistant quantum computers."
  },
  "https://quantumcomputingreport.com/uk-space-agency-and-dsit-publish-quantum-technology-roadmap-for-space-targeting-2035-2040-sovereign-capabilities": {
   "date": "2026-10-30",
@@ -1198,6 +1213,21 @@
   "date": "2026-12-05",
   "summary": "The author appeared as a guest on the Talk Python podcast with Michael Kennedy to discuss various topics. They covered Datasette tools, Python version upgrades, the Python Software Foundation fundraiser, and PyCon US 2027.",
   "why": "It provides a window into current community discussions and practical updates within the Python programming ecosystem."
+ },
+ "https://simonwillison.net/2026/Dec/5/datasette-agent": {
+  "date": "2026-12-07",
+  "summary": "A new video introduction demonstrates the Datasette Agent, an AI assistant designed to explore and analyze data inside SQLite databases. The demo also highlights its ability to integrate with Datasette Charts to explain data gaps using annotations.",
+  "why": "It showcases how AI assistants can be practically integrated into database tools for easier data exploration and visualization."
+ },
+ "https://simonwillison.net/2026/Dec/5/datasette-llm": {
+  "date": "2026-12-07",
+  "summary": "The release of datasette-llm 0.2a0 introduces a new command-line tool that brings standard artificial intelligence commands directly into Datasette. This update makes it easier to configure API keys and use language models without needing separate installations.",
+  "why": "It streamlines the integration of large language models and AI workflows directly into data exploration tools."
+ },
+ "https://simonwillison.net/2026/Dec/6/datasette-apps": {
+  "date": "2026-12-07",
+  "summary": "A new feature called Datasette Apps allows users to build custom HTML and JavaScript applications directly inside Datasette. These apps run in a secure sandbox with controlled access to query attached databases, as demonstrated by building a pelican sightings dashboard.",
+  "why": "It provides a lightweight way to create interactive custom dashboards and tools directly on top of structured data."
  },
  "https://simonwillison.net/2026/Nov/1/delete-uv-lock-first": {
   "date": "2026-11-02",
@@ -1498,6 +1528,21 @@
   "date": "2026-12-06",
   "summary": "YouTube decided to exclude fully artificial intelligence-generated music tracks from its subscription payouts. However, the platform stopped short of entirely removing or demonetizing this type of content.",
   "why": "This policy shift marks a significant step by a major platform in addressing how AI-created art is monetized and valued."
+ },
+ "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes": {
+  "date": "2026-12-07",
+  "summary": "U.S. Attorney General Todd Blanche appeared on several Sunday news programs to defend Nvidia. He stated publicly that he does not believe the tech company committed any crimes.",
+  "why": "This high-profile defense by a top legal official suggests that Nvidia is not currently facing criminal scrutiny from the Justice Department despite ongoing regulatory pressures."
+ },
+ "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing": {
+  "date": "2026-12-07",
+  "summary": "Saturday Night Live recently parodied a Senate hearing featuring Jensen Huang, the CEO of chipmaker Nvidia. The sketch poked fun at the political attention and technology discussions surrounding the semiconductor industry.",
+  "why": "It reflects the growing cultural and political prominence of artificial intelligence leaders and hardware companies."
+ },
+ "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation": {
+  "date": "2026-12-07",
+  "summary": "The AI app-building startup Anything has shut down just a year after achieving a $100 million valuation. The company is now advising its customers to migrate their projects to its rival, Replit.",
+  "why": "It highlights the fast-paced and high-risk nature of the current generative AI startup boom and market correction."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -1838,6 +1883,11 @@
   "date": "2026-12-06",
   "summary": "Rigetti UK Limited has been selected to participate in Phase 1 of the UK government's ProQure program. The contract is worth up to £8.4 million to help accelerate quantum computing development.",
   "why": "This partnership supports the UK's efforts to develop and deploy advanced national quantum computing capabilities."
+ },
+ "https://thequantuminsider.com/2026/12/06/uk-government-selects-quantinuum-to-advance-fault-tolerant-quantum-computing": {
+  "date": "2026-12-07",
+  "summary": "Quantinuum has been awarded a contract by the UK government to build a quantum computing development platform. This initiative serves as an initial step toward creating a large-scale, fault-tolerant (error-resistant) quantum computer in the UK.",
+  "why": "It strengthens the UK's domestic quantum infrastructure through a partnership with a major industry player."
  },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
