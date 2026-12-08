@@ -484,6 +484,41 @@
   "summary": "This study shows that the classical information-theoretic compressibility of randomized measurement records can reveal complex quantum phenomena like phase transitions and entanglement. The authors introduced the randomized measurement entropy (RME) and proposed data-driven approaches using lossless compression and generative neural networks to analyze it. These techniques directly connect classical data analysis to underlying quantum states.",
   "why": "It offers a practical, data-driven way to probe difficult-to-measure quantum properties using classical tools like neural networks and data compression."
  },
+ "https://arxiv.org/abs/2612.06634": {
+  "date": "2026-12-08",
+  "summary": "Researchers developed a machine learning surrogate model that efficiently predicts the dynamical landscape of quantum systems using limited data from digital quantum simulations. Tested on large spin systems up to 64 qubits, the model accurately mapped complex behaviors across parameter spaces that are usually too costly to explore.",
+  "why": "This machine learning approach drastically reduces the computational cost of exploring complex quantum many-body dynamics, enabling broader scientific discovery."
+ },
+ "https://arxiv.org/abs/2612.06726": {
+  "date": "2026-12-08",
+  "summary": "The authors introduced AWE-bench, a new benchmark to test how reliably AI language model agents can edit the internal weights of another language model. Testing multiple editors showed that successfully making these edits is rare, rarely repeats consistently, and often fails strict auditing standards. Only a few top models achieved numeric success under specific conditions.",
+  "why": "It highlights the current limitations and unreliability of using AI agents to autonomously modify and improve language model architectures directly."
+ },
+ "https://arxiv.org/abs/2612.07372": {
+  "date": "2026-12-08",
+  "summary": "Researchers adapted an iterative AI agent loop—where a large language model proposes, executes, and evaluates code changes—to forecasting tasks. Using a strict, frozen evaluation setup on the M5 competition benchmark, the automated system successfully reduced forecasting error and discovered effective modeling strategies. It also logged its tested and rejected ideas during the process.",
+  "why": "It demonstrates how autonomous AI loops can be successfully adapted to time-series forecasting without succumbing to data leakage or overfitting."
+ },
+ "https://arxiv.org/abs/2612.07454": {
+  "date": "2026-12-08",
+  "summary": "Researchers studied how to implement efficient fault-tolerant quantum computers using quantum low-density parity-check (qLDPC) codes on reconfigurable neutral-atom arrays. By compiling logical circuits and analyzing atom movement, they estimated an implementation cost of 101,900 physical qubits and 180 days for a low-qubit ECC-256 algorithm benchmark.",
+  "why": "This research provides concrete resource estimates and hardware-aware scheduling for building scalable quantum processors using neutral-atom technology."
+ },
+ "https://arxiv.org/abs/2612.07490": {
+  "date": "2026-12-08",
+  "summary": "The paper introduces CUmulant NEural networks (CUNEs), a type of graph neural network that uses fourth-order cumulants (advanced statistical measures) to capture complex, multi-way data relationships. The authors prove that CUNEs are stable against estimation errors and show they outperform existing neural and algebraic baselines on both synthetic and real electrocardiography data.",
+  "why": "It provides a more powerful and stable way for neural networks to learn hidden data structures, especially in settings where training labels are scarce."
+ },
+ "https://arxiv.org/abs/2612.07634": {
+  "date": "2026-12-08",
+  "summary": "The authors introduced Spectral Recovery Learning (SRL), a framework for measurement-free quantum error correction that uses quantum autoencoders to reconstruct noisy quantum states in the Pauli transfer matrix representation. Tested on an IBM Heron device, SRL matched or exceeded conventional error correction methods across various noise models.",
+  "why": "This approach offers a more efficient optimization landscape for quantum error correction, potentially improving quantum hardware performance during extended storage times."
+ },
+ "https://arxiv.org/abs/2612.07814": {
+  "date": "2026-12-08",
+  "summary": "Researchers trained an AI agent called Feynman-0 Flash on physics research tasks using reinforcement learning (a trial-and-error training method using rewards). Although trained only on physics, the model improved its scores across all five tested benchmarks, including general coding and terminal tasks. The case analysis suggests this training builds general research skills like checking outputs and sustained effort.",
+  "why": "It shows that training an AI agent on a single well-specified scientific domain can practically improve its reasoning and problem-solving skills across entirely different domains."
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -534,10 +569,20 @@
   "summary": "An overview by Jeff Barg explores how Clay builds go-to-market infrastructure for AI agents, discussing how small budgets can qualify companies globally and examining user frustrations with model selectors.",
   "why": "It offers practical insights into the infrastructure and user experience challenges involved in deploying commercial AI agents."
  },
+ "https://latent.space/p/how_to_build_a_factory_for_one_patient_fred_parietti_multiply_labs": {
+  "date": "2026-12-08",
+  "summary": "This blog post explores Multiply Labs through a discussion with cofounder and CEO Fred Parietti about building robotic factories designed for single-patient production runs. It looks at what manufacturing looks like when an entire production line creates a product for just one person.",
+  "why": "It showcases how robotics can enable highly personalized manufacturing and medicine."
+ },
  "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i": {
   "date": "2026-11-28",
   "summary": "In a podcast discussion, G2i founder Gabe Greenberg explains how artificial intelligence labs decide whether to pay extra for exclusive training data or accept discounts for shared data. He also discusses how small initial pilot orders typically grow into larger contracts.",
   "why": "It sheds light on the growing, behind-the-scenes market economics that power the development of frontier artificial intelligence models."
+ },
+ "https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207": {
+  "date": "2026-12-08",
+  "summary": "Nobel laureate Demis Hassabis and MIT President Sally Kornbluth discussed artificial intelligence and its potential to transform how scientific discovery is conducted. The conversation focused on what the role of a scientist means in a world shaped by AI.",
+  "why": "It highlights how advanced artificial intelligence is changing the nature and methodology of scientific research."
  },
  "https://openai.com/business/customer-stories/intuit": {
   "date": "2026-12-04",
@@ -819,6 +864,11 @@
   "summary": "Griffith University researchers demonstrated a midpoint amplifier designed to boost quantum communication signals. This approach addresses the major challenge of signal loss over long distances.",
   "why": "It helps overcome a key barrier in building large-scale, long-distance quantum networks."
  },
+ "https://phys.org/news/2026-12-physicists-largest-quantum-state.html": {
+  "date": "2026-12-08",
+  "summary": "Physicists have successfully manipulated the largest object yet into a near-quantum state, pushing the boundary where classical physics meets quantum mechanics. This achievement helps explore the transition point where matter stops following classical rules and begins obeying quantum laws.",
+  "why": "It helps researchers better understand the mysterious boundary line between the everyday classical world and the subatomic quantum realm."
+ },
  "https://phys.org/news/2026-12-quantum-technique-reveals-molecule-affect.html": {
   "date": "2026-12-02",
   "summary": "Researchers are using a new quantum light technique to study how a molecule's environment alters its behavior. This approach helps scientists observe incredibly fast molecular interactions that occur on timescales as brief as quadrillionths of a second.",
@@ -848,6 +898,11 @@
   "date": "2026-11-04",
   "summary": "Alice & Bob demonstrated macroscopic bit-flip lifetimes exceeding one hour on their bosonic cat-qubit hardware. Their single-qubit device and 12-qubit Helium 2 processor achieved idle lifetimes ranging from 44 minutes to over four hours. This validates their fault-tolerant architecture and brings them closer to active logical error correction.",
   "why": "This breakthrough provides crucial experimental validation that could significantly reduce the hardware overhead needed for fault-tolerant quantum computing."
+ },
+ "https://quantumcomputingreport.com/anderon-and-rigetti-computing-sign-300mm-wafer-manufacturing-agreement-following-first-processor-tapeout": {
+  "date": "2026-12-08",
+  "summary": "Anderon and Rigetti Computing have signed an agreement to scale commercial production of Rigetti's superconducting quantum processors at Anderon's New York facility. The partnership utilizes a $1 billion CHIPS Act award to advance domestic quantum manufacturing and supply-chain scalability.",
+  "why": "This partnership strengthens domestic manufacturing capacity for scalable, commercial quantum hardware."
  },
  "https://quantumcomputingreport.com/bmo-demonstrates-quantum-utility-in-game-theoretic-machine-learning-feature-selection-on-ibm-nighthawk-r2": {
   "date": "2026-11-21",
@@ -939,6 +994,11 @@
   "summary": "IonQ has acquired Elisity for $1.15 billion to combine zero-trust cybersecurity with its own quantum security technologies. This move allows IonQ to enter the enterprise IT security market by offering both real-time breach containment and quantum-resistant encryption.",
   "why": "It expands IonQ's business into enterprise IT security and addresses both immediate and long-term data protection needs."
  },
+ "https://quantumcomputingreport.com/ionq-wins-12-9-million-16-7-million-usd-uk-proqure-contract-to-build-256-qubit-octet-system-at-nqcc": {
+  "date": "2026-12-08",
+  "summary": "IonQ has won a £12.9 million contract to build a 256-qubit quantum computer named OCTET at the UK's National Quantum Computing Centre. The system will focus on high gate fidelity—meaning accuracy in quantum operations—and stability for UK researchers and businesses.",
+  "why": "It expands national access to advanced, high-qubit quantum computing hardware for research and commercial development."
+ },
  "https://quantumcomputingreport.com/iqm-and-amd-demonstrate-reproducible-hybrid-qpu-gpu-chemistry-workflow-using-rocm": {
   "date": "2026-11-20",
   "summary": "IQM Quantum Computers and AMD demonstrated a hybrid workflow combining a 20-qubit quantum processor with AMD graphics processing units to calculate molecular ground-state energies. The resulting open-source tool offers a reproducible multi-vendor solution for supercomputing centers.",
@@ -1013,6 +1073,11 @@
   "date": "2026-11-27",
   "summary": "Quantum eMotion has completed a $22.5 million USD acquisition of the Canadian cybersecurity provider Plurilock Security. This combines quantum cryptography with established cybersecurity operations to improve cloud security and identity management services.",
   "why": "It marks a strategic business consolidation of quantum-based security technology with traditional cybersecurity services for North American and NATO markets."
+ },
+ "https://quantumcomputingreport.com/quantum-emotion-launches-post-quantum-cryptography-modernization-practice-following-plurilock-acquisition": {
+  "date": "2026-12-08",
+  "summary": "Quantum eMotion launched a new modernization practice focused on post-quantum cryptography following its acquisition of Plurilock Security. The initiative combines hardware and software technologies with cybersecurity consulting to help enterprises migrate to NIST-compliant quantum-secure standards by 2030-2031.",
+  "why": "It addresses the growing commercial and governmental urgency to secure sensitive data against future quantum computing decryption threats."
  },
  "https://quantumcomputingreport.com/qubit-pharmaceuticals-sorbonne-universite-and-q-ctrl-demonstrate-3d-protein-hydration-site-prediction-on-ibm-heron-processors": {
   "date": "2026-11-22",
@@ -1228,6 +1293,16 @@
   "date": "2026-12-07",
   "summary": "A new feature called Datasette Apps allows users to build custom HTML and JavaScript applications directly inside Datasette. These apps run in a secure sandbox with controlled access to query attached databases, as demonstrated by building a pelican sightings dashboard.",
   "why": "It provides a lightweight way to create interactive custom dashboards and tools directly on top of structured data."
+ },
+ "https://simonwillison.net/2026/Dec/7/llm-ui-smells": {
+  "date": "2026-12-08",
+  "summary": "A collection of common design flaws and stylistic clichés—dubbed \"UI smells\"—has been identified in user interfaces generated by large language models like Claude. These include repetitive traits like ALL CAPS subheadings, unwanted explanatory copy leaks, and overly performative startup-style marketing text.",
+  "why": "Recognizing these repetitive design tells enables developers to clean up AI-generated user interfaces and prevent them from looking generic."
+ },
+ "https://simonwillison.net/2026/Dec/7/transcribe-2": {
+  "date": "2026-12-08",
+  "summary": "Cohere released its new Transcribe 2 family of speech-to-text models, consisting of a full-sized model and a smaller nano variant under an open license. A developer used an AI assistant remotely via a phone to build a web app featuring live transcription by processing audio segments between pauses.",
+  "why": "It highlights practical, real-world application building around newly released speech-to-text open-source models using remote AI coding tools."
  },
  "https://simonwillison.net/2026/Nov/1/delete-uv-lock-first": {
   "date": "2026-11-02",
@@ -1888,6 +1963,21 @@
   "date": "2026-12-07",
   "summary": "Quantinuum has been awarded a contract by the UK government to build a quantum computing development platform. This initiative serves as an initial step toward creating a large-scale, fault-tolerant (error-resistant) quantum computer in the UK.",
   "why": "It strengthens the UK's domestic quantum infrastructure through a partnership with a major industry player."
+ },
+ "https://thequantuminsider.com/2026/12/07/kqc-korea-kepco-kdn-quantum-security-computing-mou": {
+  "date": "2026-12-08",
+  "summary": "Korea Quantum Computing (KQC Korea) and KEPCO KDN have signed a non-binding memorandum of understanding regarding cooperation in quantum security and computing. KQC helps enterprises adopt quantum computing and quantum-safe security solutions.",
+  "why": "It fosters regional adoption of quantum technologies and security measures within the energy and ICT sectors."
+ },
+ "https://thequantuminsider.com/2026/12/07/orca-computing-11-8-million-uk-contract-photonic-quantum-computer": {
+  "date": "2026-12-08",
+  "summary": "ORCA Computing has won an £11.8 million contract under the UK government's ProQure programme to accelerate the development and deployment of its photonic quantum computers, which use light particles. The funding will support validating and deploying these technologies in the UK.",
+  "why": "It supports the advancement and real-world deployment of alternative hardware approaches like photonic quantum computing."
+ },
+ "https://thequantuminsider.com/2026/12/07/pasqal-quantum-processors-qbraid-platform-integration": {
+  "date": "2026-12-08",
+  "summary": "Pasqal has integrated its neutral-atom quantum processors and emulators into the qBraid cloud software development platform. This makes Pasqal's hardware accessible to qBraid's community of over 35,000 developers worldwide.",
+  "why": "It broadens developer access to neutral-atom quantum hardware, simplifying software creation and testing."
  },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
