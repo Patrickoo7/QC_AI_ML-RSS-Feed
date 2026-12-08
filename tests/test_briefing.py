@@ -652,3 +652,18 @@ digest:
     catch_up = json.loads((tmp_path / "digests" / "2026-10-12_2026-10-25.json").read_text())
     assert catch_up["groups"] == []                       # everything in range was already in 2026-W44
     assert cli.main(base + ["--qec-digest-range", "nonsense"], now=sunday) == 0   # a bad range doesn't break the run
+
+
+def test_catch_up_digest_gets_more_room(config):
+    from datetime import date
+    from rssfeed import digest as digest_mod
+    config = digest_config(config)
+    asked = []
+
+    def fetch(query, first, last, settings, max_papers):
+        asked.append((first, last, max_papers))
+        return []
+
+    digest_mod.build_digest(config, "x", date(2026, 11, 6), date(2026, 11, 19), [], [], FakeProviders(),
+                            SummaryCache(), "2026-12-08", NOW, fetch=fetch)
+    assert asked == [(date(2026, 11, 4), date(2026, 11, 19), 2 * config.digest.max_papers)]   # two weeks

@@ -171,11 +171,12 @@ def build_digest(config: Config, digest_id: str, start: date, end: date, edition
                  use_ai: bool = True, fetch=None) -> Digest:
     d = config.digest
     fetch = fetch or fetch_arxiv
+    weeks = max(1, -(-((end - start).days + 1) // 7))      # a catch-up over several weeks gets more room
     entries = []
     if d.arxiv_query:
         try:
             # Papers appear in an edition a day or more after submission.
-            entries = fetch(d.arxiv_query, start - timedelta(days=2), end, config.settings, d.max_papers)
+            entries = fetch(d.arxiv_query, start - timedelta(days=2), end, config.settings, d.max_papers * weeks)
             log.info("digest: arXiv search found %d papers", len(entries))
         except Exception as exc:
             log.warning("digest: arXiv search failed (%s); using the editions only", exc)
@@ -186,8 +187,10 @@ def build_digest(config: Config, digest_id: str, start: date, end: date, edition
             item.brief = first_sentence(item.summary)
     timeout = config.settings.request_timeout * 2
     summarize_brief(items, config.summaries, cache, today, providers,
-                    max_requests=d.brief_max_requests if use_ai else 0, timeout=timeout)
+                    max_requests=d.brief_max_requests * weeks if use_ai else 0, timeout=timeout)
     groups = group(items, config)
+    for name, members in groups:
+        log.info("digest: %s (%d): %s", name, len(members), " | ".join(i.title[:60] for i in members[:4]))
     overview = write_overview(groups, config, providers, timeout) if use_ai and items else ""
     return Digest(id=digest_id, start=start.isoformat(), end=end.isoformat(), generated=now, title=d.title,
                   overview=overview, groups=groups)
