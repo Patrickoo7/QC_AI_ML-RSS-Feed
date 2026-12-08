@@ -58,8 +58,7 @@ def test_script_follows_the_page(config):
 
 
 def fake_voice(monkeypatch, calls):
-    import numpy as np
-
+    """Two seconds of silence per segment; no numpy, Kokoro or LAME needed (they're only in requirements-audio.txt)."""
     def synthesize(segments, config, models):
         calls.append(len(segments))
         rate = 24000
@@ -67,7 +66,7 @@ def fake_voice(monkeypatch, calls):
         for s in segments:
             chapters.append({"title": s.title, "start": t, **({"url": s.url} if s.url else {})})
             t += 2.0
-        return np.zeros(int(rate * t), dtype=np.float32), rate, chapters
+        return [0.0] * int(rate * t), rate, chapters
 
     monkeypatch.setattr(audio, "synthesize", synthesize)
     monkeypatch.setattr(audio, "encode_mp3", lambda samples, rate, kbps: b"ID3" + b"\0" * 1000)
