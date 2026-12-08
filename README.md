@@ -23,7 +23,7 @@ Every morning a GitHub Action collects new research papers, industry news and la
 - **Where opportunities come from** (all set in [`opportunities.yaml`](opportunities.yaml)):
   - **Listing pages** such as EURAXESS, AcademicTransfer, TU Delft, Quantiki and AcademicJobsOnline. Links that look like postings are picked up.
   - **Quantum companies' job boards** (Riverlane, QuEra, Alice & Bob, IQM…). Each company's board is found automatically on Greenhouse, Lever, Ashby, Workable or Recruitee. Only QEC roles and research, student or internship roles are kept.
-  - **A watchlist of recurring programs that have no feed** (OIST internship, Swiss Government Excellence Scholarships, IMPRS Munich, QuTech, QOSF…). Each page is checked daily and flagged **Page updated** when its application details change.
+  - **A watchlist of recurring programs that have no feed** (OIST internship, Swiss Government Excellence Scholarships, IMPRS Munich, QuTech, Unitary Foundation grants…). Each page is checked daily and flagged **Page updated** when its application details change.
   - **Opportunity-like items in the daily news**, e.g. "… opens PhD positions in QEC".
 - **What each opportunity is tagged with:**
   - type
