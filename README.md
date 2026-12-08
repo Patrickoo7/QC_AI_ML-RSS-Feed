@@ -7,7 +7,7 @@ Every morning a GitHub Action collects new research papers, industry news and la
 - **Plain-language summaries.** Each pick gets 2–3 simple sentences plus "why it matters", written by an AI model: Google's **Gemini** free tier first, with **OpenRouter's free models** as a fallback. Both need a free API key (see setup). If no provider answers, the original abstract is shown instead, labelled "Original summary".
 - **Sections:**
   - Top 5 today
-  - Quantum error correction
+  - Quantum error correction: the top picks in full, then **every other QEC paper and news item of the day**, each with a one-line plain-language summary
   - Industry (funding, launches, partnerships)
   - Quantum computing
   - AI in practice
@@ -16,13 +16,37 @@ Every morning a GitHub Action collects new research papers, industry news and la
 - **No repeats.** An item appears in exactly one edition. Past editions are kept in the archive.
 - **Daily RSS.** `feed.xml` has one entry per day containing the whole edition, so your feed reader keeps track of what you've read.
 
+## QEC weekly digest
+
+Every Sunday, `qec-weekly.html` (RSS: `qec-weekly.xml`) collects **all** quantum error correction papers and news of the past week:
+- **What's included:** everything in the QEC section of the week's editions, plus an arXiv search by submission date. So papers that never reached an edition (a failed run, a busy day) still show up.
+- **How it's organised:** grouped by theme, each item with a one-line summary, plus a short "this week in brief" overview:
+  - decoders
+  - codes
+  - fault-tolerant architecture
+  - experiments and hardware
+  - theory, noise and thresholds
+- **Where to find it:** the Sunday edition links to it, and past digests are listed on the Archive page.
+
+Themes, keywords and the arXiv search are set under `digest:` in `feeds.yaml`.
+
+**Catch-up for a past period:**
+1. Go to **Actions → Daily briefing → Run workflow**.
+2. Fill in **qec_digest_range**, e.g. `2026-11-06..2026-11-19` (at most about two months).
+
+It builds a one-off digest for those dates from arXiv.
+
 ## QEC opportunities tracker
 
 `opportunities.html` keeps track of quantum error correction opportunities: PhD places, research internships, industry jobs, academic posts, events and grants. It's built around starting a QEC PhD in early 2028, preferably in the Netherlands, Switzerland or nearby.
 
 - **Where opportunities come from** (all set in [`opportunities.yaml`](opportunities.yaml)):
-  - **Listing pages** such as EURAXESS, AcademicTransfer, TU Delft, Quantiki and AcademicJobsOnline. Links that look like postings are picked up.
-  - **Quantum companies' job boards** (Riverlane, QuEra, Alice & Bob, IQM…). Each company's board is found automatically on Greenhouse, Lever, Ashby, Workable or Recruitee. Only QEC roles and research, student or internship roles are kept.
+  - **Listing pages**: TU Delft careers and the Quantum Flagship jobs board. Links that look like postings are picked up.
+  - **The job boards of 22 quantum companies** (Riverlane, Quantinuum, QuEra, IQM, Pasqal, Xanadu, Alice & Bob…). Each company's board is set in `opportunities.yaml`.
+    - **Supported platforms:** Greenhouse, Lever (US and EU), Ashby, Workable, Recruitee, SmartRecruiters, Personio, Breezy, Teamtailor, Pinpoint and HiBob. Companies listing jobs only on their own site are read from their careers page.
+    - **If a board moves:** the run looks at the company's careers page for the new one and logs a warning.
+    - **What's kept:** only QEC roles and research, student or internship roles.
+    - **Not tracked:** Quantum Machines (its careers site blocks automated access).
   - **A watchlist of recurring programs that have no feed** (OIST internship, Swiss Government Excellence Scholarships, IMPRS Munich, QuTech, Unitary Foundation grants…). Each page is checked daily and flagged **Page updated** when its application details change.
   - **Opportunity-like items in the daily news**, e.g. "… opens PhD positions in QEC".
 - **What each opportunity is tagged with:**
@@ -64,6 +88,7 @@ On the daily edition page:
 - RSS (add this to any feed reader): https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/feed.xml
 - For me: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/for-me.html (RSS: `for-me.xml`)
 - QEC opportunities: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/opportunities.html (RSS: `opportunities.xml`)
+- QEC weekly digest: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/qec-weekly.html (RSS: `qec-weekly.xml`)
 
 ## One-time setup
 
@@ -140,11 +165,12 @@ fetch sources ─▶ clean + dedupe ─▶ drop already-shown items (state/seen.
 | `rssfeed/fetch.py` | Downloads all sources in parallel; a failing source is skipped |
 | `rssfeed/process.py` | Cleans text, merges duplicates (e.g. arXiv cross-listings), tags each item quantum or AI |
 | `rssfeed/curate.py` | Puts each item in a section, scores it and picks the edition |
-| `rssfeed/summarize.py` | Plain-language summaries via OpenAI-compatible APIs (Gemini, then OpenRouter), with fallback and caching |
-| `rssfeed/state.py` | `state/seen.json`, `state/summaries.json`, `editions/*.json` |
+| `rssfeed/summarize.py` | Plain-language summaries and one-liners via OpenAI-compatible APIs (Gemini, then OpenRouter), with retries, fallback and caching |
+| `rssfeed/digest.py` | The weekly QEC digest: the week's QEC items plus an arXiv search, grouped by theme |
+| `rssfeed/state.py` | `state/seen.json`, `state/summaries.json`, `editions/*.json`, `digests/*.json` |
 | `opportunities.yaml` | QEC opportunity sources: listing pages, companies, watched programs, target countries |
 | `rssfeed/opportunities.py` | Opportunity detection (type, country, paid, deadline, QEC), the tracker, ranking |
-| `rssfeed/jobboards.py` | Company job-board adapters, listing-page link extraction, page change detection |
+| `rssfeed/jobboards.py` | Company job-board adapters, board detection from careers pages, listing-page link extraction, page change detection |
 | `rssfeed/render_opps.py` | The tracker page, the edition section and `opportunities.xml` |
 | `rssfeed/render.py` | Today's page, archive pages, `feed.xml`, `sources.opml`, `status.json` |
 | `.github/workflows/daily.yml` | The daily run: build, commit-back, Pages deploy (from `main` only) and the health-check ping |

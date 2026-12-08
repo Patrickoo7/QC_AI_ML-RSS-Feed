@@ -50,6 +50,8 @@ class Section:
     keywords: Keywords = field(default_factory=lambda: Keywords([]))
     min_hits: int = 1
     exclude_keywords: Keywords = field(default_factory=lambda: Keywords([]))
+    show_all: bool = False       # list every item of the section (beyond its picks) with a one-line summary
+    more_title: str = ""         # heading for that list
 
     def matches(self, title: str, body: str) -> bool:
         """Keyword match: a hit in the title always counts, otherwise the body needs min_hits.
@@ -121,6 +123,8 @@ class SummarySettings:
     providers: list[ProviderSettings] = field(default_factory=list)
     batch_size: int = 5
     max_requests: int = 10
+    brief_batch_size: int = 10    # one-line summaries (e.g. "More QEC papers today") per request
+    brief_max_requests: int = 3   # per run
 
     def __post_init__(self) -> None:
         self.providers = [p if isinstance(p, ProviderSettings) else ProviderSettings(**p) for p in self.providers]
@@ -134,6 +138,31 @@ class ReaderSettings:
 
 
 @dataclass
+class Theme:
+    name: str
+    keywords: Keywords
+
+
+@dataclass
+class DigestSettings:
+    """The weekly digest of one section (quantum error correction), built on `weekday`."""
+    enabled: bool = False
+    section: str = "qec"
+    title: str = "QEC weekly"
+    weekday: int = 6               # 0 = Monday ... 6 = Sunday, in settings.timezone
+    arxiv_query: str = ""          # arXiv API search; the submission-date range is added
+    max_papers: int = 150          # at most this many papers from the arXiv search
+    brief_max_requests: int = 8    # AI requests for one-line summaries per digest
+    feed_digests: int = 12         # how many digests qec-weekly.xml carries
+    themes: list = field(default_factory=list)
+    other_theme: str = "Other work"
+
+    def __post_init__(self) -> None:
+        self.themes = [t if isinstance(t, Theme) else Theme(t["name"], Keywords(t.get("keywords")))
+                       for t in self.themes]
+
+
+@dataclass
 class Config:
     settings: Settings
     edition: EditionSettings
@@ -142,6 +171,7 @@ class Config:
     sections: list[Section]
     sources: list[Source]
     reader: ReaderSettings = field(default_factory=ReaderSettings)
+    digest: DigestSettings = field(default_factory=DigestSettings)
 
     def section(self, section_id: str) -> Section:
         return next(s for s in self.sections if s.id == section_id)
@@ -188,6 +218,12 @@ def load_config(path: str | Path) -> Config:
     if not sources:
         raise ValueError("config must define at least one source")
 
+    digest = DigestSettings(**(raw.get("digest") or {}))
+    if digest.enabled and digest.section not in section_ids:
+        raise ValueError(f"digest has unknown section {digest.section!r}")
+    if not 0 <= digest.weekday <= 6:
+        raise ValueError("digest weekday must be 0 (Monday) to 6 (Sunday)")
+
     return Config(
         settings=settings,
         edition=EditionSettings(**(raw.get("edition") or {})),
@@ -196,4 +232,5 @@ def load_config(path: str | Path) -> Config:
         sections=sections,
         sources=sources,
         reader=ReaderSettings(**(raw.get("reader") or {})),
+        digest=digest,
     )

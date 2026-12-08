@@ -41,6 +41,19 @@ what the result was. Avoid jargon; if a technical term is unavoidable, explain i
 from its title without inventing results.
 - Return every id you were given, exactly once."""
 
+BRIEF_PROMPT = """\
+You write one-line summaries of quantum computing papers and news (mostly on quantum \
+error correction) for a technically literate reader who is not a specialist.
+
+For each item you get its id, title, type and original text. Reply with only a JSON object, \
+no other text:
+{"items": [{"id": "<id>", "brief": "..."}]}
+
+- brief: one plain-English sentence, at most 30 words, saying what the work does or finds. \
+If a technical term is unavoidable, explain it in a few words.
+- Use only facts in the given text; don't invent results.
+- Return every id you were given, exactly once."""
+
 # Model ids that aren't plain text-chat models.
 _NOT_CHAT = re.compile(r"preview|exp|tts|image|audio|live|embed|vision|guard|learnlm|aqa|-vl", re.I)
 
@@ -218,6 +231,15 @@ class SummaryCache:
     def store(self, item: Item, date: str) -> None:
         self.data[item.id] = {"summary": item.summary, "why": item.why, "date": date}
 
+    def apply_brief(self, item: Item) -> bool:
+        brief = (self.data.get(item.id) or {}).get("brief")
+        if brief:
+            item.brief = brief
+        return bool(brief)
+
+    def store_brief(self, item: Item, date: str) -> None:
+        self.data.setdefault(item.id, {"date": date})["brief"] = item.brief
+
     def prune(self, keep_ids: set[str]) -> None:
         self.data = {k: v for k, v in self.data.items() if k in keep_ids}
 
@@ -273,4 +295,71 @@ def summarize(
                 cache.store(item, date)
                 done += 1
     log.info("summaries: %d/%d items summarised (%d requests)", done, len(items), requests_made)
+    return done
+
+
+_ABBREVIATIONS = {"dr", "mr", "mrs", "ms", "prof", "al", "e.g", "i.e", "vs", "fig", "eq", "no", "approx", "inc", "ltd", "st"}
+
+
+def first_sentence(text: str) -> str:
+    """The first sentence of a summary, used as a one-liner when an item already has one."""
+    text = " ".join((text or "").split())
+    for match in re.finditer(r"[.!?](?=\s+[A-Z(\"'])", text):
+        word = text[: match.start()].rsplit(" ", 1)[-1].lower()
+        if match.group() == "." and (word in _ABBREVIATIONS or len(word) == 1):
+            continue                                   # "Dr. Smith", "et al. Their", "J. Preskill"
+        return text[: match.end()]
+    return text
+
+
+def summarize_brief(
+    items: list[Item],
+    settings: SummarySettings,
+    cache: SummaryCache,
+    date: str,
+    providers: Providers | None = None,
+    max_requests: int | None = None,
+    timeout: int = 60,
+) -> int:
+    """Fill in item.brief (one sentence) where possible. Returns how many have one."""
+    pending = []
+    for item in items:
+        if item.brief or cache.apply_brief(item):
+            continue
+        if item.summary:                      # already summarised in full (e.g. an earlier pick)
+            item.brief = first_sentence(item.summary)
+            continue
+        pending.append(item)
+    done = len(items) - len(pending)
+    providers = providers or Providers(settings)
+    if not pending or not settings.enabled or not providers.available():
+        return done
+
+    cap = settings.brief_max_requests if max_requests is None else max_requests
+    size = max(settings.brief_batch_size, 1)
+    requests_made = 0
+    for start in range(0, len(pending), size):
+        if requests_made >= cap:
+            log.warning("summaries: one-liner request cap reached, %d items keep excerpts", len(pending) - start)
+            break
+        batch = pending[start : start + size]
+        requests_made += 1
+        payload = [{"id": str(n), "title": i.title, "type": i.kind, "text": i.text or i.excerpt}
+                   for n, i in enumerate(batch)]
+        try:
+            results = providers.chat_json(BRIEF_PROMPT, {"items": payload}, timeout).get("items", [])
+        except NoProviderAvailable as exc:
+            log.warning("summaries: giving up on one-liners, no provider left (%s)", exc)
+            break
+        except Exception as exc:
+            log.warning("summaries: one-liner request failed on every provider (%s)", exc)
+            continue
+        by_id = {str(r.get("id")): r for r in results if isinstance(r, dict) and r.get("brief")}
+        for n, item in enumerate(batch):
+            result = by_id.get(str(n))
+            if result:
+                item.brief = str(result["brief"]).strip()
+                cache.store_brief(item, date)
+                done += 1
+    log.info("summaries: %d/%d one-liners (%d requests)", done, len(items), requests_made)
     return done

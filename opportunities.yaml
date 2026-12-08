@@ -24,35 +24,44 @@ boards:
     url: https://qt.eu/jobs-quantum-technologies/
     href_contains: job
 
-# Quantum companies. Their job board is found automatically (Greenhouse, Lever, Ashby,
-# Workable, Recruitee, SmartRecruiters, Personio or Breezy) by trying each name in `slugs`.
-# Companies on other systems (e.g. Workday) can't be read; they're re-checked weekly.
+# Quantum companies and where their jobs are listed.
+#   board:    "platform:name" of the company's job board (checked December 2026). Platforms:
+#             greenhouse, lever, lever-eu, ashby, workable, recruitee, smartrecruiters, personio,
+#             breezy, teamtailor, pinpoint, hibob; or "page:URL|text-in-job-links" to read job
+#             links straight from the company's own careers page.
+#   careers:  the company's careers page. If the board stops answering, the run looks there
+#             for the board's new location (and warns in the log so this file can be updated).
+#   location: where the company is, for postings that don't say.
+#   slugs:    for a company without a board: names to try on every platform (rechecked weekly).
 # Only QEC roles and research / student / internship roles are kept.
+# Not tracked: Quantum Machines (its careers site blocks automated access) and Oxford Ionics
+# (now part of IonQ, whose board is tracked).
 companies:
-  - {name: Riverlane, slugs: [riverlane]}
-  - {name: PsiQuantum, slugs: [psiquantum]}
-  - {name: Quantinuum, slugs: [quantinuum]}
-  - {name: QuEra, slugs: [quera, queracomputing]}
-  - {name: Alice & Bob, slugs: [alice-bob, aliceandbob, alicebob]}
-  - {name: IonQ, slugs: [ionq]}
-  - {name: Xanadu, slugs: [xanadu, xanaduai]}
-  - {name: Atom Computing, slugs: [atomcomputing, atom-computing]}
-  - {name: Photonic, slugs: [photonic, photonicinc]}
-  - {name: Q-CTRL, slugs: [q-ctrl, qctrl]}
-  - {name: Pasqal, slugs: [pasqal]}
-  - {name: IQM, slugs: [iqm, iqmquantumcomputers]}
-  - {name: Nord Quantique, slugs: [nordquantique, nord-quantique]}
-  - {name: Oxford Ionics, slugs: [oxfordionics, oxford-ionics]}
-  - {name: Oxford Quantum Circuits, slugs: [oxfordquantumcircuits, oqc]}
-  - {name: Quantum Motion, slugs: [quantummotion, quantum-motion]}
-  - {name: Phasecraft, slugs: [phasecraft]}
-  - {name: Rigetti, slugs: [rigetti]}
-  - {name: Infleqtion, slugs: [infleqtion]}
-  - {name: Quantum Machines, slugs: [quantum-machines, quantummachines]}
-  - {name: Qblox, slugs: [qblox]}
-  - {name: QphoX, slugs: [qphox]}
-  - {name: planqc, slugs: [planqc]}
-  - {name: Zurich Instruments, slugs: [zurich-instruments, zhinst]}
+  - {name: Riverlane, board: "greenhouse:riverlane", careers: "https://www.riverlane.com/jobs"}
+  - {name: PsiQuantum, board: "greenhouse:psiquantum", careers: "https://www.psiquantum.com/careers"}
+  - {name: Quantinuum, board: "lever-eu:quantinuum", careers: "https://www.quantinuum.com/company/careers"}
+  - {name: QuEra, board: "greenhouse:queracomputinginc", careers: "https://www.quera.com/careers"}
+  - {name: Alice & Bob, board: "lever:alice-bob"}
+  - {name: IonQ, board: "greenhouse:ionq", careers: "https://ionq.com/careers"}
+  - {name: Xanadu, board: "hibob:xanadu", careers: "https://www.xanadu.ai/careers"}
+  - {name: Atom Computing, board: "lever:atomcomputing", careers: "https://atom-computing.com/careers/"}
+  - {name: Photonic, board: "pinpoint:careers.photonic.com", careers: "https://careers.photonic.com/"}
+  - {name: Q-CTRL, board: "lever:q-ctrl", careers: "https://q-ctrl.com/careers"}
+  - {name: Pasqal, board: "teamtailor:careers.pasqal.com", careers: "https://careers.pasqal.com/jobs"}
+  - {name: IQM, board: "teamtailor:iqm", careers: "https://iqm.tech/careers/"}
+  - {name: Nord Quantique, board: "page:https://www.nordquantique.com/careers/|/careers/",
+     careers: "https://www.nordquantique.com/careers/", location: "Sherbrooke, Canada"}
+  - {name: Oxford Quantum Circuits, board: "workable:oxford-quantum-circuits-8",
+     careers: "https://oqc.tech/company/careers-at-oqc/"}
+  - {name: Quantum Motion, board: "personio:quantummotion", careers: "https://quantummotion.com/careers/"}
+  - {name: Phasecraft, board: "workable:phasecraft", careers: "https://www.phasecraft.io/careers"}
+  - {name: Rigetti, board: "lever:rigetti", careers: "https://www.rigetti.com/careers"}
+  - {name: Infleqtion, board: "workable:coldquanta", careers: "https://infleqtion.com/careers/"}
+  - {name: Qblox, board: "recruitee:qblox", careers: "https://careers.qblox.com/"}
+  - {name: QphoX, board: "greenhouse:qphox", careers: "https://qphox.eu/careers"}
+  - {name: planqc, board: "personio:planqc-gmbh", careers: "https://planqc.eu/company/careers"}
+  - {name: Zurich Instruments, board: "page:https://www.zhinst.com/europe/en/company/careers/|/jobs/",
+     careers: "https://www.zhinst.com/europe/en/company/careers/", location: "Zurich, Switzerland"}
 
 # Recurring programs without a feed. Each is always listed on the tracker. Its page is
 # checked daily and flagged "page updated" when the application details change.

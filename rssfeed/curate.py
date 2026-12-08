@@ -31,6 +31,7 @@ class Edition:
     hidden_ids: list[str] = field(default_factory=list, repr=False)  # not stored; marked as seen
     opportunities: list[dict] = field(default_factory=list)  # new QEC opportunities (Opportunity dicts)
     opportunities_more: int = 0                              # further new ones, only on the tracker
+    digest: str = ""                                         # id of the weekly digest published with it
 
     def picked(self) -> list[Item]:
         return self.top + [i for items in self.sections.values() for i in items]
@@ -48,6 +49,7 @@ class Edition:
             "hidden": self.hidden,
             "opportunities": self.opportunities,
             "opportunities_more": self.opportunities_more,
+            **({"digest": self.digest} if self.digest else {}),
         }
 
     @classmethod
@@ -61,6 +63,7 @@ class Edition:
             hidden=d.get("hidden", 0),
             opportunities=d.get("opportunities", []),
             opportunities_more=d.get("opportunities_more", 0),
+            digest=d.get("digest", ""),
         )
 
 
@@ -109,11 +112,18 @@ def score(item: Item, config: Config, now: datetime) -> float:
 
 
 def _cap_per_source(items: list[Item], config: Config) -> tuple[list[Item], list[Item]]:
-    """Keep each source's N best items (arXiv lists hundreds a day); return (kept, dropped)."""
+    """Keep each source's N best items (arXiv lists hundreds a day); return (kept, dropped).
+
+    Items of a `show_all` section (quantum error correction) are always kept.
+    """
     limit = config.settings.max_items_per_source
+    show_all = {s.id for s in config.sections if s.show_all}
     taken: Counter = Counter()
     kept, dropped = [], []
     for item in items:
+        if item.section in show_all:
+            kept.append(item)
+            continue
         primary = item.sources[0]
         taken[primary] += 1
         (kept if taken[primary] <= limit else dropped).append(item)

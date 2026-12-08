@@ -4,6 +4,7 @@ state/seen.json        item id -> date it was first shown (so nothing repeats)
 state/summaries.json   cached summaries (so a same-day re-run is free)
 state/opportunities.json  the QEC opportunities tracker
 editions/DATE.json     the permanent record of each day's edition
+digests/ID.json        weekly digests (and catch-up digests for a date range)
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from .curate import Edition
+from .digest import Digest
 
 
 class Store:
@@ -20,6 +22,7 @@ class Store:
         self.root = Path(root)
         self.state_dir = self.root / "state"
         self.editions_dir = self.root / "editions"
+        self.digests_dir = self.root / "digests"
 
     # --- helpers ---
     def _read(self, path: Path, default):
@@ -65,3 +68,13 @@ class Store:
         """All editions, newest first."""
         paths = sorted(self.editions_dir.glob("*.json"), reverse=True)
         return [Edition.from_dict(json.loads(p.read_text(encoding="utf-8"))) for p in paths]
+
+    # --- digests ---
+    def save_digest(self, digest: Digest) -> None:
+        self._write(self.digests_dir / f"{digest.id}.json", digest.to_dict())
+
+    def load_digests(self) -> list[Digest]:
+        """All digests, newest first (by the last day they cover)."""
+        digests = [Digest.from_dict(json.loads(p.read_text(encoding="utf-8")))
+                   for p in self.digests_dir.glob("*.json")]
+        return sorted(digests, key=lambda d: (d.end, d.id), reverse=True)
