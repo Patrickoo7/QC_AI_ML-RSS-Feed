@@ -11,6 +11,7 @@ from rssfeed import summarize as summarize_mod
 from rssfeed.config import Keywords, load_config
 from rssfeed.curate import build_edition
 from rssfeed.fetch import FetchResult, parse_feed
+from rssfeed.models import Item
 from rssfeed.process import collect_items, normalize_link
 from rssfeed.summarize import SummaryCache, summarize
 
@@ -478,3 +479,176 @@ def test_arxiv_api_sources_are_fetched_one_at_a_time(config, monkeypatch):
     assert [r.source.name for r in results] == [s.name for s in sources]   # original order kept
     assert calls.index("API one") < calls.index("API two")
     assert waits == [fetch_mod.ARXIV_API_GAP]                    # a pause between the two API requests
+
+
+# --- every QEC item, with one-line summaries ---
+
+def qec_items(n, source="arXiv quant-ph"):
+    from rssfeed.models import Item
+    return [Item(id=f"https://arxiv.org/abs/2612.0{k:04d}", title=f"Surface code decoder number {k}",
+                 link=f"https://arxiv.org/abs/2612.0{k:04d}", kind="paper", topic="quantum",
+                 published=NOW - timedelta(hours=k), excerpt=f"We study logical qubit {k} under noise. More detail.",
+                 text=f"We study logical qubit {k} under noise.", sources=[source]) for k in range(n)]
+
+
+def test_qec_section_lists_every_item(config):
+    from rssfeed.render import render_edition, render_feed_html
+    qec = config.section("qec")
+    qec.show_all, qec.more_title = True, "More QEC papers today"
+    config.settings.max_items_per_source = 2           # would normally hide most of them
+    edition = build_edition(qec_items(6), set(), config, NOW)
+    listed = edition.more["qec"]
+    assert edition.hidden == 0 and len(edition.picked()) + len(listed) == 6
+
+    listed[0].brief = "A faster decoder for the surface code."
+    html = render_edition(edition, config)
+    assert f"More QEC papers today ({len(listed)})" in html
+    assert html.count('class="story row"') == len(listed)
+    assert 'data-summary="A faster decoder for the surface code."' in html
+    assert "Everything else" not in html                      # QEC items aren't repeated down there
+    feed = render_feed_html(edition, config)
+    assert "More QEC papers today" in feed and "A faster decoder for the surface code." in feed
+
+
+def test_summarize_brief(config, monkeypatch):
+    from rssfeed.summarize import summarize_brief
+    monkeypatch.setenv("FIRST_KEY", "k1")
+    api = FakeAPI(monkeypatch, first=lambda batch: reply([{"id": b["id"], "brief": f"brief: {b['title']}"} for b in batch]))
+    items = qec_items(3)
+    items[0].summary = "Researchers built a decoder. It runs in real time."     # already summarised in full
+    cache = SummaryCache()
+    assert summarize_brief(items, config.summaries, cache, "2026-10-28") == 3
+    assert items[0].brief == "Researchers built a decoder."                    # no request needed for it
+    assert items[1].brief == f"brief: {items[1].title}" and len(api.calls) == 1
+    fresh = qec_items(3)[1:]
+    assert summarize_brief(fresh, config.summaries, cache, "2026-10-28") == 2  # from the cache
+    assert len(api.calls) == 1 and fresh[0].brief == items[1].brief
+    assert summarize_brief(qec_items(5)[3:], config.summaries, cache, "2026-10-28", max_requests=0) == 0
+
+
+# --- weekly QEC digest ---
+
+ARXIV_ATOM = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry><id>http://arxiv.org/abs/2610.01234v1</id><published>2026-10-26T10:00:00Z</published>
+    <title>Below-threshold surface code memory on a superconducting processor</title>
+    <summary>We demonstrate a logical qubit whose error rate decreases as the code distance grows.</summary>
+    <link href="http://arxiv.org/abs/2610.01234v1" rel="alternate" type="text/html"/></entry>
+  <entry><id>http://arxiv.org/abs/2610.05555v2</id><published>2026-10-27T10:00:00Z</published>
+    <title>Bivariate bicycle LDPC codes with fast decoders</title>
+    <summary>Quantum error correction with qLDPC codes: a logical qubit memory with a fast decoder.</summary>
+    <link href="http://arxiv.org/abs/2610.05555v2" rel="alternate" type="text/html"/></entry>
+  <entry><id>http://arxiv.org/abs/2610.07777v1</id><published>2026-10-27T11:00:00Z</published>
+    <title>Device-independent quantum key distribution with error correction</title>
+    <summary>Error correction and privacy amplification for QKD; no logical qubit here, just error correction.</summary>
+    <link href="http://arxiv.org/abs/2610.07777v1" rel="alternate" type="text/html"/></entry>
+  <entry><id>http://arxiv.org/abs/2610.08888v1</id><published>2026-10-27T12:00:00Z</published>
+    <title>Already covered last week</title>
+    <summary>Quantum error correction with a logical qubit.</summary>
+    <link href="http://arxiv.org/abs/2610.08888v1" rel="alternate" type="text/html"/></entry>
+</feed>"""
+
+
+def digest_config(config):
+    from rssfeed.config import DigestSettings
+    config.digest = DigestSettings(
+        enabled=True, section="qec", arxiv_query="cat:quant-ph", other_theme="Other QEC work",
+        themes=[{"name": "Decoders", "keywords": ["decoder"]}, {"name": "Codes", "keywords": ["surface code", "LDPC"]}])
+    return config
+
+
+class FakeProviders:
+    """Answers the one-liner and overview prompts."""
+
+    def __init__(self):
+        self.prompts = []
+
+    def available(self):
+        return True
+
+    def chat_json(self, system, user, timeout=60):
+        self.prompts.append(system)
+        if "overview" in system:
+            return {"overview": "A busy week for decoders."}
+        return {"items": [{"id": i["id"], "brief": f"brief: {i['title']}"} for i in user["items"]]}
+
+
+def test_build_digest(config, items):
+    from datetime import date
+    from rssfeed import digest as digest_mod
+    config = digest_config(config)
+    edition = build_edition(items, set(), config, NOW)                    # holds the surface-code paper
+    qec_pick = next(i for i in edition.picked() if i.section == "qec")
+    qec_pick.summary = "Google ran a surface code memory below threshold. Errors fell with distance."
+    old = digest_mod.Digest(id="2026-W43", start="2026-10-19", end="2026-10-25", generated=NOW,
+                            groups=[("Other QEC work", [Item(id="https://arxiv.org/abs/2610.08888", title="x", link="x",
+                                                             kind="paper", topic="quantum", published=NOW)])])
+    providers = FakeProviders()
+    built = digest_mod.build_digest(
+        config, "2026-W44", date(2026, 10, 26), date(2026, 11, 1), [edition], [old], providers, SummaryCache(),
+        "2026-11-01", NOW, fetch=lambda *a: parse_feed(ARXIV_ATOM.encode()))
+
+    titles = {name: [i.title for i in items] for name, items in built.groups}
+    assert titles == {"Decoders": ["Bivariate bicycle LDPC codes with fast decoders"],
+                      "Codes": ["Below-threshold surface code memory on a superconducting processor"]}
+    # The edition's copy wins over the arXiv duplicate, and keeps its first sentence as the one-liner.
+    surface = titles["Codes"] and built.groups[1][1][0]
+    assert surface.brief == "Google ran a surface code memory below threshold."
+    assert built.groups[0][1][0].brief == "brief: Bivariate bicycle LDPC codes with fast decoders"
+    assert built.groups[0][1][0].link == "https://arxiv.org/abs/2610.05555"   # canonical link, no version
+    assert built.overview == "A busy week for decoders."
+    assert not qec_pick.brief                                               # the edition itself isn't changed
+    assert digest_mod.Digest.from_dict(json.loads(json.dumps(built.to_dict()))).items[0].title == built.items[0].title
+
+
+def test_digest_range_and_week():
+    from datetime import date
+    from rssfeed import digest as digest_mod
+    assert digest_mod.parse_range("2026-11-06..2026-11-19") == (date(2026, 11, 6), date(2026, 11, 19))
+    for bad in ["2026-11-19..2026-11-06", "6 Nov to 19 Nov", "2026-01-01..2026-12-31"]:
+        with pytest.raises(ValueError):
+            digest_mod.parse_range(bad)
+    assert digest_mod.week_id(date(2026, 11, 1)) == "2026-W44"
+
+
+def test_sunday_run_publishes_the_weekly_digest(tmp_path, monkeypatch):
+    from rssfeed import digest as digest_mod
+    monkeypatch.setattr(cli, "fetch_all", fake_fetch)
+    monkeypatch.setattr(digest_mod, "fetch_arxiv", lambda *a: parse_feed(ARXIV_ATOM.encode()))
+    cfg_text = CONFIG.read_text() + """
+digest:
+  enabled: true
+  section: qec
+  arxiv_query: "cat:quant-ph"
+  themes: [{name: Decoders, keywords: [decoder]}]
+  other_theme: Other QEC work
+"""
+    cfg = tmp_path / "feeds.yaml"
+    cfg.write_text(cfg_text)
+    base = ["--config", str(cfg), "--root", str(tmp_path), "--out", str(tmp_path / "public"),
+            "--opportunities", str(FIXTURES / "none.yaml"), "--no-ai"]
+
+    assert cli.main(base, now=NOW) == 0                                     # Wednesday: no digest
+    assert not list((tmp_path / "digests").glob("*.json")) if (tmp_path / "digests").exists() else True
+    assert "first digest comes out on Sunday" in (tmp_path / "public" / "qec-weekly.html").read_text()
+
+    sunday = datetime(2026, 11, 1, 0, 30, tzinfo=timezone.utc)
+    assert cli.main(base, now=sunday) == 0
+    saved = json.loads((tmp_path / "digests" / "2026-W44.json").read_text())
+    names = [g["name"] for g in saved["groups"]]
+    assert names == ["Decoders", "Other QEC work"]
+    assert json.loads((tmp_path / "editions" / "2026-11-01.json").read_text())["digest"] == "2026-W44"
+    out = tmp_path / "public"
+    assert 'class="digest-card"' in (out / "index.html").read_text()
+    page = (out / "digest" / "2026-W44.html").read_text()
+    assert "QEC weekly: 26 October – 1 November 2026" in page and 'class="story row"' in page
+    assert "Play this digest" in page
+    assert [t.text for t in ET.parse(out / "qec-weekly.xml").getroot().findall("./channel/item/title")] == [
+        "QEC weekly: 26 October – 1 November 2026"]
+    assert "digest/2026-W44.html" in (out / "archive.html").read_text()
+
+    # Catch-up for a past range; the weekly digest isn't rebuilt on a same-day re-run.
+    assert cli.main(base + ["--qec-digest-range", "2026-10-12..2026-10-25"], now=sunday) == 0
+    catch_up = json.loads((tmp_path / "digests" / "2026-10-12_2026-10-25.json").read_text())
+    assert catch_up["groups"] == []                       # everything in range was already in 2026-W44
+    assert cli.main(base + ["--qec-digest-range", "nonsense"], now=sunday) == 0   # a bad range doesn't break the run

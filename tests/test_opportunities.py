@@ -151,7 +151,7 @@ BOARD_LINKS = [{"title": "PhD position in quantum error correction at ETH Zurich
 
 
 def patch_sources(monkeypatch, jobs=DAY1_JOBS, board_ok=True, fingerprint="A"):
-    def fetch_company(name, slugs, known, settings):
+    def fetch_company(name, slugs, known, settings, **kw):
         if name == "DownCorp":
             raise LookupError("no job board found")
         return [dict(j) for j in jobs], "greenhouse:qecorp"
@@ -425,7 +425,7 @@ def test_prune_and_refresh(monkeypatch, config, opp_cfg):
 def test_missing_board_rechecked_weekly(monkeypatch, config, opp_cfg):
     searched = []
 
-    def fetch_company(name, slugs, known, settings):
+    def fetch_company(name, slugs, known, settings, **kw):
         searched.append(name)
         raise LookupError("no job board found")
 
@@ -485,7 +485,7 @@ def test_board_kept_and_postings_kept_when_board_is_down(monkeypatch, config, op
     qecorp_jobs = {k for k, o in tracker.items.items() if o.source == "QECorp"}
     assert qecorp_jobs and tracker.boards["QECorp"] == "greenhouse:qecorp"
 
-    def down(name, slugs, known, settings):
+    def down(name, slugs, known, settings, **kw):
         raise jobboards.BoardUnavailable(f"{known} temporarily unavailable (503)")
 
     monkeypatch.setattr(opps, "fetch_company", down)
@@ -524,3 +524,109 @@ def test_new_platform_adapters(monkeypatch, config):
     assert (p["title"], p["link"], p["location"], p["text"]) == (
         "QEC Research Intern", "https://acme.jobs.personio.de/job/42", "Munich", "Decoders.")
     assert jobboards._breezy("acme", s)[0]["remote"] is True
+
+
+TEAMTAILOR_RSS = b"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:tt="https://teamtailor.com/locations"><channel><title>IQM</title>
+  <item><title>Quantum Error Correction Experiment Engineer</title>
+    <description>&lt;p&gt;Run &lt;b&gt;surface code&lt;/b&gt; experiments.&lt;/p&gt;</description>
+    <link>https://iqm.teamtailor.com/jobs/6692198-qec</link><remoteStatus>none</remoteStatus>
+    <tt:locations><tt:location><tt:city>Espoo</tt:city><tt:country>Finland</tt:country></tt:location></tt:locations>
+  </item></channel></rss>"""
+
+
+def test_more_platform_adapters(monkeypatch, config):
+    class Resp:
+        def __init__(self, data=None, content=b"", text="", url=""):
+            self.data, self.content, self.text, self.url = data, content, text, url
+
+        def json(self):
+            return self.data
+
+    calls = []
+
+    def fake_get(url, settings, headers=None, **kw):
+        calls.append((url, headers or {}))
+        if "teamtailor" in url or "careers.pasqal.com" in url:
+            return Resp(content=TEAMTAILOR_RSS)
+        if url.endswith("/postings.json"):
+            return Resp({"data": [{"title": "Quantum Error Correction Scientist", "url": "https://careers.photonic.com/en/postings/1",
+                                   "description": "<p>Design QEC codes.</p>", "compensation_visible": True,
+                                   "compensation": "CA$120,000 / year", "deadline_at": "2027-01-15T23:59:00Z",
+                                   "location": {"name": "Vancouver, Canada (Onsite)"}, "workplace_type": "onsite"}]})
+        if "hibob" in url:
+            return Resp({"jobAdDetails": [{"id": "ce50", "title": "Quantum Error Correction Researcher", "site": "Toronto",
+                                           "country": "Canada", "workspaceTypeId": "remote",
+                                           "description": "<p>Decoders for photonic QEC.</p>"}]})
+        if "api.eu.lever.co" in url:
+            return Resp([{"text": "QEC Theorist", "hostedUrl": "https://jobs.eu.lever.co/quantinuum/1",
+                          "categories": {"location": "Cambridge, UK"}, "descriptionPlain": "Codes."}])
+        if "nordquantique" in url:
+            return Resp(text='<a href="/careers/">Careers home page link</a>'
+                             '<a href="/careers/quantum-characterization-physicist/">Quantum Characterization Physicist</a>')
+        raise AssertionError(url)
+
+    monkeypatch.setattr(jobboards, "_get", fake_get)
+    s = config.settings
+    tt = jobboards._teamtailor("iqm", s)[0]
+    assert (tt["title"], tt["location"], tt["remote"], tt["text"]) == (
+        "Quantum Error Correction Experiment Engineer", "Espoo, Finland", False, "Run surface code experiments.")
+    assert calls[-1][0] == "https://iqm.teamtailor.com/jobs.rss"
+    jobboards._teamtailor("careers.pasqal.com", s)                       # a career site on the company's domain
+    assert calls[-1][0] == "https://careers.pasqal.com/jobs.rss"
+
+    pin = jobboards._pinpoint("careers.photonic.com", s)[0]
+    assert "CA$120,000" in pin["text"] and "Application deadline: 15 January 2027" in pin["text"]
+    assert pin["location"] == "Vancouver, Canada (Onsite)"
+
+    bob = jobboards._hibob("xanadu", s)[0]
+    assert calls[-1] == ("https://xanadu.careers.hibob.com/api/job-ad", {"companyidentifier": "xanadu"})
+    assert (bob["link"], bob["location"], bob["remote"]) == ("https://xanadu.careers.hibob.com/jobs/ce50",
+                                                             "Toronto, Canada", True)
+    assert jobboards._lever_eu("quantinuum", s)[0]["link"] == "https://jobs.eu.lever.co/quantinuum/1"
+
+    page = jobboards._page("https://www.nordquantique.com/careers/|/careers/", s)
+    assert [j["title"] for j in page] == ["Quantum Characterization Physicist"]     # not the page itself
+
+
+def test_detect_boards_from_careers_pages():
+    d = jobboards.detect_boards
+    assert d('<script src="https://boards.eu.greenhouse.io/embed/job_board/js?for=riverlane"></script>') == [
+        "greenhouse:riverlane"]
+    assert d('fetch("https://boards-api.greenhouse.io/v1/boards/queracomputinginc/jobs?content=true")') == [
+        "greenhouse:queracomputinginc"]
+    assert d('<a href="https://jobs.eu.lever.co/quantinuum">Jobs</a>') == ["lever-eu:quantinuum"]
+    assert d('<a href="https://apply.workable.com/oxford-quantum-circuits-8/?lng=en">Vacancies</a>') == [
+        "workable:oxford-quantum-circuits-8"]
+    assert d('<a href="https://planqc-gmbh.jobs.personio.de/">Open roles</a>') == ["personio:planqc-gmbh"]
+    assert d('<a href="https://xanadu.careers.hibob.com/">Jobs</a>') == ["hibob:xanadu"]
+    assert d('<script src="https://assets-aws.teamtailor-cdn.com/a.js"></script>', "https://careers.pasqal.com/jobs") == [
+        "teamtailor:careers.pasqal.com"]
+    assert d("no hiring platform here") == []
+
+
+def test_configured_board_and_moved_board(monkeypatch, config):
+    answers = {"workable:phasecraft": [], "greenhouse:oldname": http_error(404),
+               "lever:newname": [{"title": "QEC Intern", "link": "https://l/1", "text": ""}]}
+
+    def fake(platform):
+        def adapter(slug, settings):
+            result = answers.get(f"{platform}:{slug}", http_error(404))
+            if isinstance(result, Exception):
+                raise result
+            return result
+        return adapter
+
+    monkeypatch.setattr(jobboards, "ADAPTERS", {p: fake(p) for p in jobboards.PLATFORMS})
+    # A configured board that lists nothing is a valid answer: the company isn't hiring.
+    assert jobboards.fetch_company("Phasecraft", [], None, config.settings, configured="workable:phasecraft") == (
+        [], "workable:phasecraft")
+
+    # The configured board is gone: the careers page shows where the jobs are now.
+    class Page:
+        text, url = '<a href="https://jobs.lever.co/newname">Jobs</a>', "https://acme.example/careers"
+
+    monkeypatch.setattr(jobboards, "_get", lambda url, settings, **kw: Page())
+    jobs, board = jobboards.fetch_company("Acme", [], "greenhouse:oldname", config.settings,
+                                          configured="greenhouse:oldname", careers="https://acme.example/careers")
+    assert board == "lever:newname" and len(jobs) == 1

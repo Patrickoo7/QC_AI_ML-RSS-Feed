@@ -12,8 +12,10 @@ from pathlib import Path
 
 from .config import Config
 from .curate import Edition
+from .digest import Digest
 from .fetch import FetchResult
 from .models import Item
+from .process import truncate
 from .render_opps import build_opps_rss, render_edition_section, render_feed_section, render_for_me, render_tracker
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
@@ -31,6 +33,19 @@ def pretty_date(day: str) -> str:
 
 def short_date(d: date | datetime) -> str:
     return f"{d.day} {d:%b}"  # strftime's %-d isn't portable to Windows
+
+
+def pretty_range(start: str, end: str) -> str:
+    a, b = date.fromisoformat(start), date.fromisoformat(end)
+    if (a.year, a.month) == (b.year, b.month):
+        return f"{a.day}–{b.day} {b:%B %Y}"
+    if a.year == b.year:
+        return f"{a.day} {a:%B} – {b.day} {b:%B %Y}"
+    return f"{a.day} {a:%B %Y} – {b.day} {b:%B %Y}"
+
+
+def digest_heading(d: Digest) -> str:
+    return f"{d.title}: {pretty_range(d.start, d.end)}"
 
 
 def _links(item: Item) -> str:
@@ -66,21 +81,58 @@ def render_card(item: Item, config: Config, show_section: bool = False) -> str:
     )
 
 
+def render_row(item: Item, config: Config) -> str:
+    """A compact story: title, one-line summary, links, and the read/listen buttons."""
+    if item.brief:
+        line = f'<p class="brief">{escape(item.brief)}</p>'
+    elif item.excerpt:
+        line = f'<p class="brief original">{escape(truncate(item.excerpt, 220))}</p>'
+    else:
+        line = ""
+    data = {"url": item.link, "title": item.title, "summary": item.brief, "excerpt": item.excerpt,
+            "source": ", ".join(item.sources)}
+    attrs = " ".join(f'data-{k}="{escape(v)}"' for k, v in data.items() if v)
+    return (
+        f'<article class="story row" {attrs}>'
+        f'<h4><a href="{escape(item.link)}" target="_blank" rel="noopener">{escape(item.title)}</a></h4>{line}'
+        f'<div class="meta"><span>{KIND_LABELS.get(item.kind, item.kind)} · {escape(", ".join(item.sources))}</span>'
+        f'<span>{short_date(item.published)}</span><span class="links">{_links(item)}'
+        '<button class="btn small" data-act="read" aria-label="Read here">📖</button>'
+        '<button class="btn small" data-act="listen" aria-label="Listen">🔊</button></span></div></article>'
+    )
+
+
+def listed(edition: Edition, section) -> list[Item]:
+    """Items of a show_all section beyond its picks (shown as compact rows, not under "Everything else")."""
+    return edition.more.get(section.id, []) if section.show_all else []
+
+
 def render_edition(edition: Edition, config: Config, prev_day: str | None = None, next_day: str | None = None,
-                   archive_prefix: str = "archive/", targets: frozenset[str] = frozenset(), root: str = "") -> str:
+                   archive_prefix: str = "archive/", targets: frozenset[str] = frozenset(), root: str = "",
+                   digest: Digest | None = None) -> str:
     parts = []
     toc = []
+    if digest:
+        parts.append(
+            f'<a class="digest-card" href="{root}digest/{escape(digest.id)}.html"><strong>🗓️ {escape(digest.title)} is out</strong>'
+            f'<span>{len(digest.items)} QEC papers and news items from {escape(pretty_range(digest.start, digest.end))}, '
+            "grouped by theme, each with a one-line summary →</span></a>")
     opps = render_edition_section(edition, date.fromisoformat(edition.date), set(targets), root)
     if edition.top:
         toc.append('<a href="#top">Top picks</a>')
         cards = "".join(render_card(i, config, show_section=True) for i in edition.top)
         parts.append(f'<section id="top"><h2>Top {len(edition.top)} today</h2>{cards}</section>')
     for section in config.sections:
-        items = edition.sections.get(section.id)
-        if not items:
+        items = edition.sections.get(section.id) or []
+        rows = listed(edition, section)
+        if not items and not rows:
             continue
         toc.append(f'<a href="#{escape(section.id)}">{escape(section.title)}</a>')
         cards = "".join(render_card(i, config) for i in items)
+        if rows:
+            heading = section.more_title or f"More in {section.title}"
+            cards += (f'<div class="listed"><h3>{escape(heading)} ({len(rows)})</h3>'
+                      + "".join(render_row(i, config) for i in rows) + "</div>")
         blurb = f'<p class="blurb">{escape(section.blurb)}</p>' if section.blurb else ""
         parts.append(f'<section id="{escape(section.id)}"><h2>{escape(section.title)}</h2>{blurb}{cards}</section>')
         if section.id == "qec" and opps:
@@ -92,12 +144,13 @@ def render_edition(edition: Edition, config: Config, prev_day: str | None = None
         parts.insert(1 if edition.top else 0, opps)
 
     more_count = sum(len(v) for v in edition.more.values())
-    if more_count:
-        toc.append(f'<a href="#more">Everything else ({more_count})</a>')
+    rest_count = sum(len(edition.more.get(sec.id, [])) for sec in config.sections if not sec.show_all)
+    if rest_count:
+        toc.append(f'<a href="#more">Everything else ({rest_count})</a>')
         groups = []
         for section in config.sections:
             items = edition.more.get(section.id)
-            if not items:
+            if not items or section.show_all:
                 continue
             rows = "".join(
                 f'<li><a href="{escape(i.link)}" target="_blank" rel="noopener">{escape(i.title)}</a>'
@@ -130,17 +183,82 @@ def render_edition(edition: Edition, config: Config, prev_day: str | None = None
     return head + nav + "".join(parts)
 
 
-def render_archive(editions: list[Edition]) -> str:
+def render_archive(editions: list[Edition], digests=()) -> str:
     rows = "".join(
         f'<li><a href="archive/{e.date}.html">{pretty_date(e.date)}</a>'
         f'<span class="src">{len(e.picked())} picks · {sum(len(v) for v in e.more.values())} more</span></li>'
         for e in editions
     )
-    return f'<div class="edition-head"><p class="date">Archive</p></div><ul class="archive">{rows}</ul>' if rows \
+    weekly = ""
+    if digests:
+        weekly = "<h2>QEC digests</h2><ul class=\"archive\">" + "".join(
+            f'<li><a href="digest/{escape(d.id)}.html">{escape(digest_heading(d))}</a>'
+            f'<span class="src">{len(d.items)} items</span></li>' for d in digests) + "</ul><h2>Daily editions</h2>"
+    return f'<div class="edition-head"><p class="date">Archive</p></div>{weekly}<ul class="archive">{rows}</ul>' if rows \
         else '<p class="empty">No editions yet.</p>'
 
 
-def player_config(config: Config, edition: Edition | None = None, latest: bool = False) -> str:
+def render_digest(d: Digest, config: Config) -> str:
+    toc, parts = [], []
+    for n, (name, items) in enumerate(d.groups, 1):
+        toc.append(f'<a href="#theme-{n}">{escape(name)} ({len(items)})</a>')
+        rows = "".join(render_row(i, config) for i in items)
+        parts.append(f'<section id="theme-{n}"><h2>{escape(name)}</h2>{rows}</section>')
+    head = (f'<div class="edition-head"><p class="date">{escape(digest_heading(d))}</p>'
+            f'<p class="stats">{len(d.items)} quantum error correction papers and news items, grouped by theme</p></div>')
+    overview = (f'<div class="overview"><p class="label-line">This week in brief</p><p>{escape(d.overview)}</p></div>'
+                if d.overview else "")
+    nav = f'<nav class="toc">{" ".join(toc)}</nav>' if toc else ""
+    return head + overview + nav + ("".join(parts) or '<p class="empty">No QEC items in this period.</p>')
+
+
+def render_digest_index(digests: list, config: Config) -> str:
+    """qec-weekly.html: the latest digest in full, then the earlier ones."""
+    if not digests:
+        day = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][config.digest.weekday]
+        return ('<div class="edition-head"><p class="date">' + escape(config.digest.title) + '</p></div>'
+                f'<p class="empty">The first digest comes out on {day}.</p>')
+    earlier = "".join(
+        f'<li><a href="digest/{escape(d.id)}.html">{escape(digest_heading(d))}</a>'
+        f'<span class="src">{len(d.items)} items</span></li>' for d in digests[1:])
+    more = f'<section id="earlier"><h2>Earlier digests</h2><ul class="archive">{earlier}</ul></section>' if earlier else ""
+    return render_digest(digests[0], config) + more
+
+
+def render_digest_feed_html(d: Digest, config: Config) -> str:
+    out = [f"<p>{escape(d.overview)}</p>"] if d.overview else []
+    for name, items in d.groups:
+        rows = "".join(f'<li><a href="{escape(i.link)}">{escape(i.title)}</a>'
+                       + (f" — {escape(i.brief)}" if i.brief else "") + "</li>" for i in items)
+        out.append(f"<h3>{escape(name)}</h3><ul>{rows}</ul>")
+    return "".join(out) or "<p>No QEC items in this period.</p>"
+
+
+def build_digest_rss(digests: list, config: Config, now: datetime) -> bytes:
+    s = config.settings
+    self_url = s.site_url + "qec-weekly.xml"
+    rss = ET.Element("rss", version="2.0")
+    channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "title").text = f"{s.title} — {config.digest.title}"
+    ET.SubElement(channel, "link").text = s.site_url + "qec-weekly.html"
+    ET.SubElement(channel, "description").text = "Every quantum error correction paper and news item of the week, grouped by theme."
+    ET.SubElement(channel, "language").text = "en"
+    ET.SubElement(channel, "lastBuildDate").text = format_datetime(now)
+    ET.SubElement(channel, f"{{{ATOM_NS}}}link", href=self_url, rel="self", type="application/rss+xml")
+    for d in digests[: config.digest.feed_digests]:
+        url = f"{s.site_url}digest/{d.id}.html"
+        el = ET.SubElement(channel, "item")
+        ET.SubElement(el, "title").text = digest_heading(d)
+        ET.SubElement(el, "link").text = url
+        ET.SubElement(el, "guid", isPermaLink="true").text = url
+        ET.SubElement(el, "pubDate").text = format_datetime(d.generated)
+        ET.SubElement(el, "description").text = render_digest_feed_html(d, config)
+    ET.indent(rss)
+    return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
+
+
+def player_config(config: Config, edition: Edition | None = None, latest: bool = False,
+                  label: str = "", intro: str = "") -> str:
     """JSON for the page's reader/listen script (static/player.js).
 
     On the front page (`latest`), the script also warns when the newest edition is older
@@ -151,6 +269,10 @@ def player_config(config: Config, edition: Edition | None = None, latest: bool =
     if edition:
         data["edition"] = {"date": pretty_date(edition.date), "iso": edition.date,
                            "opportunities": len(edition.opportunities)}
+    if label:
+        data["label"] = label            # the player bar's button text, e.g. "Play this digest"
+    if intro:
+        data["intro"] = intro            # read before the stories when there's no edition
     if latest:
         data["freshness"] = {"timezone": s.timezone, "ready_by": s.ready_by,
                              "runs_url": f"{s.repo_url.rstrip('/')}/actions/workflows/daily.yml" if s.repo_url else ""}
@@ -186,14 +308,22 @@ def render_feed_html(edition: Edition, config: Config) -> str:
     out = []
     if edition.top:
         out.append(f"<h2>Top {len(edition.top)} today</h2><ul>{''.join(entry(i) for i in edition.top)}</ul>")
+    def row(i: Item) -> str:
+        line = f" — {escape(i.brief)}" if i.brief else ""
+        return f'<li><a href="{escape(i.link)}">{escape(i.title)}</a>{line}</li>'
+
     for section in config.sections:
-        items = edition.sections.get(section.id)
+        items = edition.sections.get(section.id) or []
+        rows = listed(edition, section)
         if items:
             out.append(f"<h2>{escape(section.title)}</h2><ul>{''.join(entry(i) for i in items)}</ul>")
+        if rows:
+            heading = section.more_title or f"More in {section.title}"
+            out.append(f"<h3>{escape(heading)}</h3><ul>{''.join(row(i) for i in rows)}</ul>")
     opps = render_feed_section(edition, config.settings.site_url)
     if opps:
         out.append(opps)
-    more = sum(len(v) for v in edition.more.values())
+    more = sum(len(edition.more.get(sec.id, [])) for sec in config.sections if not sec.show_all)
     if more:
         url = f"{config.settings.site_url}archive/{edition.date}.html#more"
         out.append(f'<p><a href="{escape(url)}">+ {more} more new items on the web page</a></p>')
@@ -239,7 +369,7 @@ def build_opml(config: Config) -> bytes:
 
 
 def write_site(editions: list[Edition], config: Config, results: list[FetchResult], out_dir: str | Path,
-               now: datetime, tracker=None, opp_cfg=None, opp_statuses=()) -> None:
+               now: datetime, tracker=None, opp_cfg=None, opp_statuses=(), digests=()) -> None:
     """Render the whole site from the editions (newest first)."""
     out = Path(out_dir)
     (out / "archive").mkdir(parents=True, exist_ok=True)
@@ -252,11 +382,14 @@ def write_site(editions: list[Edition], config: Config, results: list[FetchResul
     footer = f"Built {short_date(local)} {local:%Y, %H:%M} {local:%Z} · {status}"
     targets = frozenset(opp_cfg.target_countries) if opp_cfg else frozenset()
 
+    digests = list(digests)
+    by_id = {d.id: d for d in digests}
     days = [e.date for e in editions]
     for n, edition in enumerate(editions):
         prev_day = days[n + 1] if n + 1 < len(days) else None
         next_day = days[n - 1] if n > 0 else None
-        html = render_edition(edition, config, prev_day, next_day, archive_prefix="", targets=targets, root="../")
+        html = render_edition(edition, config, prev_day, next_day, archive_prefix="", targets=targets, root="../",
+                              digest=by_id.get(edition.digest))
         (out / "archive" / f"{edition.date}.html").write_text(
             page(config, html, "../", pretty_date(edition.date), script_config=player_config(config, edition)),
             encoding="utf-8")
@@ -264,7 +397,8 @@ def write_site(editions: list[Edition], config: Config, results: list[FetchResul
     if editions:
         latest = editions[0]
         prev_day = days[1] if len(days) > 1 else None
-        index = render_edition(latest, config, prev_day, None, archive_prefix="archive/", targets=targets)
+        index = render_edition(latest, config, prev_day, None, archive_prefix="archive/", targets=targets,
+                               digest=by_id.get(latest.digest))
     else:
         index = '<p class="empty">The first edition hasn\'t been built yet.</p>'
     (out / "index.html").write_text(
@@ -272,7 +406,23 @@ def write_site(editions: list[Edition], config: Config, results: list[FetchResul
              script_config=player_config(config, editions[0] if editions else None, latest=True)),
         encoding="utf-8")
     shutil.copytree(STATIC, out / "static", dirs_exist_ok=True)
-    (out / "archive.html").write_text(page(config, render_archive(editions), "", "Archive", footer), encoding="utf-8")
+    (out / "archive.html").write_text(page(config, render_archive(editions, digests), "", "Archive", footer),
+                                      encoding="utf-8")
+
+    # QEC digests: one page each, an index with the latest in full, and their own feed.
+    (out / "digest").mkdir(exist_ok=True)
+    for d in digests:
+        config_js = player_config(config, label="Play this digest",
+                                  intro=f"{d.title} for {pretty_range(d.start, d.end)}.")
+        (out / "digest" / f"{d.id}.html").write_text(
+            page(config, render_digest(d, config), "../", digest_heading(d), script_config=config_js), encoding="utf-8")
+    latest_js = (player_config(config, label="Play this digest",
+                               intro=f"{digests[0].title} for {pretty_range(digests[0].start, digests[0].end)}.")
+                 if digests else "")
+    (out / "qec-weekly.html").write_text(
+        page(config, render_digest_index(digests, config), "", config.digest.title, footer, script_config=latest_js),
+        encoding="utf-8")
+    (out / "qec-weekly.xml").write_bytes(build_digest_rss(digests, config, now))
 
     today = now.astimezone(config.settings.tz).date()
     (out / "opportunities.html").write_text(

@@ -53,7 +53,8 @@ TYPE_KEYWORDS = [
 # Roles worth keeping from company job boards even without QEC keywords.
 ROLE_KEYWORDS = Keywords(["intern", "internship", "PhD", "student", "research scientist", "scientist", "theorist",
                           "theory", "decoder", "decoding", "quantum software", "quantum algorithm", "algorithms",
-                          "researcher", "fellow", "fault tolerance", "fault-tolerant"])
+                          "researcher", "fellow", "fault tolerance", "fault-tolerant", "physicist", "postdoc",
+                          "postdoctoral"])
 
 # Titles that are never research roles, whatever else they mention.
 NON_RESEARCH = Keywords(["marketing", "sales", "finance", "financial", "accounting", "accountant", "procurement",
@@ -349,17 +350,21 @@ def collect(config: Config, opp: OpportunityConfig, known_boards: dict[str, str]
     qec = config.section("qec")
 
     def company(c: dict):
-        status = SourceStatus(c["name"], "company", "")
+        status = SourceStatus(c["name"], "company", c.get("careers", ""))
+        configured = c.get("board", "")
         known = known_boards.get(c["name"])
         if known and known.startswith("none:"):
             # No board found recently: search all platforms again only once a week.
             checked = known.split(":", 1)[1]
-            if date.fromisoformat(today) - date.fromisoformat(checked) < timedelta(days=NO_BOARD_RECHECK_DAYS):
+            if not configured and (date.fromisoformat(today) - date.fromisoformat(checked)
+                                   < timedelta(days=NO_BOARD_RECHECK_DAYS)):
                 status.error = f"no supported job board (last searched {checked}, rechecked weekly)"
                 return status, [], None
             known = None
+        slugs = c.get("slugs") or ([] if configured else [c["name"].lower()])
         try:
-            jobs, board = fetch_company(c["name"], c.get("slugs") or [c["name"].lower()], known, settings)
+            jobs, board = fetch_company(c["name"], slugs, known, settings, configured=configured,
+                                        careers=c.get("careers", ""))
         except BoardUnavailable as exc:
             # Keep the remembered board; its stored postings stay because the source failed today.
             status.error, status.board = str(exc), known or ""
@@ -382,7 +387,8 @@ def collect(config: Config, opp: OpportunityConfig, known_boards: dict[str, str]
             if not (qec.matches(j["title"], "") or ROLE_KEYWORDS.matches(j["title"])):
                 continue
             o = build(j["title"], j["link"], c["name"], j["text"], today, config, opp,
-                      location=j.get("location", ""), remote=j.get("remote", False), qec_from_text=False)
+                      location=j.get("location") or c.get("location", ""), remote=j.get("remote", False),
+                      qec_from_text=False)
             if o:
                 o.title = f"{o.title} — {c['name']}"
                 o.summary = ""  # job ads open with company boilerplate; the AI summary (if any) replaces this

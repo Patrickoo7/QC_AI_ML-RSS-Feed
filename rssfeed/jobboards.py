@@ -1,9 +1,12 @@
 """Fetch opportunity postings: company job boards, listing pages and watched program pages.
 
-Company job boards are found automatically: for each company we try its
-likely names on the common hiring platforms (Greenhouse, Lever, Ashby,
-Workable, Recruitee, SmartRecruiters, Personio, Breezy) and remember the
-first one that answers with jobs.
+Each company's job board is set in opportunities.yaml as "platform:name" (e.g.
+"greenhouse:riverlane"). When a board stops answering, or none is set, it is
+found again from the company's careers page (whose links show which hiring
+platform it uses), or by trying the company's likely names on every supported
+platform: Greenhouse, Lever (US and EU), Ashby, Workable, Recruitee,
+SmartRecruiters, Personio, Breezy, Teamtailor, Pinpoint and HiBob. A "page:"
+board reads job links straight from a company's own careers page.
 """
 
 from __future__ import annotations
@@ -12,8 +15,9 @@ import hashlib
 import logging
 import re
 import xml.etree.ElementTree as ET
+from datetime import datetime
 from html.parser import HTMLParser
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import requests
 
@@ -22,17 +26,24 @@ from .process import clean_text
 
 log = logging.getLogger(__name__)
 
-PLATFORMS = ["greenhouse", "lever", "ashby", "workable", "recruitee", "smartrecruiters", "personio", "breezy"]
+PLATFORMS = ["greenhouse", "lever", "lever-eu", "ashby", "workable", "recruitee", "smartrecruiters", "personio",
+             "breezy", "teamtailor", "pinpoint", "hibob"]
 
 
-def _get(url: str, settings: Settings, **kwargs) -> requests.Response:
+def _get(url: str, settings: Settings, headers: dict | None = None, **kwargs) -> requests.Response:
     resp = requests.get(
         url, timeout=settings.request_timeout,
-        headers={"User-Agent": settings.user_agent, "Accept": "application/json, text/html;q=0.9, */*;q=0.8"},
+        headers={"User-Agent": settings.user_agent, "Accept": "application/json, text/html;q=0.9, */*;q=0.8",
+                 **(headers or {})},
         **kwargs,
     )
     resp.raise_for_status()
     return resp
+
+
+def _host(slug: str, domain: str) -> str:
+    """A platform name ("iqm" -> iqm.teamtailor.com) or a company's own domain for it (careers.pasqal.com)."""
+    return slug if "." in slug else f"{slug}.{domain}"
 
 
 # --- company job boards -------------------------------------------------------
@@ -47,8 +58,8 @@ def _greenhouse(slug: str, settings: Settings) -> list[dict]:
     } for j in data["jobs"]]
 
 
-def _lever(slug: str, settings: Settings) -> list[dict]:
-    data = _get(f"https://api.lever.co/v0/postings/{slug}?mode=json", settings).json()
+def _lever(slug: str, settings: Settings, api: str = "api.lever.co") -> list[dict]:
+    data = _get(f"https://{api}/v0/postings/{slug}?mode=json", settings).json()
     if not isinstance(data, list):
         raise ValueError("unexpected Lever response")
     return [{
@@ -135,8 +146,110 @@ def _breezy(slug: str, settings: Settings) -> list[dict]:
     } for j in data]
 
 
-ADAPTERS = {"greenhouse": _greenhouse, "lever": _lever, "ashby": _ashby, "workable": _workable,
-            "recruitee": _recruitee, "smartrecruiters": _smartrecruiters, "personio": _personio, "breezy": _breezy}
+def _lever_eu(slug: str, settings: Settings) -> list[dict]:
+    return _lever(slug, settings, api="api.eu.lever.co")
+
+
+TT = "{https://teamtailor.com/locations}"
+
+
+def _teamtailor(slug: str, settings: Settings) -> list[dict]:
+    root = ET.fromstring(_get(f"https://{_host(slug, 'teamtailor.com')}/jobs.rss", settings).content)
+    out = []
+    for item in root.iter("item"):
+        places = [", ".join(filter(None, [loc.findtext(f"{TT}city", ""), loc.findtext(f"{TT}country", "")]))
+                  for loc in item.iter(f"{TT}location")]
+        out.append({
+            "title": item.findtext("title", "").strip(),
+            "link": item.findtext("link", "").strip(),
+            "location": "; ".join(filter(None, places)),
+            "remote": item.findtext("remoteStatus", "none") in ("fully", "remote"),
+            "text": clean_text(item.findtext("description", "")),
+        })
+    return out
+
+
+def _pinpoint(slug: str, settings: Settings) -> list[dict]:
+    data = _get(f"https://{_host(slug, 'pinpointhq.com')}/postings.json", settings).json()
+    out = []
+    for j in data["data"]:
+        text = " ".join(clean_text(j.get(k) or "") for k in ("description", "key_responsibilities",
+                                                             "skills_knowledge_expertise", "benefits"))
+        if j.get("compensation_visible") and j.get("compensation"):
+            text += f" Compensation: {j['compensation']}."
+        if j.get("deadline_at"):
+            deadline = datetime.fromisoformat(str(j["deadline_at"]).replace("Z", "+00:00"))
+            text += f" Application deadline: {deadline.day} {deadline:%B %Y}."
+        out.append({
+            "title": j.get("title", ""),
+            "link": j.get("url", ""),
+            "location": (j.get("location") or {}).get("name", ""),
+            "remote": j.get("workplace_type") == "remote",
+            "text": text,
+        })
+    return out
+
+
+def _hibob(slug: str, settings: Settings) -> list[dict]:
+    host = _host(slug, "careers.hibob.com")
+    company = host.split(".", 1)[0]
+    data = _get(f"https://{host}/api/job-ad", settings, headers={"companyidentifier": company}).json()
+    return [{
+        "title": j.get("title", ""),
+        "link": f"https://{host}/jobs/{j.get('id', '')}",
+        "location": ", ".join(filter(None, [j.get("site"), j.get("country")])),
+        "remote": j.get("workspaceTypeId") == "remote",
+        "text": " ".join(clean_text(j.get(k) or "") for k in ("description", "responsibilities", "requirements")),
+    } for j in data["jobAdDetails"]]
+
+
+def _page(slug: str, settings: Settings) -> list[dict]:
+    """Job links on a company's own careers page: "page:URL" or "page:URL|part-of-job-links"."""
+    url, _, contains = slug.partition("|")
+    return [j for j in fetch_board(url, settings, contains) if j["link"].rstrip("/") != url.rstrip("/")]
+
+
+ADAPTERS = {"greenhouse": _greenhouse, "lever": _lever, "lever-eu": _lever_eu, "ashby": _ashby,
+            "workable": _workable, "recruitee": _recruitee, "smartrecruiters": _smartrecruiters,
+            "personio": _personio, "breezy": _breezy, "teamtailor": _teamtailor, "pinpoint": _pinpoint,
+            "hibob": _hibob, "page": _page}
+
+
+# Links on a careers page that show which hiring platform (and which name on it) a company uses.
+_BOARD_LINKS = [
+    ("greenhouse", r"boards(?:-api)?(?:\.eu)?\.greenhouse\.io/(?:v1/boards/|embed/job_board(?:/js)?\?for=)?([\w-]+)"),
+    ("greenhouse", r"job-boards(?:\.eu)?\.greenhouse\.io/([\w-]+)"),
+    ("lever-eu", r"(?:jobs|api)\.eu\.lever\.co/(?:v0/postings/)?([\w-]+)"),
+    ("lever", r"(?<!\.eu\.)(?:jobs|api)\.lever\.co/(?:v0/postings/)?([\w-]+)"),
+    ("ashby", r"jobs\.ashbyhq\.com/([\w.-]+)"),
+    ("workable", r"apply\.workable\.com/([\w-]+)"),
+    ("recruitee", r"([\w-]+)\.recruitee\.com"),
+    ("smartrecruiters", r"(?:jobs|careers)\.smartrecruiters\.com/([\w-]+)"),
+    ("personio", r"([\w-]+)\.jobs\.personio\.(?:de|com)"),
+    ("breezy", r"([\w-]+)\.breezy\.hr"),
+    ("teamtailor", r"([\w-]+)\.teamtailor\.com"),
+    ("pinpoint", r"([\w-]+)\.pinpointhq\.com"),
+    ("hibob", r"([\w-]+)\.careers\.hibob\.com"),
+]
+_NOT_A_NAME = {"www", "api", "app", "assets", "cdn", "static", "embed", "js", "v0", "v1", "careers", "jobs", "images",
+               "res", "help", "support", "my"}
+
+
+def detect_boards(html: str, page_url: str = "") -> list[str]:
+    """"platform:name" boards that a careers page links to, most frequent first."""
+    counts: dict[str, int] = {}
+    for platform, pattern in _BOARD_LINKS:
+        for m in re.finditer(pattern, html, re.IGNORECASE):
+            name = m.group(1).lower()
+            if name not in _NOT_A_NAME:
+                counts[f"{platform}:{name}"] = counts.get(f"{platform}:{name}", 0) + 1
+    # Career sites on the company's own domain, run by Teamtailor or Pinpoint.
+    host = urlsplit(page_url).hostname or ""
+    if host and "teamtailor-cdn.com" in html:
+        counts.setdefault(f"teamtailor:{host}", 1)
+    if host and "pinpointhq" in html:
+        counts.setdefault(f"pinpoint:{host}", 1)
+    return sorted(counts, key=lambda b: -counts[b])
 
 
 class BoardUnavailable(RuntimeError):
@@ -155,33 +268,56 @@ def is_temporary(exc: Exception) -> bool:
         response.status_code == 429 or response.status_code >= 500)
 
 
-def fetch_company(name: str, slugs: list[str], known: str | None, settings: Settings) -> tuple[list[dict], str]:
-    """Jobs for one company and the "platform:slug" that served them.
+def fetch_company(name: str, slugs: list[str], known: str | None, settings: Settings,
+                  configured: str = "", careers: str = "") -> tuple[list[dict], str]:
+    """Jobs for one company and the "platform:name" board that served them.
 
-    Tries the remembered board first, then every platform/slug combination.
-    Raises BoardUnavailable if the remembered board has a temporary problem (or lists no
-    jobs and no other board does), and LookupError if nothing answers with at least one job.
+    Tries the configured board (or else the remembered one) first, then boards linked from
+    the careers page, then every platform with each of the company's likely names.
+    Raises BoardUnavailable if that first board has a temporary problem (or lists no jobs
+    and nothing else does), and LookupError if no board answers with jobs. A configured
+    board that lists no jobs is a valid answer (the company isn't hiring).
     """
-    candidates = [known] if known else []
-    candidates += [f"{p}:{s}" for s in slugs for p in PLATFORMS if f"{p}:{s}" != known]
-    empty_known = False
-    for board in candidates:
+    first = configured or known or ""
+
+    def candidates():
+        if first:
+            yield first
+        if careers:
+            try:
+                page = _get(careers, settings)
+                yield from detect_boards(page.text, page.url or careers)
+            except Exception as exc:
+                log.info("%-40s careers page unavailable (%s)", name, exc)
+        for s in slugs:
+            for p in PLATFORMS:
+                yield f"{p}:{s}"
+
+    tried: set[str] = set()
+    empty_first = False
+    for board in candidates():
+        if board in tried:
+            continue
+        tried.add(board)
         platform, slug = board.split(":", 1)
         try:
             jobs = [j for j in ADAPTERS[platform](slug, settings) if j["title"] and j["link"]]
         except Exception as exc:
-            if board == known and is_temporary(exc):
+            if board == first and is_temporary(exc):
                 raise BoardUnavailable(f"{board} temporarily unavailable ({exc})") from exc
             continue
-        if jobs:
+        if jobs or (board == configured):
+            if first and board != first:
+                log.warning("%-40s board moved: %s no longer answers, using %s (update opportunities.yaml)",
+                            name, first, board)
             log.info("%-40s %3d jobs (%s)", name, len(jobs), board)
             return jobs, board
-        empty_known = empty_known or board == known
-    if empty_known:
+        empty_first = empty_first or board == first
+    if empty_first:
         # The board still answers but lists nothing today: keep it (and the postings we
         # know of) rather than forgetting it for a week.
-        raise BoardUnavailable(f"{known} listed no jobs today")
-    raise LookupError(f"no job board found (tried {len(candidates)} platform/name combinations)")
+        raise BoardUnavailable(f"{first} listed no jobs today")
+    raise LookupError(f"no job board found (tried {len(tried)} boards)")
 
 
 # --- listing pages and watched pages -------------------------------------------
