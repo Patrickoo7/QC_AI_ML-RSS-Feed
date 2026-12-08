@@ -226,6 +226,25 @@ def test_announce_once(monkeypatch, config, opp_cfg):
     assert [o.title for o in tracker.announce(TOMORROW, [])] == ["OIST Research Internship (Japan)"]
 
 
+def test_watched_programs_are_not_announced_again(monkeypatch, config, opp_cfg):
+    """A watched program appears in one edition, then again only when its page changes."""
+    patch_sources(monkeypatch)
+    tracker = opps.Tracker()
+    update(config, opp_cfg, tracker, TODAY)
+    assert "OIST Research Internship (Japan)" in [o.title for o in tracker.announce(TODAY, [])]
+
+    tracker = opps.Tracker(tracker.to_dict())                             # saved and reloaded overnight
+    update(config, opp_cfg, tracker, TOMORROW)
+    assert tracker.announce(TOMORROW, []) == []                           # same page: not "new" again
+    oist = next(o for o in tracker.items.values() if o.program)
+    assert (oist.announced, oist.first_seen) == (TODAY, TODAY)
+
+    tracker = opps.Tracker(tracker.to_dict())
+    patch_sources(monkeypatch, fingerprint="B")                          # the page changed
+    update(config, opp_cfg, tracker, "2026-10-30")
+    assert [o.title for o in tracker.announce("2026-10-30", [])] == ["OIST Research Internship (Japan)"]
+
+
 def test_from_news(config, opp_cfg):
     item = Item(id="n", title="QuTech opens five PhD positions in quantum error correction", link="https://n.example",
                 kind="news", topic="quantum", published=NOW, text="Applications close 30 November 2026.",
@@ -420,6 +439,60 @@ def test_missing_board_rechecked_weekly(monkeypatch, config, opp_cfg):
     assert searched == [] and "rechecked weekly" in next(s.error for s in statuses if s.name == "QECorp")
     opps.collect(config, opp_cfg, boards, "2026-11-04")                          # a week later: searched again
     assert sorted(searched) == ["DownCorp", "QECorp"]
+
+
+def http_error(status):
+    import requests
+    resp = requests.Response()
+    resp.status_code = status
+    return requests.HTTPError(f"{status} error", response=resp)
+
+
+def test_remembered_board_survives_a_bad_day(monkeypatch, config):
+    answers = {}
+
+    def fake(platform):
+        def adapter(slug, settings):
+            result = answers.get(f"{platform}:{slug}", http_error(404))
+            if isinstance(result, Exception):
+                raise result
+            return result
+        return adapter
+
+    monkeypatch.setattr(jobboards, "ADAPTERS", {p: fake(p) for p in jobboards.PLATFORMS})
+    job = [{"title": "QEC Scientist", "link": "https://g/1", "text": ""}]
+
+    answers.update({"greenhouse:qecorp": http_error(503), "lever:qecorp": job})
+    with pytest.raises(jobboards.BoardUnavailable):            # server error: keep the board, don't search
+        jobboards.fetch_company("QECorp", ["qecorp"], "greenhouse:qecorp", config.settings)
+
+    answers["greenhouse:qecorp"] = []                           # board lists nothing, another one has jobs
+    assert jobboards.fetch_company("QECorp", ["qecorp"], "greenhouse:qecorp", config.settings)[1] == "lever:qecorp"
+
+    del answers["lever:qecorp"]                                 # nothing anywhere: keep the empty board
+    with pytest.raises(jobboards.BoardUnavailable):
+        jobboards.fetch_company("QECorp", ["qecorp"], "greenhouse:qecorp", config.settings)
+
+    answers["greenhouse:qecorp"] = http_error(404)              # board deleted: search, then give up
+    with pytest.raises(LookupError):
+        jobboards.fetch_company("QECorp", ["qecorp"], "greenhouse:qecorp", config.settings)
+
+
+def test_board_kept_and_postings_kept_when_board_is_down(monkeypatch, config, opp_cfg):
+    patch_sources(monkeypatch)
+    tracker = opps.Tracker()
+    update(config, opp_cfg, tracker, TODAY)
+    qecorp_jobs = {k for k, o in tracker.items.items() if o.source == "QECorp"}
+    assert qecorp_jobs and tracker.boards["QECorp"] == "greenhouse:qecorp"
+
+    def down(name, slugs, known, settings):
+        raise jobboards.BoardUnavailable(f"{known} temporarily unavailable (503)")
+
+    monkeypatch.setattr(opps, "fetch_company", down)
+    statuses = update(config, opp_cfg, tracker, TOMORROW)
+    assert tracker.boards["QECorp"] == "greenhouse:qecorp"           # not replaced by none:<date>
+    assert qecorp_jobs <= set(tracker.items)                         # its postings are kept
+    assert "temporarily unavailable" in next(s.error for s in statuses if s.name == "QECorp")
 
 
 def test_new_platform_adapters(monkeypatch, config):

@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 from .config import Config, Keywords, Section
-from .jobboards import fetch_board, fetch_company, fetch_watch
+from .jobboards import BoardUnavailable, fetch_board, fetch_company, fetch_watch
 from .models import Item
 from .process import normalize_link, title_key, truncate
 from .summarize import NoProviderAvailable
@@ -360,6 +360,11 @@ def collect(config: Config, opp: OpportunityConfig, known_boards: dict[str, str]
             known = None
         try:
             jobs, board = fetch_company(c["name"], c.get("slugs") or [c["name"].lower()], known, settings)
+        except BoardUnavailable as exc:
+            # Keep the remembered board; its stored postings stay because the source failed today.
+            status.error, status.board = str(exc), known or ""
+            log.warning("%-40s FAILED: %s (board kept)", c["name"], exc)
+            return status, [], known
         except LookupError as exc:
             status.error = str(exc)
             log.warning("%-40s FAILED: %s", c["name"], exc)
@@ -498,13 +503,15 @@ class Tracker:
                 self.items[o.id] = o
                 by_title[title_key(o.title)] = o.id
 
-        # Watched programs: refresh config fields, keep first_seen, flag page changes.
+        # Watched programs: refresh config fields, keep what earlier runs knew (when it was
+        # first seen and first announced, AI notes), flag page changes.
         configured = set()
         for p in programs:
             configured.add(p.id)
             old = self.items.get(p.id)
             if old:
-                p.first_seen, p.updated, p.summary = old.first_seen, old.updated, old.summary or p.summary
+                p.first_seen, p.updated, p.announced = old.first_seen, old.updated, old.announced
+                p.summary, p.ai = old.summary or p.summary, old.ai
             page = pages.get(p.link)
             if page:
                 fingerprint = page[0]

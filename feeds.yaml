@@ -14,6 +14,8 @@ settings:
   skip_arxiv_replacements: true  # ignore arXiv "replace" announcements (new versions of old papers)
   request_timeout: 30
   user_agent: "QC-AI-Daily-Briefing/1.0 (+https://github.com/Patrickoo7/QC_AI_ML-RSS-Feed)"
+  repo_url: "https://github.com/Patrickoo7/QC_AI_ML-RSS-Feed"
+  ready_by: "05:45"            # the page warns if today's edition isn't out by then (the run starts 05:30)
 
 edition:
   top_picks: 5                 # "Top 5 today" across all sections
