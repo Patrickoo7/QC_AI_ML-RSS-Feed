@@ -667,3 +667,13 @@ def test_catch_up_digest_gets_more_room(config):
     digest_mod.build_digest(config, "x", date(2026, 11, 6), date(2026, 11, 19), [], [], FakeProviders(),
                             SummaryCache(), "2026-12-08", NOW, fetch=fetch)
     assert asked == [(date(2026, 11, 4), date(2026, 11, 19), 2 * config.digest.max_papers)]   # two weeks
+
+
+def test_digest_themes_pick_the_best_match(config):
+    from rssfeed import digest as digest_mod
+    config = digest_config(config)
+    paper = Item(id="p", title="A new result", link="p", kind="paper", topic="quantum", published=NOW,
+                 text="We use a decoder. The surface code and LDPC codes and a surface code again.")
+    assert digest_mod.theme_of(paper, config) == "Codes"          # 3 hits for Codes beat 1 for Decoders
+    paper.text = "Nothing thematic here."
+    assert digest_mod.theme_of(paper, config) == "Other QEC work"

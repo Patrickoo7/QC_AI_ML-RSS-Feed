@@ -104,15 +104,15 @@ def fetch_arxiv(query: str, first: date, last: date, settings: Settings, max_pap
 
 
 def theme_of(item: Item, config: Config) -> str:
-    """The first theme whose keywords are in the title, else twice in the text."""
+    """The first theme whose keywords are in the title, else the one mentioned most (at least twice) in the text."""
     themes = config.digest.themes
     for t in themes:
         if t.keywords.matches(item.title):
             return t.name
-    for t in themes:
-        if t.keywords.count(item.text or item.excerpt) >= 2:
-            return t.name
-    return config.digest.other_theme
+    text = item.text or item.excerpt
+    hits, _, name = max(((t.keywords.count(text), -n, t.name) for n, t in enumerate(themes)),
+                        default=(0, 0, ""))
+    return name if hits >= 2 else config.digest.other_theme
 
 
 def collect(config: Config, editions: list[Edition], start: date, end: date, entries: list,
@@ -140,6 +140,9 @@ def collect(config: Config, editions: list[Edition], start: date, end: date, ent
     for entry in entries:
         item = entry_to_item(entry, source, config, now)
         if not item or not section.matches(item.title, item.text):
+            continue
+        # These never went through the daily curation, so ask for a little more evidence.
+        if not section.keywords.matches(item.title) and section.keywords.count(item.text) < section.min_hits + 1:
             continue
         item.section, item.link = section.id, item.id                # canonical https://arxiv.org/abs/ID
         add(item)
