@@ -139,6 +139,290 @@
   "summary": "Researchers developed LoopVQ, a new memory-compression method for a type of AI architecture called looped transformers. By jointly compressing the temporary memory used during text generation, LoopVQ nearly halves decode latency and significantly increases serving throughput.",
   "why": "It dramatically reduces the memory bottlenecks that slow down efficient, long-context AI text generation."
  },
+ "https://arxiv.org/abs/2611.05867": {
+  "brief": "This paper introduces an efficient method for simulating error propagation and decoding in universal fault-tolerant quantum circuits by tracking Pauli frames without logical information.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.06260": {
+  "brief": "This paper proposes a practical scheme for distributed surface-code quantum computing that uses entanglement distillation without postselection to successfully lower logical error rates.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.06291": {
+  "brief": "The authors propose a geometric framework for circuit-level dynamical error suppression that uses deterministic twirling gate sequences to bound error accumulation without requiring ancillary qubits or logical encoding.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.06469": {
+  "brief": "This paper develops an algebraic-geometric framework to certify partial self-correction and super-Arrhenius memory lifetimes in three-dimensional translation-invariant stabilizer codes at finite temperature.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.06605": {
+  "brief": "The authors propose a data-driven method to discover correlated error mechanisms from experimental detector data, improving quantum error correction performance by augmenting detector error models.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.06809": {
+  "brief": "This work extends zero-temperature quantum response calculations to thermal Gibbs states using a Liouville-space identity and block-encoding techniques.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.06818": {
+  "brief": "This paper presents Small-Set-Peeling, the first linear-time erasure decoder guaranteed to correct up to $D-1$ erasures in quantum expander codes.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.06819": {
+  "brief": "The authors introduce a generative flow network called GFlowQEC that efficiently searches for high-performing quantum low-density parity-check codes by proposing code candidates based on learned score distributions.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.07017": {
+  "brief": "This study shows that non-Abelian symmetry enrichment can protect toric code memories against incoherent electric noise at any error probability for sufficiently large system sizes.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.07144": {
+  "brief": "The authors introduce a dithered belief-propagation decoder for quantum memories that eliminates node-level random number generators and drastically reduces multiplications while maintaining high decoding accuracy.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.08247": {
+  "brief": "This paper presents an efficient method to compute and certify exact quantum code and circuit distances at scale using tropical partition functions and dynamic programming.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.08310": {
+  "brief": "This work determines the minimal single-qubit gate counts needed for repetition-code process tomography across different system sizes, showing how careful gate budgets and placements dramatically improve precision.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.08488": {
+  "brief": "The authors provide an explicit scheme and proof for a fault-tolerant quantum memory and syndrome extraction circuits in any two-dimensional non-chiral topological order under local circuit-level noise.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.08744": {
+  "brief": "Using AI agents, the author discovered 192 new binary stabilizer codes that improve upon existing lower bounds in Grassl's quantum code tables by combining random Clifford encoders with expurgation.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.09538": {
+  "brief": "This paper describes how twisted compactification creates quotient quantum error-correcting codes from parent codes, yielding new distance bounds, non-abelian topological order, and logical gates.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.09873": {
+  "brief": "This work analyzes decoherence and leakage for multi-spin qubits during shuttling, demonstrating how parallel and sequential transport strategies protect against spatio-temporally correlated noise.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.10283": {
+  "brief": "This paper proves that the minimum temperature reached by combining Regev's reduction with a quantum decoding algorithm equals the classical reconstruction threshold temperature for noisy tree networks.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.10588": {
+  "brief": "The authors show that using initialization masks in compressed quantum optimization overcomes structural decoding obstructions and improves solution cuts compared to standard baselines.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.10793": {
+  "brief": "This paper analyzes the trainability-simulability tradeoff in parameterized instantaneous quantum polynomial-time reinforcement learning policies, introducing a majority decoder that maintains variance without exponential concentration.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.10796": {
+  "brief": "This study shows that spatial noise correlations can severely degrade the performance of state-of-the-art belief-propagation quantum low-density parity-check decoders due to prior mismatch and increased trapping configurations.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.11822": {
+  "brief": "This work proposes a long-distance quantum secure direct communication protocol using Gottesman-Kitaev-Preskill quantum error correction and third-generation quantum repeaters to overcome photon loss over 1000 km.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.12098": {
+  "brief": "A universal fault-tolerant architecture using globally driven dual-species neutral-atom arrays employs interspecies Rydberg interactions to enable programmable quantum computation without locally addressed gates.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.12236": {
+  "brief": "Completion qubits are introduced to make gauged check measurements commute on the full Hilbert space, enabling compatible measurements for fault-tolerant quantum code surgery.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.12718": {
+  "brief": "The authors show that local decoders for decoded quantum interferometry face an information-theoretic obstruction at the tree reconstruction threshold, preventing exponential speedups for sampling and optimization.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.12833": {
+  "brief": "GARI++ is a two-stage decoding pipeline for quantum error correction that achieves state-of-the-art accuracy with low latency by combining a normalized min-sum decoder with a configurable second stage.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.12985": {
+  "brief": "The authors present a proof-carrying compilation framework for quantum error correction that provides circuit-level distance guarantees and symbolic certificates for various code families and syndrome-extraction schemes.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.13098": {
+  "brief": "This paper analyzes surface codes under uniform coherent Z rotations, identifying two characteristic length scales and a finite-size crossover regime that clarify decoding thresholds.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.13111": {
+  "brief": "FusionQ is a quantum error correction decoding framework that derives local decoding tasks from observed syndromes and fuses them into a global correction to reduce latency.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.13174": {
+  "brief": "The authors prove that an eavesdropper's advantage in learning a toric-code logical bit from a subsystem region depends on maximum-likelihood decoding failure probability rather than region width.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.13301": {
+  "brief": "FTQC is an open-source MLIR dialect and compiler pipeline that integrates quantum error-correcting code choices, syndrome information, and resource analysis into hardware-targeted code generation.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.13371": {
+  "brief": "This work evaluates syndrome-extraction circuits for quantum LDPC codes in silicon, comparing distributed entanglement fabrics with mobile-ancilla transport to optimize routing and error rates.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.13373": {
+  "brief": "PriorTilt is a belief-propagation variant for quantum LDPC codes that perturbs priors using posterior statistics, significantly reducing logical error rates and decoding times.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.13630": {
+  "brief": "This paper introduces PRISM, a fast, accurate transformer-based machine-learning decoder optimized for real-time erasure-dominated photonic quantum computing.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.14398": {
+  "brief": "This paper analyzes logical resources and builds optimized quantum circuits to simulate closed- and open-system dynamics of Tavis-Cummings lattices on fault-tolerant quantum computers.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.14583": {
+  "brief": "This paper evaluates static protection layouts for lattice surgery, showing that matching protection to active check types reduces burst-error risks during quantum operations.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.14923": {
+  "brief": "This paper formulates quantum CSS code design as a decoder-aware multiobjective problem, using deterministic truncation bounds to guide reliable code selection.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.15104": {
+  "brief": "This paper implements a heterogeneous architecture using FPGAs and GPUs to achieve submillisecond real-time syndrome decoding for neutral-atom quantum processors.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.15952": {
+  "brief": "This paper introduces quasi-cyclic qudit lifted product codes that achieve high encoding rates, almost linear minimum distance, and lower error rates in simulations.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.16271": {
+  "brief": "This paper reviews hierarchical decoding strategies, algorithms, and hardware platforms for meeting the throughput and latency requirements of fault-tolerant quantum error correction.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.16285": {
+  "brief": "This paper scales belief-propagation decoding simulations for quantum error correction by introducing multi-GPU orchestration with parallel host preprocessing and shared-memory output.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.16435": {
+  "brief": "This paper simulates second-generation quantum repeaters at the circuit level to compare error-correcting codes under various incoherent and coherent noise scenarios.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.16751": {
+  "brief": "This paper recasts continuous quantum error correction as a classical control-theoretic state hierarchy, proving minimal filter dimensions and exposing feedback failure mechanisms.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.17823": {
+  "brief": "Researchers formulate a charge-4e superconductor model for qutrit processing and ternary quantum error correction, outlining sector preservation, distillation, and a syndrome decoder.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.18192": {
+  "brief": "Researchers developed a simple, computationally inexpensive entropy-based quantum error correction method that handles both independent and correlated amplitude damping errors using basic linear algebra.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.18476": {
+  "brief": "Beyond Blossom is a fast CPU-based minimum-weight perfect matching decoder that accelerates surface code error correction using local predecoding and parallelism.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.18504": {
+  "brief": "An agentic AI framework uses a large language model and automated code verification to discover and evolve fault-tolerant quantum circuits.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.18881": {
+  "brief": "Double-Randomized Quantum Singular Value Transformation reduces circuit depth for early fault-tolerant quantum computers by combining random block-encodings and random polynomials.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.19130": {
+  "brief": "SCOPE is a real-time, physics-informed decoding framework that achieves high-performance error correction for quantum low-density parity-check codes under strict timing constraints.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.19618": {
+  "brief": "A new compiler called qlin reduces latency in dynamic quantum circuits by intelligently rewriting operations and branching structures.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.19715": {
+  "brief": "Proxima is an automated scheduling framework that optimizes syndrome extraction circuits for quantum LDPC codes to reduce logical error rates.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.20118": {
+  "brief": "A single channel use with a forward classical bit can match or beat multi-use error correction codes for antidegradable amplitude-damping channels.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.20410": {
+  "brief": "Armillary codes are a new family of ultra-high-rate quantum low-density parity-check codes designed for multi-tier superconducting hardware that achieve high encoding rates while respecting physical connectivity constraints.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.21086": {
+  "brief": "TEMPO-BP is a new belief-propagation decoder for quantum low-density parity-check codes that adapts memory strength dynamically through local feedback, improving convergence and lowering failure rates without extensive retuning.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.21123": {
+  "brief": "Researchers establish a stabilizer-restricted version of the Pusey-Barrett-Rudolph theorem for magic-state quantum computing, showing that ontological models reproducing certain adaptive Pauli measurements must obey strict preparation independence constraints.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.21236": {
+  "brief": "QECLean is a new machine-verified framework built in Lean that formally specifies quantum error-correcting codes and proves their analytical distances using compositional code combinators.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.21321": {
+  "brief": "A new GPU-accelerated quantum error correction decoder combines trajectory-calibrated belief propagation and beam search to achieve near-optimal accuracy with significantly faster processing speeds.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.21500": {
+  "brief": "Researchers introduce a quantum memory method using streaming oracles and nonlinear fusion that achieves an exponential memory advantage over classical receivers for processing dynamic sensor network graphs.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.21578": {
+  "brief": "Using a 105-qubit superconducting processor, researchers demonstrate temporal error suppression in surface codes, identify data-qubit heating as a major noise source, and introduce a circuit modification that drastically reduces logical errors.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.21685": {
+  "brief": "Researchers show that CSS quantum circuits correspond to a restricted, previously introduced compilation form for fault-tolerant circuits without magic states.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.21723": {
+  "brief": "Researchers prove a strict query lower bound of $\\Omega(2^{m/2})$ for decoding holographic tensor networks, shedding light on the complexity of bulk reconstruction and python's lunch conjectures.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.21906": {
+  "brief": "A hybrid decoding scheme for trapped-ion quantum computers combines fast, low-accuracy decoding windows with infrequent high-accuracy windows, significantly reducing logical error rates while maintaining low latency.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.21928": {
+  "brief": "This work extends quantum error-correction modeling to account for qubit leakage—where qubits escape the computational states—by linking individual leakage processes to overall logical performance using Pauli twirling and Markov chains.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.22035": {
+  "brief": "Researchers experimentally implement and compare low-overhead magic state cultivation protocols with lattice-surgery and grafting escapes on superconducting hardware, achieving significantly lower logical error rates.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.22232": {
+  "brief": "MASQ is an exact measurement-adaptive sampler that accelerates the classical simulation of near-Clifford quantum error correction circuits by selectively tracking non-Clifford operations.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.22247": {
+  "brief": "CHEQ is an FPGA-based hardware platform that integrates efficient circuit-level noise sampling to validate quantum error correction decoders at high speeds.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.22260": {
+  "brief": "This paper models the response of unrotated rectangular surface codes to biased circuit-level noise, showing that tailored geometries can significantly reduce physical qubit overhead.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.22530": {
+  "brief": "Researchers establish a quantum-code criterion using exposed probes to optimally sense localized faults in modular quantum processors without protected storage.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.23009": {
+  "brief": "PRISM is a compiler for dual-rail qubits that delays choosing specific physical circuit realizations until routing, significantly reducing physical routing SWAPs and circuit depth.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.23083": {
+  "brief": "A study on fusion-based quantum computing reveals that partial photon distinguishability can severely limit fault tolerance depending on the resource-state generation scheme.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.23165": {
+  "brief": "Researchers experimentally demonstrate fault-tolerant logical state teleportation between two distance-three surface-code patches using lattice surgery on a superconducting circuit.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.23196": {
+  "brief": "This work demonstrates a nonlinearity-preserving quantum simulation of fluid dynamics suitable for early fault-tolerant quantum computers by using polynomial reduced-order models.",
+  "date": "2026-12-08"
+ },
  "https://arxiv.org/abs/2611.23321": {
   "date": "2026-11-20",
   "summary": "This review paper examines deep learning theory by breaking down errors into approximation, statistical, and optimization components. It uses dual examples and various machine learning fields to show how these errors affect solutions, distributions, and predictions.",
@@ -149,25 +433,58 @@
   "summary": "Researchers introduced HydroMind, a specialized toolset and research framework designed to help autonomous coding agents conduct verifiable hydrological research. By testing agents under different setups, the study evaluated how reliably an agent's claims are supported by its own code, data, and predefined research designs.",
   "why": "It addresses the critical challenge of ensuring that AI-driven scientific research produces verifiable and reproducible results."
  },
+ "https://arxiv.org/abs/2611.23420": {
+  "brief": "Researchers propose and simulate small, high-rate two-dimensional color codes that encode multiple logical qubits and match the performance of existing schemes.",
+  "date": "2026-12-08"
+ },
  "https://arxiv.org/abs/2611.23508": {
   "date": "2026-11-20",
   "summary": "Researchers introduced BOS Summary, a training-free method that repurposes the beginning-of-sequence token in language and vision models to carry aggregated input context. By slightly relaxing causal constraints at a single layer, the model aggregates visual and textual inputs into an accessible representation without adding parameters or slowing down decoding.",
   "why": "It improves multi-step reasoning performance across various language and vision models without requiring extra training or computational overhead."
  },
+ "https://arxiv.org/abs/2611.23528": {
+  "brief": "This paper uses a spin singlet flag scheme in silicon spin-qubit processors to detect isolated bit-flip faults during ancilla shuttling, restoring the circuit distance of high-weight qLDPC codes.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.23759": {
+  "brief": "This paper introduces parity push post-selection, a decoder-agnostic strategy that re-decodes quantum LDPC codes to reject unreliable shots and significantly lower logical error rates.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.23762": {
+  "brief": "This paper constructs quantum LDPC codes with high distance and individually addressable logical CCZ gates, enabling nearly optimal magic state distillation and fountain protocols.",
+  "date": "2026-12-08"
+ },
  "https://arxiv.org/abs/2611.23919": {
+  "brief": "This paper proposes a fault-tolerant quantum processor architecture with minimal external control, where qubits evolve via a fixed planar circuit driven by a small number of external wires.",
   "date": "2026-11-20",
   "summary": "Researchers proposed a fault-tolerant quantum processor architecture that drastically simplifies external control, mirroring how classical computer chips operate with minimal wires. By using a fixed, clocked device with local gates, quantum information can flow efficiently while relying on only a constant number of external control wires.",
   "why": "This could solve the massive wiring and scaling bottleneck that currently limits the growth of solid-state quantum processors."
+ },
+ "https://arxiv.org/abs/2611.24044": {
+  "brief": "This paper develops a compiled Clifford-augmented matrix product state framework that accelerates quantum error correction simulations under coherent noise by reusing Clifford transformations.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.24328": {
+  "brief": "This paper presents QuFrame, a control microarchitecture that performs real-time Pauli frame tracking to close the quantum error correction loop within one microsecond.",
+  "date": "2026-12-08"
  },
  "https://arxiv.org/abs/2611.24466": {
   "date": "2026-11-20",
   "summary": "Researchers developed a new framework combining drones and ground stations to support aquatic Internet of Things devices in complex environments like maritime search and rescue. They introduced a generative AI-enhanced multi-agent algorithm to optimize task offloading and drone flight paths despite dynamic uncertainties.",
   "why": "It demonstrates how generative AI can improve the coordination of autonomous systems under resource-constrained and unpredictable real-world conditions."
  },
+ "https://arxiv.org/abs/2611.24687": {
+  "brief": "This paper formalizes reaction depth in quantum computing and proves that Boolean arithmetic circuits can be implemented with constant quantum and reaction depth using specific LDPC code gatesets.",
+  "date": "2026-12-08"
+ },
  "https://arxiv.org/abs/2611.24728": {
   "date": "2026-11-20",
   "summary": "This paper presents a concise technical guide that maps out the diverse generative AI landscape by categorizing models into three main generation routes: direct transformation, sequential conditional construction, and iterative updating. It connects these pathways to the underlying modeling principles and sampling procedures that enable models to produce new data.",
   "why": "It offers a unified conceptual framework to help researchers and developers navigate and understand the growing variety of generative AI architectures."
+ },
+ "https://arxiv.org/abs/2611.24852": {
+  "brief": "This paper develops an exact theory of harmful faults in magic-state cultivation using a stabilizer code on non-Clifford gates, establishing connections to distillation and bounding T-counts.",
+  "date": "2026-12-08"
  },
  "https://arxiv.org/abs/2611.25088": {
   "date": "2026-11-21",
@@ -175,16 +492,38 @@
   "why": "It creates more realistic, complex benchmarks needed to push autonomous AI agents toward true machine learning engineering."
  },
  "https://arxiv.org/abs/2611.25095": {
+  "brief": "This paper adapts a measurement-free error-correction protocol to a three-cavity superconducting circuit, demonstrating single-photon loss correction with 99% fidelity and extended logical lifetimes.",
   "date": "2026-11-21",
   "summary": "Researchers adapted a measurement-free error-correction protocol to a superconducting circuit setup to tackle photon loss in quantum systems. Using numerical simulations, they demonstrated that the protocol corrects single-photon loss with 99% fidelity and extends the logical lifetime of the qubit beyond break-even performance.",
   "why": "This work demonstrates a practical approach to lower-level quantum error correction, advancing the development of fault-tolerant quantum computers."
+ },
+ "https://arxiv.org/abs/2611.25107": {
+  "brief": "This paper introduces block checks and a Pareto tree search to explore check constructions for fault-tolerant quantum state preparation, finding circuits with improved operation-depth trade-offs.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.25352": {
+  "brief": "This paper demonstrates a neuromorphic Ising machine that enforces constraints through programmable transitions rather than energy penalties, achieving fast surface code decoding.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.25579": {
+  "brief": "This paper introduces GEARS, a runtime calibration framework that uses gate-error amplification on syndrome information to efficiently compensate for hardware drift during quantum error correction.",
+  "date": "2026-12-08"
  },
  "https://arxiv.org/abs/2611.25597": {
   "date": "2026-11-21",
   "summary": "The authors introduce decision-focused reinforcement learning (DFRL), which trains large language models to minimize the real-world costs of decisions rather than just maximizing prediction accuracy. Tests on tasks like inventory planning showed that this approach significantly reduces decision errors compared to standard methods.",
   "why": "It bridges the gap between making accurate text predictions and making optimal practical decisions in complex scenarios."
  },
+ "https://arxiv.org/abs/2611.25740": {
+  "brief": "This paper proposes a parallel transversal entangling gate scheme for trapped-ion architectures that uses tailored dynamical decoupling to suppress unwanted couplings and improve scalability.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.25825": {
+  "brief": "This paper presents a structure-guided synthesis method that optimizes gate orderings in syndrome extraction circuits, significantly reducing logical error rates across various quantum codes.",
+  "date": "2026-12-08"
+ },
  "https://arxiv.org/abs/2611.25880": {
+  "brief": "This paper uses grammatical evolution over a domain-specific language to discover faster and more accurate quantum error correction decoders.",
   "date": "2026-11-21",
   "summary": "Researchers created a specialized computer language to rewrite decoding algorithms used for quantum error correction. By combining human insights with automated searches, they developed decoders that run significantly faster and make fewer errors than existing versions.",
   "why": "This approach bridges human intuition and machine optimization to unlock much faster and more reliable quantum error correction."
@@ -195,14 +534,31 @@
   "why": "It offers a first look at how the AI developer community is practically engaging with major new regulatory frameworks."
  },
  "https://arxiv.org/abs/2611.26329": {
+  "brief": "This paper introduces code quilts, a construction that directly measures joint logical operators between quantum codes without needing ancillary systems or extra physical qubits.",
   "date": "2026-11-21",
   "summary": "Researchers introduced \"code quilts,\" a new method to directly measure joint logical operators between multiple quantum codes without needing extra auxiliary qubits. Through empirical analysis on codes like bivariate bicycle and surface codes, they found quilt configurations for thousands of randomly selected logical operators.",
   "why": "This technique could simplify how quantum computers perform universal logic operations by reducing the hardware overhead usually required for error correction."
+ },
+ "https://arxiv.org/abs/2611.26340": {
+  "brief": "This paper quantifies the \"irrealism\" of decoding observables required to achieve quantum advantage in random access codes, establishing exact irrealism frontiers across dimensions.",
+  "date": "2026-12-08"
  },
  "https://arxiv.org/abs/2611.26349": {
   "date": "2026-11-21",
   "summary": "Researchers developed Perfumer, an AI agent framework powered by large language models that speeds up complex materials science calculations. By coupling automated tools with specialized predictive models, it achieved a 2.75-fold speedup in structural refinement and rapidly predicts electronic band energies.",
   "why": "It drastically accelerates first-principles computational workflows using natural-language requests and machine learning."
+ },
+ "https://arxiv.org/abs/2611.26395": {
+  "brief": "This paper introduces non-binary detector error models for quantum error correction, which model circuit errors using original alphabets to create more compact Tanner graphs with fewer edges.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.26447": {
+  "brief": "This paper introduces Rapids, a streaming neural decoder co-designed with FPGAs that processes syndrome measurements in under a microsecond while significantly reducing logical error rates.",
+  "date": "2026-12-08"
+ },
+ "https://arxiv.org/abs/2611.26506": {
+  "brief": "This paper shows that the decoding performance of quantum error correction under disordered noise is primarily determined by a few information-theoretic functionals, specifically entropy and Bhattacharyya coefficients.",
+  "date": "2026-12-08"
  },
  "https://arxiv.org/abs/2611.27300": {
   "date": "2026-11-24",
