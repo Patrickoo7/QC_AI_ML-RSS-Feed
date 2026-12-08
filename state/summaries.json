@@ -489,35 +489,45 @@
   "summary": "Researchers developed a machine learning surrogate model that efficiently predicts the dynamical landscape of quantum systems using limited data from digital quantum simulations. Tested on large spin systems up to 64 qubits, the model accurately mapped complex behaviors across parameter spaces that are usually too costly to explore.",
   "why": "This machine learning approach drastically reduces the computational cost of exploring complex quantum many-body dynamics, enabling broader scientific discovery."
  },
+ "https://arxiv.org/abs/2612.06721": {
+  "date": "2026-12-08",
+  "summary": "Researchers investigated how to best allocate a training budget when extending text-based language models to understand audio. They compared a \"text-first\" approach (starting with a text model and adding audio later) against training on text and audio simultaneously from scratch under the same budget. The results show that training from scratch on both modalities generally achieves a better balance between text and audio performance.",
+  "why": "This finding challenges the common practice of building audio language models from existing text models, potentially guiding more efficient model design in the future."
+ },
  "https://arxiv.org/abs/2612.06726": {
   "date": "2026-12-08",
   "summary": "The authors introduced AWE-bench, a new benchmark to test how reliably AI language model agents can edit the internal weights of another language model. Testing multiple editors showed that successfully making these edits is rare, rarely repeats consistently, and often fails strict auditing standards. Only a few top models achieved numeric success under specific conditions.",
   "why": "It highlights the current limitations and unreliability of using AI agents to autonomously modify and improve language model architectures directly."
+ },
+ "https://arxiv.org/abs/2612.06827": {
+  "date": "2026-12-08",
+  "summary": "Researchers introduced an experimental framework and benchmark to test how well AI language model agents manage and update external memories when source records change. They evaluated different memory-management approaches and models on tasks like deletion and invalidation, finding varying success rates across different systems.",
+  "why": "Improving memory control helps AI agents reliably update past plans and summaries without retaining outdated or forbidden information."
  },
  "https://arxiv.org/abs/2612.07372": {
   "date": "2026-12-08",
   "summary": "Researchers adapted an iterative AI agent loop—where a large language model proposes, executes, and evaluates code changes—to forecasting tasks. Using a strict, frozen evaluation setup on the M5 competition benchmark, the automated system successfully reduced forecasting error and discovered effective modeling strategies. It also logged its tested and rejected ideas during the process.",
   "why": "It demonstrates how autonomous AI loops can be successfully adapted to time-series forecasting without succumbing to data leakage or overfitting."
  },
- "https://arxiv.org/abs/2612.07454": {
-  "date": "2026-12-08",
-  "summary": "Researchers studied how to implement efficient fault-tolerant quantum computers using quantum low-density parity-check (qLDPC) codes on reconfigurable neutral-atom arrays. By compiling logical circuits and analyzing atom movement, they estimated an implementation cost of 101,900 physical qubits and 180 days for a low-qubit ECC-256 algorithm benchmark.",
-  "why": "This research provides concrete resource estimates and hardware-aware scheduling for building scalable quantum processors using neutral-atom technology."
- },
- "https://arxiv.org/abs/2612.07490": {
-  "date": "2026-12-08",
-  "summary": "The paper introduces CUmulant NEural networks (CUNEs), a type of graph neural network that uses fourth-order cumulants (advanced statistical measures) to capture complex, multi-way data relationships. The authors prove that CUNEs are stable against estimation errors and show they outperform existing neural and algebraic baselines on both synthetic and real electrocardiography data.",
-  "why": "It provides a more powerful and stable way for neural networks to learn hidden data structures, especially in settings where training labels are scarce."
- },
- "https://arxiv.org/abs/2612.07634": {
-  "date": "2026-12-08",
-  "summary": "The authors introduced Spectral Recovery Learning (SRL), a framework for measurement-free quantum error correction that uses quantum autoencoders to reconstruct noisy quantum states in the Pauli transfer matrix representation. Tested on an IBM Heron device, SRL matched or exceeded conventional error correction methods across various noise models.",
-  "why": "This approach offers a more efficient optimization landscape for quantum error correction, potentially improving quantum hardware performance during extended storage times."
- },
  "https://arxiv.org/abs/2612.07814": {
   "date": "2026-12-08",
   "summary": "Researchers trained an AI agent called Feynman-0 Flash on physics research tasks using reinforcement learning (a trial-and-error training method using rewards). Although trained only on physics, the model improved its scores across all five tested benchmarks, including general coding and terminal tasks. The case analysis suggests this training builds general research skills like checking outputs and sustained effort.",
   "why": "It shows that training an AI agent on a single well-specified scientific domain can practically improve its reasoning and problem-solving skills across entirely different domains."
+ },
+ "https://arxiv.org/abs/2612.10090": {
+  "date": "2026-12-08",
+  "summary": "Researchers demonstrated an integrated system that coordinates real-time quantum error decoding and hardware control to execute non-Clifford logical circuits. By combining a CPU decoder with an embedded controller decoder, they achieved ultra-low processing latencies well under a microsecond.",
+  "why": "Real-time, low-latency control and decoding are vital for executing complex quantum algorithms and error correction on physical quantum hardware."
+ },
+ "https://arxiv.org/abs/2612.10436": {
+  "date": "2026-12-08",
+  "summary": "Researchers developed WideBP, a parallel decoding method for quantum error correction that uses an ensemble of belief propagation decoders to prune degenerate faults. Tested on specific quantum codes, WideBP dramatically outperformed existing decoders in both speed and accuracy while fitting within tight hardware timing limits.",
+  "why": "It provides a fast, hardware-friendly decoding approach that meets the strict sub-microsecond latency requirements of superconducting quantum processors."
+ },
+ "https://arxiv.org/abs/2612.10464": {
+  "date": "2026-12-08",
+  "summary": "Researchers introduced P241, a new high-rate quantum code that packs 970 logical qubits into a single block of 2892 data qubits. Simulations showed it required fewer physical qubits and achieved lower task failure probabilities compared to existing smaller codes.",
+  "why": "It demonstrates a scalable way to store a large number of logical qubits efficiently, which is a major stepping stone for fault-tolerant quantum computing."
  },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
@@ -569,15 +579,15 @@
   "summary": "An overview by Jeff Barg explores how Clay builds go-to-market infrastructure for AI agents, discussing how small budgets can qualify companies globally and examining user frustrations with model selectors.",
   "why": "It offers practical insights into the infrastructure and user experience challenges involved in deploying commercial AI agents."
  },
- "https://latent.space/p/how_to_build_a_factory_for_one_patient_fred_parietti_multiply_labs": {
-  "date": "2026-12-08",
-  "summary": "This blog post explores Multiply Labs through a discussion with cofounder and CEO Fred Parietti about building robotic factories designed for single-patient production runs. It looks at what manufacturing looks like when an entire production line creates a product for just one person.",
-  "why": "It showcases how robotics can enable highly personalized manufacturing and medicine."
- },
  "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i": {
   "date": "2026-11-28",
   "summary": "In a podcast discussion, G2i founder Gabe Greenberg explains how artificial intelligence labs decide whether to pay extra for exclusive training data or accept discounts for shared data. He also discusses how small initial pilot orders typically grow into larger contracts.",
   "why": "It sheds light on the growing, behind-the-scenes market economics that power the development of frontier artificial intelligence models."
+ },
+ "https://latent.space/p/multiply": {
+  "date": "2026-12-08",
+  "summary": "Multiply Labs is applying robotics to personal cell therapy, aiming to solve the challenge of custom medical treatments where each batch is meant for just one patient. The goal is to achieve mass-production economics for treatments that are currently unique and expensive.",
+  "why": "Automating personalized manufacturing could make life-saving individualized cell therapies much more accessible and affordable."
  },
  "https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207": {
   "date": "2026-12-08",
@@ -859,6 +869,11 @@
   "summary": "A new physics study suggests that gravity, which normally attracts objects together, might be able to repel them in the quantum realm. The concept relies on quantum superposition, a phenomenon where a particle can exist in multiple locations simultaneously.",
   "why": "This theoretical finding offers a fascinating new perspective on how gravity might interact with the quirky rules of quantum mechanics."
  },
+ "https://phys.org/news/2026-12-ion-detector-mimics-unruh-effect.html": {
+  "date": "2026-12-08",
+  "summary": "Researchers used a trapped-ion detector to mimic the time-like Unruh effect, a physics phenomenon connecting relativity and quantum mechanics. The original 1976 theory predicts that a fast-accelerating detector in empty space should perceive a warm bath of particles.",
+  "why": "It demonstrates how theoretical physics concepts can be tested using modern quantum hardware like trapped ions."
+ },
  "https://phys.org/news/2026-12-midpoint-amplifier-key-barrier-distance.html": {
   "date": "2026-12-05",
   "summary": "Griffith University researchers demonstrated a midpoint amplifier designed to boost quantum communication signals. This approach addresses the major challenge of signal loss over long distances.",
@@ -898,11 +913,6 @@
   "date": "2026-11-04",
   "summary": "Alice & Bob demonstrated macroscopic bit-flip lifetimes exceeding one hour on their bosonic cat-qubit hardware. Their single-qubit device and 12-qubit Helium 2 processor achieved idle lifetimes ranging from 44 minutes to over four hours. This validates their fault-tolerant architecture and brings them closer to active logical error correction.",
   "why": "This breakthrough provides crucial experimental validation that could significantly reduce the hardware overhead needed for fault-tolerant quantum computing."
- },
- "https://quantumcomputingreport.com/anderon-and-rigetti-computing-sign-300mm-wafer-manufacturing-agreement-following-first-processor-tapeout": {
-  "date": "2026-12-08",
-  "summary": "Anderon and Rigetti Computing have signed an agreement to scale commercial production of Rigetti's superconducting quantum processors at Anderon's New York facility. The partnership utilizes a $1 billion CHIPS Act award to advance domestic quantum manufacturing and supply-chain scalability.",
-  "why": "This partnership strengthens domestic manufacturing capacity for scalable, commercial quantum hardware."
  },
  "https://quantumcomputingreport.com/bmo-demonstrates-quantum-utility-in-game-theoretic-machine-learning-feature-selection-on-ibm-nighthawk-r2": {
   "date": "2026-11-21",
@@ -994,11 +1004,6 @@
   "summary": "IonQ has acquired Elisity for $1.15 billion to combine zero-trust cybersecurity with its own quantum security technologies. This move allows IonQ to enter the enterprise IT security market by offering both real-time breach containment and quantum-resistant encryption.",
   "why": "It expands IonQ's business into enterprise IT security and addresses both immediate and long-term data protection needs."
  },
- "https://quantumcomputingreport.com/ionq-wins-12-9-million-16-7-million-usd-uk-proqure-contract-to-build-256-qubit-octet-system-at-nqcc": {
-  "date": "2026-12-08",
-  "summary": "IonQ has won a £12.9 million contract to build a 256-qubit quantum computer named OCTET at the UK's National Quantum Computing Centre. The system will focus on high gate fidelity—meaning accuracy in quantum operations—and stability for UK researchers and businesses.",
-  "why": "It expands national access to advanced, high-qubit quantum computing hardware for research and commercial development."
- },
  "https://quantumcomputingreport.com/iqm-and-amd-demonstrate-reproducible-hybrid-qpu-gpu-chemistry-workflow-using-rocm": {
   "date": "2026-11-20",
   "summary": "IQM Quantum Computers and AMD demonstrated a hybrid workflow combining a 20-qubit quantum processor with AMD graphics processing units to calculate molecular ground-state energies. The resulting open-source tool offers a reproducible multi-vendor solution for supercomputing centers.",
@@ -1023,6 +1028,11 @@
   "date": "2026-12-04",
   "summary": "NEC successfully demonstrated Japan's first outdoor, fiber-free quantum key distribution during the daytime over a 340-meter distance. The continuous-variable system operates reliably across various weather conditions without requiring single-photon detectors.",
   "why": "This robust approach advances secure communications for critical infrastructure and sets the foundation for satellite-to-ground quantum cryptography."
+ },
+ "https://quantumcomputingreport.com/nord-quantique-expands-series-a-financing-to-us64-million-at-us1-4-billion-valuation": {
+  "date": "2026-12-08",
+  "summary": "Quantum computing developer Nord Quantique has closed its Series A financing round at $64 million, reaching a valuation of $1.4 billion. The Canadian-backed funding will help advance their superconducting processors toward fault-tolerant quantum systems by 2030.",
+  "why": "This substantial capital injection highlights growing investor confidence in scalable, fault-tolerant quantum hardware development."
  },
  "https://quantumcomputingreport.com/nvidia-demonstrates-groq-3-lpx-quantum-error-correction-decoding-and-expands-ecosystem-partnerships-at-gtc-d-c": {
   "date": "2026-12-02",
@@ -1123,6 +1133,11 @@
   "date": "2026-12-01",
   "summary": "Quantum error correction developer Riverlane has raised $140 million in Series D funding, pushing its valuation past $1.2 billion. Led by Planet First Partners with backing from companies like NVIDIA and AMD Ventures, the funding will help commercialize and globally expand its Deltaflow and Deltakit technologies.",
   "why": "This major investment highlights growing commercial confidence in solving the critical quantum error correction bottleneck."
+ },
+ "https://quantumcomputingreport.com/riverlane-selected-to-provide-quantum-error-correction-across-six-uk-proqure-phase-1-projects": {
+  "date": "2026-12-08",
+  "summary": "Riverlane has been chosen to provide its Deltaflow quantum error correction stack for six UK ProQure Phase 1 projects. The initiative integrates the software across five different qubit types with major hardware providers to support the UK's future fault-tolerant quantum computers.",
+  "why": "This partnership helps bridge the gap between software and diverse hardware platforms to advance the UK's national quantum computing roadmap."
  },
  "https://quantumcomputingreport.com/sandia-and-quantinuum-introduce-logical-gate-set-tomography-to-map-fault-tolerant-qubit-noise": {
   "date": "2026-11-01",
@@ -1293,6 +1308,11 @@
   "date": "2026-12-07",
   "summary": "A new feature called Datasette Apps allows users to build custom HTML and JavaScript applications directly inside Datasette. These apps run in a secure sandbox with controlled access to query attached databases, as demonstrated by building a pelican sightings dashboard.",
   "why": "It provides a lightweight way to create interactive custom dashboards and tools directly on top of structured data."
+ },
+ "https://simonwillison.net/2026/Dec/7/llm": {
+  "date": "2026-12-08",
+  "summary": "The author updated the LLM command-line tool with two main features: native support for displaying AI model reasoning tokens, and a command to run prompts against any OpenAI-compatible API endpoint. A demonstration also showcased local model execution and a new interface for managing available models within Datasette.",
+  "why": "These updates make it easier for developers to interact with and manage various language models and local AI endpoints directly from their terminal."
  },
  "https://simonwillison.net/2026/Dec/7/llm-ui-smells": {
   "date": "2026-12-08",
@@ -1969,6 +1989,11 @@
   "summary": "Korea Quantum Computing (KQC Korea) and KEPCO KDN have signed a non-binding memorandum of understanding regarding cooperation in quantum security and computing. KQC helps enterprises adopt quantum computing and quantum-safe security solutions.",
   "why": "It fosters regional adoption of quantum technologies and security measures within the energy and ICT sectors."
  },
+ "https://thequantuminsider.com/2026/12/07/nord-quantique-more-than-doubles-series-a-to-us64-million-as-additional-investors-join": {
+  "date": "2026-12-08",
+  "summary": "Nord Quantique announced the second close of its Series A funding round, bringing the total to $64 million alongside additional support from government and defense programs. This builds upon an initial $30 million close and non-dilutive funding from sources like DARPA.",
+  "why": "Securing diverse financial backing helps accelerate the company's path toward building practical quantum computers."
+ },
  "https://thequantuminsider.com/2026/12/07/orca-computing-11-8-million-uk-contract-photonic-quantum-computer": {
   "date": "2026-12-08",
   "summary": "ORCA Computing has won an £11.8 million contract under the UK government's ProQure programme to accelerate the development and deployment of its photonic quantum computers, which use light particles. The funding will support validating and deploying these technologies in the UK.",
@@ -2033,6 +2058,11 @@
   "date": "2026-12-06",
   "summary": "The non-profit arts venue Pioneer Works faced severe criticism from resident artists and the community after hosting a holiday party for data analytics company Palantir. The backlash resulted in the venue issuing an apology and canceling its upcoming literary arts festival.",
   "why": "It highlights the growing tensions and ethical clashes between local arts communities and tech companies involved in defense and security work."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect": {
+  "date": "2026-12-08",
+  "summary": "Tech giants OpenAI, Nvidia, Microsoft, and Notion are backing a new initiative to connect AI agents across different platforms. The companies have committed to adopting \"Interoperable Context\" standards, which let different AI agents share skills, plugins, and instructions with one another.",
+  "why": "This collaboration could pave the way for a more integrated ecosystem where AI agents from various companies can seamlessly work together."
  },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
