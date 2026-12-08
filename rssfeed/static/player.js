@@ -551,7 +551,43 @@ function toggleSettings() {
 
 // --- wire up ------------------------------------------------------------------------------
 
+// --- is the front page up to date? ---------------------------------------------------
+
+/** The date (YYYY-MM-DD) and minutes past midnight of `now` in `timeZone`. */
+export function localNow(now, timeZone) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(now).map(p => [p.type, p.value]));
+  return { date: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+}
+
+/** The edition the front page should show at `now`: today's once `readyBy` (HH:MM) has passed, else yesterday's. */
+export function expectedEdition(now, timeZone, readyBy) {
+  const { date, minutes } = localNow(now, timeZone);
+  const [h, m] = String(readyBy || "06:00").split(":").map(Number);
+  if (minutes >= h * 60 + (m || 0)) return date;
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+function freshnessBanner() {
+  const f = CONFIG.freshness;
+  if (!f) return;
+  const latest = CONFIG.edition?.iso || "";
+  let expected;
+  try { expected = expectedEdition(new Date(), f.timezone, f.ready_by); } catch { return; }
+  if (latest >= expected) return;
+  const text = latest
+    ? `No briefing yet today: the latest is from ${CONFIG.edition.date}. The daily run may have failed.`
+    : "No briefing has been published yet.";
+  const banner = el("div", { class: "stale-banner", role: "status" }, "⚠️ ", text);
+  if (f.runs_url) banner.append(" ", el("a", { href: f.runs_url, target: "_blank", rel: "noopener" }, "Check the daily run ↗"));
+  document.querySelector("main")?.prepend(banner);
+}
+
 function init() {
+  freshnessBanner();
   const cards = document.querySelectorAll("article.story");
   if (!cards.length) return;
   document.addEventListener("click", e => {

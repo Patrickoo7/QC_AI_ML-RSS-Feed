@@ -75,6 +75,8 @@ jobs:
 
   deploy:
     needs: build
+    # Only main publishes the site: test runs started on another branch build but never deploy.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -82,3 +84,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+      # Failure alerts (optional): healthchecks.io emails you if this ping doesn't arrive
+      # by ~05:50 IST, whatever went wrong. See "Alerts" in the README.
+      - name: Tell the health check the briefing is out
+        if: ${{ inputs.dry_run != true }}
+        env:
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+        run: |
+          if [ -z "$HEALTHCHECK_URL" ]; then echo "No HEALTHCHECK_URL secret; skipping."; exit 0; fi
+          curl -fsS -m 10 --retry 3 -o /dev/null "$HEALTHCHECK_URL" || echo "::warning::Couldn't reach the health check"
+
+  alert:
+    # A step failed: tell the health check right away instead of waiting for the missed ping.
+    needs: [build, deploy]
+    if: failure() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$HEALTHCHECK_URL" ]; then echo "No HEALTHCHECK_URL secret; skipping."; exit 0; fi
+          curl -fsS -m 10 --retry 3 -o /dev/null --data-raw "The daily briefing run failed: $RUN_URL" "$HEALTHCHECK_URL/fail" || true
