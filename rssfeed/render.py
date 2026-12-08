@@ -258,7 +258,7 @@ def build_digest_rss(digests: list, config: Config, now: datetime) -> bytes:
 
 
 def player_config(config: Config, edition: Edition | None = None, latest: bool = False,
-                  label: str = "", intro: str = "") -> str:
+                  label: str = "", intro: str = "", root: str = "") -> str:
     """JSON for the page's reader/listen script (static/player.js).
 
     On the front page (`latest`), the script also warns when the newest edition is older
@@ -269,6 +269,10 @@ def player_config(config: Config, edition: Edition | None = None, latest: bool =
     if edition:
         data["edition"] = {"date": pretty_date(edition.date), "iso": edition.date,
                            "opportunities": len(edition.opportunities)}
+        if config.audio.enabled:
+            # The recorded briefing, if one was made: audio/DATE.json (chapters) and .mp3.
+            data["edition"]["audio"] = f"{root}audio/{edition.date}"
+            data["podcast"] = f"{root}podcast.xml"
     if label:
         data["label"] = label            # the player bar's button text, e.g. "Play this digest"
     if intro:
@@ -391,7 +395,8 @@ def write_site(editions: list[Edition], config: Config, results: list[FetchResul
         html = render_edition(edition, config, prev_day, next_day, archive_prefix="", targets=targets, root="../",
                               digest=by_id.get(edition.digest))
         (out / "archive" / f"{edition.date}.html").write_text(
-            page(config, html, "../", pretty_date(edition.date), script_config=player_config(config, edition)),
+            page(config, html, "../", pretty_date(edition.date),
+                 script_config=player_config(config, edition, root="../")),
             encoding="utf-8")
 
     if editions:
