@@ -85,6 +85,8 @@ class Settings:
     skip_arxiv_replacements: bool = True
     request_timeout: int = 30
     user_agent: str = "QC-AI-Daily-Briefing/1.0"
+    repo_url: str = ""             # the GitHub repository (for "check the daily run" links)
+    ready_by: str = "05:45"        # local time by which today's edition should be out
 
     @property
     def tz(self) -> ZoneInfo:

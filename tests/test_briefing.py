@@ -226,6 +226,37 @@ def test_unreadable_and_redirected_replies(config, monkeypatch):
         providers.chat_json("sys", {"items": [{"id": "0", "title": "t"}]})
 
 
+def test_brief_outage_gets_one_more_try(config, items, monkeypatch):
+    monkeypatch.setenv("FIRST_KEY", "k1")
+    monkeypatch.setenv("SECOND_KEY", "k2")
+    waits = []
+    monkeypatch.setattr(summarize_mod.time, "sleep", waits.append)
+    answers = [FakeResp(status=503)]                     # Gemini overloaded once, then fine
+
+    def first(batch):
+        return answers.pop(0) if answers else reply([{"id": b["id"], "summary": "ok", "why": "w"} for b in batch])
+
+    api = FakeAPI(monkeypatch, first=first)
+    assert summarize(items[:4], config.summaries, SummaryCache(), "2026-10-28") == 4
+    assert [c[0] for c in api.calls] == ["first", "first", "first"]   # retried, never needed "second"
+    assert summarize_mod.RETRY_WAIT in waits
+
+
+def test_retry_wait_rules():
+    def err(status, headers=None, text=""):
+        return requests.HTTPError(str(status), response=FakeResp(status=status, text=text) if headers is None
+                                  else type("R", (), {"status_code": status, "headers": headers, "text": text})())
+
+    assert summarize_mod.retry_wait(requests.Timeout("slow")) == summarize_mod.RETRY_WAIT
+    assert summarize_mod.retry_wait(err(502)) == summarize_mod.RETRY_WAIT
+    assert summarize_mod.retry_wait(err(429, {"Retry-After": "20"})) == 20
+    assert summarize_mod.retry_wait(err(429, {"Retry-After": "3600"})) is None     # daily quota: move on
+    assert summarize_mod.retry_wait(err(429, text='{"retryDelay": "17s"}')) == 17
+    assert summarize_mod.retry_wait(err(429, text="Rate limit exceeded: free-models-per-min")) == 30
+    assert summarize_mod.retry_wait(err(429, text="free-models-per-day")) is None
+    assert summarize_mod.retry_wait(err(401)) is None
+
+
 def test_pick_model():
     gemini = ["gemini-2.0-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-flash-lite-preview",
               "gemini-2.5-pro", "text-embedding-004"]
@@ -348,6 +379,24 @@ def test_same_day_run_fills_missing_summaries(tmp_path, monkeypatch):
     assert len(api.calls) == calls
 
 
+def test_next_day_fills_yesterdays_missing_summaries(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "fetch_all", fake_fetch)
+    base = ["--config", str(CONFIG), "--root", str(tmp_path), "--out", str(tmp_path / "public"),
+            "--opportunities", str(FIXTURES / "none.yaml")]
+    day1 = tmp_path / "editions" / "2026-10-28.json"
+
+    api = FakeAPI(monkeypatch)
+    assert cli.main(base, now=NOW) == 0                       # providers down: no summaries on day 1
+    assert api.calls == []
+
+    monkeypatch.setenv("FIRST_KEY", "k1")
+    assert cli.main(base, now=NOW + timedelta(days=1)) == 0   # next morning: yesterday's gaps filled
+    e = json.loads(day1.read_text())
+    picks = e["top"] + [i for v in e["sections"].values() for i in v]
+    assert picks and all(p["summary"].startswith("first: ") for p in picks)
+    assert "first: " in (tmp_path / "public" / "archive" / "2026-10-28.html").read_text()
+
+
 def test_reader_and_listen_on_edition_pages(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "fetch_all", fake_fetch)
     assert run(tmp_path) == 0
@@ -363,9 +412,69 @@ def test_reader_and_listen_on_edition_pages(tmp_path, monkeypatch):
     assert 'src="../static/player.js"' in archived and "briefing-config" in archived
     assert (out / "static" / "player.js").exists() and (out / "static" / "player.css").exists()
 
+    # Only the front page asks the script to warn when the newest edition is out of date.
+    assert config["edition"]["iso"] == "2026-10-28"
+    assert config["freshness"] == {"timezone": "Asia/Kolkata", "ready_by": "05:45", "runs_url": ""}
+    archived_config = json.loads(archived.split('type="application/json">')[1].split("</script>")[0])
+    assert "freshness" not in archived_config
+
 
 def test_player_config_cannot_break_out_of_script(config):
     from rssfeed.render import player_config
     config.reader.worker_url = "https://x.example/</script><script>alert(1)</script>"
     html = player_config(config)
     assert html.count("</script>") == 1
+
+
+# --- fetching: retries and arXiv pacing ---
+
+class FakeResponse:
+    def __init__(self, status=200, content=b"", headers=None):
+        self.status_code, self.content, self.headers = status, content, headers or {}
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            resp = requests.Response()
+            resp.status_code = self.status_code
+            raise requests.HTTPError(f"{self.status_code} error", response=resp)
+
+
+def test_fetch_retries_rate_limits_and_server_errors(config, monkeypatch):
+    from rssfeed import fetch as fetch_mod
+    feed = (FIXTURES / "arxiv_quant_ph.xml").read_bytes()
+    replies = [FakeResponse(429, headers={"Retry-After": "7"}), FakeResponse(503), FakeResponse(200, feed)]
+    waits = []
+    monkeypatch.setattr(fetch_mod.requests, "get", lambda url, **kw: replies.pop(0))
+    monkeypatch.setattr(fetch_mod.time, "sleep", waits.append)
+
+    result = fetch_mod.fetch_source(config.sources[0], config.settings)
+    assert result.error is None and result.entries
+    assert waits == [7, fetch_mod.RETRY_WAITS[1]]                # Retry-After wins, then the default wait
+
+    replies[:] = [FakeResponse(429)] * 3                         # still refused after every retry
+    result = fetch_mod.fetch_source(config.sources[0], config.settings)
+    assert result.error and "429" in result.error
+
+    replies[:] = [FakeResponse(404)]                             # not temporary: no retry
+    waits.clear()
+    assert fetch_mod.fetch_source(config.sources[0], config.settings).error and waits == []
+
+
+def test_arxiv_api_sources_are_fetched_one_at_a_time(config, monkeypatch):
+    from dataclasses import replace
+    from rssfeed import fetch as fetch_mod
+    api = "https://export.arxiv.org/api/query?search_query=cat:quant-ph"
+    sources = [replace(config.sources[0], name="API one", url=api + "&a"), config.sources[1],
+               replace(config.sources[0], name="API two", url=api + "&b")]
+    calls, waits = [], []
+
+    def fake_fetch_source(source, settings):
+        calls.append(source.name)
+        return FetchResult(source, ["entry"])
+
+    monkeypatch.setattr(fetch_mod, "fetch_source", fake_fetch_source)
+    monkeypatch.setattr(fetch_mod.time, "sleep", waits.append)
+    results = fetch_mod.fetch_all(sources, config.settings)
+    assert [r.source.name for r in results] == [s.name for s in sources]   # original order kept
+    assert calls.index("API one") < calls.index("API two")
+    assert waits == [fetch_mod.ARXIV_API_GAP]                    # a pause between the two API requests

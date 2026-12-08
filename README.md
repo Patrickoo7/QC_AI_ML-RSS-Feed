@@ -23,7 +23,7 @@ Every morning a GitHub Action collects new research papers, industry news and la
 - **Where opportunities come from** (all set in [`opportunities.yaml`](opportunities.yaml)):
   - **Listing pages** such as EURAXESS, AcademicTransfer, TU Delft, Quantiki and AcademicJobsOnline. Links that look like postings are picked up.
   - **Quantum companies' job boards** (Riverlane, QuEra, Alice & Bob, IQM…). Each company's board is found automatically on Greenhouse, Lever, Ashby, Workable or Recruitee. Only QEC roles and research, student or internship roles are kept.
-  - **A watchlist of recurring programs that have no feed** (OIST internship, Swiss Government Excellence Scholarships, IMPRS Munich, QuTech, QOSF…). Each page is checked daily and flagged **Page updated** when its application details change.
+  - **A watchlist of recurring programs that have no feed** (OIST internship, Swiss Government Excellence Scholarships, IMPRS Munich, QuTech, Unitary Foundation grants…). Each page is checked daily and flagged **Page updated** when its application details change.
   - **Opportunity-like items in the daily news**, e.g. "… opens PhD positions in QEC".
 - **What each opportunity is tagged with:**
   - type
@@ -85,7 +85,7 @@ GitHub's own scheduler often starts runs hours late, so a free external timer st
    - Copy the token (it starts with `github_pat_`).
 2. **Create the job on [cron-job.org](https://cron-job.org)** (free account) with **Create cronjob**:
    - **URL:** `https://api.github.com/repos/Patrickoo7/QC_AI_ML-RSS-Feed/actions/workflows/daily.yml/dispatches`
-   - **Schedule:** every day at **00:10 UTC** (= **05:40 IST**), so the edition is ready by about 05:45 IST.
+   - **Schedule:** every day at **00:00 UTC** (= **05:30 IST**), so the edition is ready by about 05:35 IST.
    - **Advanced → Request method:** `POST`
    - **Advanced → Headers:**
      - `Authorization`: `Bearer <your token>`
@@ -95,7 +95,26 @@ GitHub's own scheduler often starts runs hours late, so a free external timer st
    - Turn on failure notifications, so you get an email if a run can't be started (e.g. the token expired).
 3. **Test it:** use **Test run** on cron-job.org. It should return status **204**, and a new run should appear under **Actions → Daily briefing** within seconds.
 
-arXiv publishes its nightly batch at about 05:30 IST during US summer time and 06:30 IST during US winter time. So in winter, a 05:40 run is before that night's papers, and they appear in the next morning's edition instead. Nothing is lost.
+arXiv publishes its nightly batch at about 05:30 IST during US summer time and 06:30 IST during US winter time. So in winter, a 05:30 run is before that night's papers, and they appear in the next morning's edition instead. Nothing is lost.
+
+### Alerts (free, recommended)
+
+If a morning's briefing isn't published, for any reason (a billing problem, GitHub Pages switched off, an expired token, the timer not firing), you get an email by about 05:50 IST.
+
+1. Sign up at [healthchecks.io](https://healthchecks.io) (free).
+2. **Add Check** and give it a name, e.g. "QC AI briefing". Under **Schedule**, choose **Cron**:
+   - **Cron expression:** `0 0 * * *`
+   - **Time zone:** UTC
+   - **Grace time:** 20 minutes
+3. Copy the check's ping URL (it starts with `https://hc-ping.com/`).
+4. In this repo, go to **Settings → Secrets and variables → Actions → New repository secret** and add `HEALTHCHECK_URL` with the ping URL as its value.
+5. Optional: under **Integrations** you can add Telegram, Signal, Slack or the mobile app. Email is on by default.
+
+After each successful run the workflow pings the check. If a step fails, it reports the failure straight away. Without the secret, these steps are skipped.
+
+Two more warnings need no setup:
+- The front page shows a banner when today's edition is still missing at 05:45 IST, with a link to the runs.
+- GitHub can email you when a run fails: **github.com/settings/notifications → Actions →** *Only notify for failed workflows*. This doesn't cover runs that never start (e.g. billing problems), which is why the health check is worth having.
 
 ### AI summary keys (free)
 
@@ -128,7 +147,7 @@ fetch sources ─▶ clean + dedupe ─▶ drop already-shown items (state/seen.
 | `rssfeed/jobboards.py` | Company job-board adapters, listing-page link extraction, page change detection |
 | `rssfeed/render_opps.py` | The tracker page, the edition section and `opportunities.xml` |
 | `rssfeed/render.py` | Today's page, archive pages, `feed.xml`, `sources.opml`, `status.json` |
-| `.github/workflows/daily.yml` | The daily schedule, the commit-back step and the Pages deploy |
+| `.github/workflows/daily.yml` | The daily run: build, commit-back, Pages deploy (from `main` only) and the health-check ping |
 
 ### How items are chosen
 

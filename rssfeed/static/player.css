@@ -10,6 +10,14 @@
 
 article.story.reading, .reader-page .reading { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
 
+/* Front page: warning when today's edition is missing */
+.stale-banner { margin: 18px 0 0; padding: 10px 14px; border-radius: 10px; font-size: 0.92rem;
+                background: #fff4e5; color: #6b3a00; border: 1px solid #f0c27b; }
+.stale-banner a { color: inherit; font-weight: 600; }
+@media (prefers-color-scheme: dark) {
+  .stale-banner { background: #2e2210; color: #f6d39a; border-color: #6b4a1a; }
+}
+
 /* Player bar, fixed at the bottom of the page */
 body.has-player { padding-bottom: 76px; }
 .player-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center;

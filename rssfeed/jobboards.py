@@ -139,23 +139,48 @@ ADAPTERS = {"greenhouse": _greenhouse, "lever": _lever, "ashby": _ashby, "workab
             "recruitee": _recruitee, "smartrecruiters": _smartrecruiters, "personio": _personio, "breezy": _breezy}
 
 
+class BoardUnavailable(RuntimeError):
+    """The remembered board had a bad day (timeout, rate limit, server error, or no jobs listed).
+
+    The board is kept and tried again on the next run; it is not searched for again.
+    """
+
+
+def is_temporary(exc: Exception) -> bool:
+    """A timeout, connection problem, rate limit or server error: worth trying again later."""
+    if isinstance(exc, (requests.Timeout, requests.ConnectionError)):
+        return True
+    response = getattr(exc, "response", None)
+    return isinstance(exc, requests.HTTPError) and response is not None and (
+        response.status_code == 429 or response.status_code >= 500)
+
+
 def fetch_company(name: str, slugs: list[str], known: str | None, settings: Settings) -> tuple[list[dict], str]:
     """Jobs for one company and the "platform:slug" that served them.
 
     Tries the remembered board first, then every platform/slug combination.
-    Raises if nothing answers with at least one job.
+    Raises BoardUnavailable if the remembered board has a temporary problem (or lists no
+    jobs and no other board does), and LookupError if nothing answers with at least one job.
     """
     candidates = [known] if known else []
     candidates += [f"{p}:{s}" for s in slugs for p in PLATFORMS if f"{p}:{s}" != known]
+    empty_known = False
     for board in candidates:
         platform, slug = board.split(":", 1)
         try:
             jobs = [j for j in ADAPTERS[platform](slug, settings) if j["title"] and j["link"]]
-        except Exception:
+        except Exception as exc:
+            if board == known and is_temporary(exc):
+                raise BoardUnavailable(f"{board} temporarily unavailable ({exc})") from exc
             continue
         if jobs:
             log.info("%-40s %3d jobs (%s)", name, len(jobs), board)
             return jobs, board
+        empty_known = empty_known or board == known
+    if empty_known:
+        # The board still answers but lists nothing today: keep it (and the postings we
+        # know of) rather than forgetting it for a week.
+        raise BoardUnavailable(f"{known} listed no jobs today")
     raise LookupError(f"no job board found (tried {len(candidates)} platform/name combinations)")
 
 

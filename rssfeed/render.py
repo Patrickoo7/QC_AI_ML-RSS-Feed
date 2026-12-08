@@ -140,11 +140,20 @@ def render_archive(editions: list[Edition]) -> str:
         else '<p class="empty">No editions yet.</p>'
 
 
-def player_config(config: Config, edition: Edition | None = None) -> str:
-    """JSON for the page's reader/listen script (static/player.js)."""
+def player_config(config: Config, edition: Edition | None = None, latest: bool = False) -> str:
+    """JSON for the page's reader/listen script (static/player.js).
+
+    On the front page (`latest`), the script also warns when the newest edition is older
+    than it should be, i.e. the daily run didn't publish today's.
+    """
+    s = config.settings
     data = {"reader": {"services": config.reader.services, "worker_url": config.reader.worker_url}}
     if edition:
-        data["edition"] = {"date": pretty_date(edition.date), "opportunities": len(edition.opportunities)}
+        data["edition"] = {"date": pretty_date(edition.date), "iso": edition.date,
+                           "opportunities": len(edition.opportunities)}
+    if latest:
+        data["freshness"] = {"timezone": s.timezone, "ready_by": s.ready_by,
+                             "runs_url": f"{s.repo_url.rstrip('/')}/actions/workflows/daily.yml" if s.repo_url else ""}
     # Escape "<" so the JSON can't close the <script> element early.
     return ('<script id="briefing-config" type="application/json">'
             + json.dumps(data).replace("<", "\\u003c") + "</script>")
@@ -260,7 +269,7 @@ def write_site(editions: list[Edition], config: Config, results: list[FetchResul
         index = '<p class="empty">The first edition hasn\'t been built yet.</p>'
     (out / "index.html").write_text(
         page(config, index, "", "Today", footer,
-             script_config=player_config(config, editions[0] if editions else None)),
+             script_config=player_config(config, editions[0] if editions else None, latest=True)),
         encoding="utf-8")
     shutil.copytree(STATIC, out / "static", dirs_exist_ok=True)
     (out / "archive.html").write_text(page(config, render_archive(editions), "", "Archive", footer), encoding="utf-8")

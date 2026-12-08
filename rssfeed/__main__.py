@@ -42,18 +42,32 @@ def update_opportunities(args, config, store: Store, items, today: str, provider
     return tracker, opp_cfg, statuses
 
 
-def top_up_summaries(edition, config, store: Store, providers: Providers, today: str, args) -> int:
-    """On a later run the same day, summarise picks that the first run couldn't (e.g. rate-limited)."""
-    missing = [i for i in edition.picked() if not i.summary]
-    if not missing or args.no_ai or not providers.available():
-        return 0
-    cache = SummaryCache(store.load_summaries())
-    filled = summarize(missing, config.summaries, cache, today, providers,
-                       timeout=config.settings.request_timeout * 2)
-    if filled and not args.dry_run:
-        store.save_summaries(cache.data)
-        store.save_edition(edition)
-    return filled
+TOP_UP_DAYS = 2        # also fill summary gaps in this many earlier editions
+TOP_UP_REQUESTS = 4    # extra AI requests a daily run may spend on that
+
+
+def top_up_summaries(editions, config, cache: SummaryCache, providers: Providers, today: str, args,
+                     max_requests: int | None = None) -> list:
+    """Summarise picks that an earlier run couldn't (a provider was down or rate-limited).
+
+    Returns the editions that gained summaries, so the caller can save them.
+    """
+    if args.no_ai or not config.summaries.enabled or not providers.available():
+        return []
+    missing = [(e, i) for e in editions for i in e.picked() if not i.summary]
+    if max_requests is not None:
+        missing = missing[: config.summaries.batch_size * max_requests]
+    if not missing:
+        return []
+    summarize([i for _, i in missing], config.summaries, cache, today, providers,
+              timeout=config.settings.request_timeout * 2)
+    changed = []
+    for e, i in missing:
+        if i.summary and all(e is not c for c in changed):
+            changed.append(e)
+    if changed:
+        log.info("summaries: filled gaps in %s", ", ".join(e.date for e in changed))
+    return changed
 
 
 def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
@@ -91,10 +105,16 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
         return code
 
     if store.has_edition(today) and not args.rebuild_today:
-        edition = next(e for e in editions if e.date == today)
-        filled = top_up_summaries(edition, config, store, providers, today, args)
+        # Today's edition (newest) and the ones before it.
+        cache = SummaryCache(store.load_summaries())
+        changed = top_up_summaries(editions[: 1 + TOP_UP_DAYS], config, cache, providers, today, args)
+        if changed and not args.dry_run:
+            store.save_summaries(cache.data)
+            for e in changed:
+                store.save_edition(e)
         print(f"Edition {today} already exists; updated the opportunities tracker"
-              + (f", added {filled} missing AI summaries" if filled else "") + " and re-rendered the site.")
+              + (f", added missing AI summaries to {', '.join(e.date for e in changed)}" if changed else "")
+              + " and re-rendered the site.")
         return finish(0)
 
     if failed == len(results):
@@ -126,6 +146,9 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
 
     editions = [edition] + [e for e in editions if e.date != today]
     editions.sort(key=lambda e: e.date, reverse=True)
+    # Gaps that earlier editions were left with (e.g. yesterday's provider outage).
+    earlier = [e for e in editions if e.date < today][:TOP_UP_DAYS]
+    changed = top_up_summaries(earlier, config, cache, providers, today, args, max_requests=TOP_UP_REQUESTS)
 
     if not args.dry_run:
         for item_id in [i.id for i in edition.all_items()] + edition.hidden_ids:
@@ -134,6 +157,8 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
         cache.prune(set(seen))
         store.save_summaries(cache.data)
         store.save_edition(edition)
+        for e in changed:
+            store.save_edition(e)
 
     more = len(edition.all_items()) - len(picked)
     print(
