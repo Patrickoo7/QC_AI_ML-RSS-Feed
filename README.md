@@ -75,11 +75,27 @@ It builds a one-off digest for those dates from arXiv.
 On the daily edition page:
 - **📖 Read here** opens the full article inside the briefing, without ads or menus. It's fetched only when you tap, through [Jina Reader](https://jina.ai/reader/) (free, no account), and never stored. arXiv papers open in their HTML version. Paywalled or blocked sites fall back to the briefing's summary, with an "Open original" button. If Jina stops working for you, set up the free Cloudflare Worker in [`worker/`](worker/README.md).
 - **🔊 Listen** reads one story aloud. In the reader, Listen reads the whole article and highlights each paragraph as it goes.
-- **▶ Play today's briefing** (the bar at the bottom) reads every pick in order: title, summary and "why it matters". Use ⏮ ⏭ to skip. It ends with how many new QEC opportunities there are.
+- **▶ Play today's briefing** (the bar at the bottom) plays this morning's **recorded briefing**: an MP3 of every pick in order (title, summary and "why it matters"), the other QEC papers' one-liners, and the new QEC opportunities.
+  - ⏮ ⏭ jump between stories, and the story being read is highlighted.
+  - It keeps playing with the screen locked, with lock-screen controls.
+  - In **⚙** you can switch to **Live voice** (read on your device, as before), download the MP3, or copy the podcast feed.
 - **⚙ Voice settings:**
   - **Device voice:** your phone's or computer's built-in voices. Free, instant and offline; the best voices are on iPhone/Mac and Edge's "Natural" voices.
   - **HD voice:** [Kokoro](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX), an open-source neural voice that runs entirely on your device. It needs a one-time download of about 80 MB, and keeps playing with the screen locked.
   - You can also pick the voice and the speed (0.8–2×). Your choices are remembered in the browser.
+
+## Listen as a podcast
+
+Every morning, right after the text edition is out, GitHub reads it aloud with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), an open-source neural voice. That takes about 5 minutes; the MP3 is usually on the site by about 05:40 IST.
+
+- **Podcast feed:** `https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/podcast.xml`.
+  - **Apple Podcasts:** Library → ⋯ → *Follow a Show by URL*.
+  - **Pocket Casts / AntennaPod:** *Add podcast by URL*.
+  - Turn on automatic downloads, and the episode is on your phone before you wake up.
+- **What's in the feed:** the last 7 days. Every episode is also kept for 30 days as an asset of the `daily-audio` release in this repo.
+- **Private:** the feed tells podcast directories not to list it.
+- **Settings:** voice, speed and how many days to keep are under `audio:` in `feeds.yaml`.
+- **If something goes wrong:** the text edition never waits for the audio, and a failed audio step leaves the text edition untouched.
 
 ## Read it
 
@@ -89,6 +105,7 @@ On the daily edition page:
 - For me: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/for-me.html (RSS: `for-me.xml`)
 - QEC opportunities: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/opportunities.html (RSS: `opportunities.xml`)
 - QEC weekly digest: https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/qec-weekly.html (RSS: `qec-weekly.xml`)
+- Podcast (daily audio): https://patrickoo7.github.io/QC_AI_ML-RSS-Feed/podcast.xml
 
 ## One-time setup
 
@@ -167,13 +184,14 @@ fetch sources ─▶ clean + dedupe ─▶ drop already-shown items (state/seen.
 | `rssfeed/curate.py` | Puts each item in a section, scores it and picks the edition |
 | `rssfeed/summarize.py` | Plain-language summaries and one-liners via OpenAI-compatible APIs (Gemini, then OpenRouter), with retries, fallback and caching |
 | `rssfeed/digest.py` | The weekly QEC digest: the week's QEC items plus an arXiv search, grouped by theme |
+| `rssfeed/audio.py` | The daily audio briefing (Kokoro → MP3 with chapters) and `podcast.xml` |
 | `rssfeed/state.py` | `state/seen.json`, `state/summaries.json`, `editions/*.json`, `digests/*.json` |
 | `opportunities.yaml` | QEC opportunity sources: listing pages, companies, watched programs, target countries |
 | `rssfeed/opportunities.py` | Opportunity detection (type, country, paid, deadline, QEC), the tracker, ranking |
 | `rssfeed/jobboards.py` | Company job-board adapters, board detection from careers pages, listing-page link extraction, page change detection |
 | `rssfeed/render_opps.py` | The tracker page, the edition section and `opportunities.xml` |
 | `rssfeed/render.py` | Today's page, archive pages, `feed.xml`, `sources.opml`, `status.json` |
-| `.github/workflows/daily.yml` | The daily run: build, commit-back, Pages deploy (from `main` only) and the health-check ping |
+| `.github/workflows/daily.yml` | The daily run: build, commit-back, Pages deploy (from `main` only), the health-check ping, then the audio job and a second deploy with the MP3 |
 
 ### How items are chosen
 

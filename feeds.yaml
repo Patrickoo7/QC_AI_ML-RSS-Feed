@@ -57,6 +57,16 @@ reader:
   services: ["https://r.jina.ai/"]
   worker_url: ""
 
+# Daily audio briefing: after the text edition is out, GitHub reads it aloud with Kokoro
+# (an open-source neural voice) into one MP3, published on the site with a podcast feed
+# (podcast.xml). Episodes are stored as assets of the "daily-audio" GitHub release.
+audio:
+  enabled: true
+  voice: af_heart              # af_heart, af_bella, am_michael, bf_emma, bm_george, ...
+  speed: 1.0
+  bitrate_kbps: 48
+  keep_days: 7                 # episodes on the site and in the podcast feed
+
 # Weekly digest: every Sunday, all quantum error correction papers and news of the past
 # week, grouped by theme, each with a one-line summary, plus a short overview.
 # Papers come from the week's editions and from an arXiv search by submission date.

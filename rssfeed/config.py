@@ -138,6 +138,20 @@ class ReaderSettings:
 
 
 @dataclass
+class AudioSettings:
+    """The daily audio briefing (rssfeed/audio.py), read by Kokoro on GitHub's runner."""
+    enabled: bool = False
+    voice: str = "af_heart"        # Kokoro voice (same names as the page's HD voice)
+    speed: float = 1.0
+    bitrate_kbps: int = 48         # mono MP3; ~5 MB for 15 minutes
+    keep_days: int = 7             # episodes kept on the site and in podcast.xml
+    pause_seconds: float = 0.7     # silence between stories
+    model: str = "kokoro-v1.0.onnx"
+    voices: str = "voices-v1.0.bin"
+    podcast_title: str = ""        # default: "<site title> (audio)"
+
+
+@dataclass
 class Theme:
     name: str
     keywords: Keywords
@@ -172,6 +186,7 @@ class Config:
     sources: list[Source]
     reader: ReaderSettings = field(default_factory=ReaderSettings)
     digest: DigestSettings = field(default_factory=DigestSettings)
+    audio: AudioSettings = field(default_factory=AudioSettings)
 
     def section(self, section_id: str) -> Section:
         return next(s for s in self.sections if s.id == section_id)
@@ -233,4 +248,5 @@ def load_config(path: str | Path) -> Config:
         sources=sources,
         reader=ReaderSettings(**(raw.get("reader") or {})),
         digest=digest,
+        audio=AudioSettings(**(raw.get("audio") or {})),
     )

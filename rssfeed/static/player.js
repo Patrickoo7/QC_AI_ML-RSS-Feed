@@ -30,6 +30,7 @@ const settings = {
   deviceVoice: store.get("deviceVoice", ""),
   kokoroVoice: store.get("kokoroVoice", "af_heart"),
   rate: store.get("rate", 1),
+  mode: store.get("mode", "recorded"),    // "recorded" (the morning MP3, when there is one) or "live"
 };
 
 function el(tag, attrs = {}, ...children) {
@@ -304,6 +305,104 @@ class Player {
 
 const player = new Player();
 
+// --- the recorded briefing (MP3 made on GitHub each morning) ----------------------------
+
+class RecordedPlayer {
+  constructor(base) {
+    this.base = base;          // "audio/2026-12-08" -> .json (chapters) and .mp3
+    this.audio = null;
+    this.items = [];           // chapters: [{title, start, el}]
+    this.i = 0;
+    this.playing = false;
+    this.onChange = () => {};
+    this.onStatus = () => {};
+  }
+
+  get mp3() { return this.base + ".mp3"; }
+
+  async init() {
+    try {
+      const resp = await fetch(this.base + ".json", { cache: "no-cache" });
+      if (!resp.ok) return false;
+      const data = await resp.json();
+      this.items = (data.chapters || []).map(c => ({
+        title: c.title, start: Number(c.start) || 0,
+        el: c.url ? document.querySelector(`article.story[data-url="${CSS.escape(c.url)}"]`) : null,
+      }));
+      this.duration = data.duration;
+    } catch { return false; }
+    return this.items.length > 0;
+  }
+
+  ensureAudio() {
+    if (this.audio) return this.audio;
+    const a = this.audio = new Audio(this.mp3);
+    a.preload = "metadata";
+    a.ontimeupdate = () => {
+      const i = this.indexAt(a.currentTime);
+      if (i !== this.i) { this.i = i; this.highlight(); this.onChange(); }
+    };
+    a.onplay = () => { this.playing = true; this.onChange(); };
+    a.onpause = () => { this.playing = false; this.onChange(); };
+    a.onended = () => { this.playing = false; this.i = 0; player.highlight(null); this.onChange(); };
+    a.onerror = () => { this.playing = false; this.onStatus("The recorded briefing couldn't be played."); this.onChange(); };
+    return a;
+  }
+
+  indexAt(t) {
+    let i = 0;
+    this.items.forEach((c, k) => { if (c.start <= t + 0.05) i = k; });
+    return i;
+  }
+
+  highlight() { player.highlight(this.items[this.i]); }
+
+  play() {
+    player.pause();
+    const a = this.ensureAudio();
+    a.playbackRate = settings.rate;
+    this.mediaSession();
+    a.play().catch(err => this.onStatus(`Couldn't start playback (${err.message}).`));
+    this.highlight();
+  }
+
+  pause() { this.audio?.pause(); }
+
+  toggle() { this.playing ? this.pause() : this.play(); }
+
+  skip(delta) {
+    const a = this.ensureAudio();
+    let i = this.indexAt(a.currentTime);
+    if (!(delta < 0 && a.currentTime - this.items[i].start > 3)) i += delta;   // ⏮ restarts the story first
+    i = Math.min(Math.max(i, 0), this.items.length - 1);
+    a.currentTime = this.items[i].start;
+    this.i = i;
+    this.highlight();
+    this.onChange();
+  }
+
+  mediaSession() {
+    if (!("mediaSession" in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: this.items[this.i]?.title || "Today's briefing", artist: "QC · AI Daily Briefing" });
+      navigator.mediaSession.setActionHandler("play", () => this.play());
+      navigator.mediaSession.setActionHandler("pause", () => this.pause());
+      navigator.mediaSession.setActionHandler("nexttrack", () => this.skip(1));
+      navigator.mediaSession.setActionHandler("previoustrack", () => this.skip(-1));
+    } catch {}
+  }
+}
+
+let recorded = null;   // set in init() when today's MP3 exists
+
+/** The player the bar controls: the recorded MP3 when there is one (unless "Live voice" is chosen),
+ *  but the live voice while it's reading something (e.g. a card's Listen button). */
+function barPlayer() {
+  if (player.playing) return player;
+  return recorded && settings.mode === "recorded" ? recorded : player;
+}
+
 // --- reading cards -------------------------------------------------------------------
 
 function cardText(card) {
@@ -468,35 +567,44 @@ function buildBar() {
   const idle = CONFIG.label || "Play today's briefing";
   const label = el("span", { class: "pb-label" }, idle);
   const playBtn = el("button", { class: "btn primary pb-play", "aria-label": "Play" }, "▶");
-  const prev = el("button", { class: "btn", "aria-label": "Previous", onclick: () => player.skip(-1) }, "⏮");
-  const next = el("button", { class: "btn", "aria-label": "Next", onclick: () => player.skip(1) }, "⏭");
+  const prev = el("button", { class: "btn", "aria-label": "Previous", onclick: () => barPlayer().skip(-1) }, "⏮");
+  const next = el("button", { class: "btn", "aria-label": "Next", onclick: () => barPlayer().skip(1) }, "⏭");
   const gear = el("button", { class: "btn", "aria-label": "Voice settings", onclick: () => toggleSettings() }, "⚙");
   const bar = el("div", { class: "player-bar" }, prev, playBtn, next, el("div", { class: "pb-text" }, label, status), gear);
 
   playBtn.onclick = () => {
-    if (!player.items.length) {
+    const p = barPlayer();
+    if (p === player && !player.items.length) {
       const items = document.querySelector("article.story") ? briefingItems() : [];
       if (!items.length) return;
       player.load(items, "briefing");
     }
-    player.toggle();
+    p.toggle();
   };
 
-  player.onChange = () => {
-    playBtn.textContent = player.playing ? "⏸" : "▶";
-    playBtn.setAttribute("aria-label", player.playing ? "Pause" : "Play");
-    const n = player.items.length;
-    if (!n) { label.textContent = idle; return; }
-    const i = Math.min(player.i, n - 1);
-    label.textContent = `${i + 1} / ${n} · ${player.items[i].title}`;
-    player.mediaSession();
+  const render = () => {
+    const p = barPlayer();
+    const live = p === player;
+    playBtn.textContent = p.playing ? "⏸" : "▶";
+    playBtn.setAttribute("aria-label", p.playing ? "Pause" : "Play");
+    const n = p.items.length;
+    const started = live ? n > 0 : p.playing || (p.audio && p.audio.currentTime > 0);
+    if (!n || !started) { label.textContent = idle + (live ? "" : " · recorded"); return; }
+    const i = Math.min(p.i, n - 1);
+    label.textContent = `${i + 1} / ${n} · ${p.items[i].title}`;
+    p.mediaSession();
   };
+  barRender = render;
+  player.onChange = render;
   player.onStatus = msg => { status.textContent = msg; };
+  barStatus = player.onStatus;
   document.body.append(bar);
   document.body.classList.add("has-player");
 }
 
 let panel = null;
+let barRender = () => {};
+let barStatus = () => {};
 
 function toggleSettings() {
   if (panel) { panel.remove(); panel = null; return; }
@@ -536,6 +644,7 @@ function toggleSettings() {
   rate.oninput = () => {
     settings.rate = Number(rate.value); store.set("rate", settings.rate);
     rateLabel.textContent = `${settings.rate}×`;
+    if (recorded?.audio) recorded.audio.playbackRate = settings.rate;
   };
   test.onclick = async () => {
     player.pause();
@@ -543,7 +652,26 @@ function toggleSettings() {
     catch (err) { player.status(`Voice test failed (${err.message}).`); }
   };
 
+  let modeRow = null;
+  if (recorded) {
+    const modeSel = el("select", { "aria-label": "Briefing" },
+      el("option", { value: "recorded" }, "Recorded this morning (MP3)"),
+      el("option", { value: "live" }, "Live voice (engine below)"));
+    modeSel.value = settings.mode;
+    modeSel.onchange = () => {
+      recorded.pause();
+      player.pause();
+      settings.mode = modeSel.value; store.set("mode", settings.mode);
+      barRender();
+    };
+    const links = el("p", { class: "vp-links" },
+      el("a", { href: recorded.mp3, download: "" }, "⬇ Download MP3"),
+      CONFIG.podcast ? el("a", { href: CONFIG.podcast }, "🎧 Podcast feed") : null);
+    modeRow = el("div", {}, el("label", {}, "Briefing", modeSel), links);
+  }
+
   panel = el("div", { class: "voice-panel" },
+    modeRow,
     el("label", {}, "Engine", engineSel),
     el("label", {}, "Voice", voiceSel),
     el("label", {}, "Speed ", rateLabel, rate),
@@ -551,8 +679,6 @@ function toggleSettings() {
     el("p", { class: "vp-note" }, "HD voice runs entirely on this device. It keeps playing with the screen locked."));
   document.body.append(panel);
 }
-
-// --- wire up ------------------------------------------------------------------------------
 
 // --- is the front page up to date? ---------------------------------------------------
 
@@ -589,6 +715,8 @@ function freshnessBanner() {
   document.querySelector("main")?.prepend(banner);
 }
 
+// --- wire up ------------------------------------------------------------------------------
+
 function init() {
   freshnessBanner();
   const cards = document.querySelectorAll("article.story");
@@ -600,10 +728,20 @@ function init() {
     if (!card) return;
     e.preventDefault();
     if (btn.dataset.act === "read") openReader(card);
-    if (btn.dataset.act === "listen") { player.load([cardItem(card)], "card"); player.play(); }
+    if (btn.dataset.act === "listen") { recorded?.pause(); player.load([cardItem(card)], "card"); player.play(); }
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeReader(); });
   buildBar();
+  if (CONFIG.edition?.audio) {
+    const r = new RecordedPlayer(CONFIG.edition.audio);
+    r.init().then(ok => {
+      if (!ok) return;
+      recorded = r;
+      r.onChange = barRender;
+      r.onStatus = barStatus;
+      barRender();
+    });
+  }
 }
 
 if (typeof document !== "undefined") {
