@@ -3,10 +3,12 @@
 Providers are tried in the order listed under `summaries.providers` (by default
 Google's Gemini API, then OpenRouter's free models). Each provider's API key
 comes from the environment variable it names, which GitHub Actions fills from a
-repository secret. If a request fails on one provider it is retried on the next;
-a provider that rate-limits or rejects its key is skipped for the rest of the
-run. When every provider fails, items keep their original excerpt, so the
-edition always gets published.
+repository secret. A brief problem (a server error, a timeout, a per-minute rate
+limit) gets one more try on the same provider; after that the request moves on to
+the next provider, and a provider that is out of quota or rejects its key is
+skipped for the rest of the run. When every provider fails, items keep their
+original excerpt, so the edition always gets published; the next run fills in
+what's missing.
 """
 
 from __future__ import annotations
@@ -85,7 +87,7 @@ class Providers:
         errors = []
         for p in self.available():
             try:
-                return self._call(p, system, user, timeout)
+                return self._call_with_retry(p, system, user, timeout)
             except requests.HTTPError as exc:
                 status = exc.response.status_code if exc.response is not None else None
                 errors.append(f"{p.name}: {exc}")
@@ -97,6 +99,18 @@ class Providers:
         if not self.available():
             raise NoProviderAvailable("; ".join(errors) or "no provider has an API key")
         raise ValueError("; ".join(errors))
+
+    def _call_with_retry(self, p: ProviderSettings, system: str, user: dict, timeout: int) -> dict:
+        """One more try on the same provider after a server error, a timeout or a short rate limit."""
+        try:
+            return self._call(p, system, user, timeout)
+        except (requests.HTTPError, requests.Timeout, requests.ConnectionError) as exc:
+            wait = retry_wait(exc)
+            if wait is None:
+                raise
+            log.info("summaries: %s: %s; trying again in %ds", p.name, str(exc)[:120], wait)
+            time.sleep(wait)
+            return self._call(p, system, user, timeout)
 
     def _call(self, p: ProviderSettings, system: str, user: dict, timeout: int) -> dict:
         wait = p.min_interval_seconds - (time.monotonic() - self.last_call.get(p.name, 0.0))
@@ -129,6 +143,39 @@ class Providers:
             return parse_json_object(content)
         except ValueError as exc:
             raise ValueError(f"model reply isn't JSON ({exc}): {content[:300]!r}") from None
+
+
+RETRY_WAIT = 10       # seconds before trying a provider again after a server error or timeout
+MAX_RATE_WAIT = 60    # a rate limit that clears within this many seconds is waited out
+
+
+def retry_wait(exc: Exception) -> float | None:
+    """How long to wait before trying the same provider again, or None to move on.
+
+    Server errors and timeouts are usually brief. A 429 is waited out only when the
+    provider says it clears within a minute (a per-minute limit); otherwise it most
+    likely means the day's free quota is used up.
+    """
+    if isinstance(exc, (requests.Timeout, requests.ConnectionError)):
+        return RETRY_WAIT
+    resp = getattr(exc, "response", None)
+    if resp is None:
+        return None
+    if resp.status_code >= 500:
+        return RETRY_WAIT
+    if resp.status_code != 429:
+        return None
+    header = str((resp.headers or {}).get("Retry-After", "")).strip()
+    if header.isdigit():
+        return max(float(header), 1.0) if int(header) <= MAX_RATE_WAIT else None
+    body = str(getattr(resp, "text", "") or "")[:4000]
+    delay = re.search(r'retryDelay"?\s*:\s*"?(\d+(?:\.\d+)?)s', body)       # Gemini's hint
+    if delay:
+        seconds = float(delay.group(1))
+        return max(seconds, 1.0) if seconds <= MAX_RATE_WAIT else None
+    if re.search(r"per[-_ ]?min", body, re.I):                                # OpenRouter: free-models-per-min
+        return MAX_RATE_WAIT / 2
+    return None
 
 
 def pick_model(ids: list[str], prefer: list[str], require: str = "") -> str | None:
