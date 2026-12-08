@@ -14,9 +14,13 @@ on:
         description: "Replace today's edition if it already exists"
         type: boolean
         default: false
+      qec_digest_range:
+        description: "Optional: also build a QEC digest for a past date range, e.g. 2026-11-06..2026-11-19"
+        type: string
+        default: ""
   push:
     branches: [main]
-    paths-ignore: ["state/**", "editions/**", "**.md"]
+    paths-ignore: ["state/**", "editions/**", "digests/**", "**.md"]
 
 permissions:
   contents: write    # commit state/ and editions/
@@ -49,18 +53,20 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run == true }}
           REBUILD_TODAY: ${{ inputs.rebuild_today == true }}
+          QEC_DIGEST_RANGE: ${{ inputs.qec_digest_range }}
         run: |
           args="-v --out public"
           if [ "$DRY_RUN" = "true" ]; then args="$args --dry-run"; fi
           if [ "$REBUILD_TODAY" = "true" ]; then args="$args --rebuild-today"; fi
-          python -m rssfeed $args
+          python -m rssfeed $args --qec-digest-range "$QEC_DIGEST_RANGE"
 
       - name: Save edition and state
         if: ${{ inputs.dry_run != true }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state editions
+          mkdir -p digests
+          git add state editions digests
           if git diff --cached --quiet; then
             echo "Nothing new to save."
             exit 0

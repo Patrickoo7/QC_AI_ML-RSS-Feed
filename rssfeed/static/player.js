@@ -321,6 +321,8 @@ function briefingItems() {
   const items = [];
   if (CONFIG.edition) {
     items.push({ title: "Introduction", sentences: [`Q C and A I briefing for ${CONFIG.edition.date}.`], el: null });
+  } else if (CONFIG.intro) {
+    items.push({ title: "Introduction", sentences: splitSentences(CONFIG.intro.replace(/\bQEC\b/g, "Q E C")), el: null });
   }
   document.querySelectorAll("article.story").forEach(card => items.push(cardItem(card)));
   const opps = CONFIG.edition?.opportunities || 0;
@@ -463,7 +465,8 @@ async function openReader(card) {
 
 function buildBar() {
   const status = el("span", { class: "pb-status" });
-  const label = el("span", { class: "pb-label" }, "Play today's briefing");
+  const idle = CONFIG.label || "Play today's briefing";
+  const label = el("span", { class: "pb-label" }, idle);
   const playBtn = el("button", { class: "btn primary pb-play", "aria-label": "Play" }, "▶");
   const prev = el("button", { class: "btn", "aria-label": "Previous", onclick: () => player.skip(-1) }, "⏮");
   const next = el("button", { class: "btn", "aria-label": "Next", onclick: () => player.skip(1) }, "⏭");
@@ -483,7 +486,7 @@ function buildBar() {
     playBtn.textContent = player.playing ? "⏸" : "▶";
     playBtn.setAttribute("aria-label", player.playing ? "Pause" : "Play");
     const n = player.items.length;
-    if (!n) { label.textContent = "Play today's briefing"; return; }
+    if (!n) { label.textContent = idle; return; }
     const i = Math.min(player.i, n - 1);
     label.textContent = `${i + 1} / ${n} · ${player.items[i].title}`;
     player.mediaSession();

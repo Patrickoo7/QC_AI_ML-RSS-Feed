@@ -19,6 +19,7 @@ class Item:
     score: float = 0.0
     summary: str = ""          # plain-language summary
     why: str = ""              # one line on why it matters
+    brief: str = ""            # one-sentence summary, for items listed beyond the picks
 
     @property
     def pdf_link(self) -> str:
@@ -50,6 +51,7 @@ class Item:
             "score": round(self.score, 2),
             "summary": self.summary,
             "why": self.why,
+            **({"brief": self.brief} if self.brief else {}),
         }
 
     @classmethod
@@ -67,4 +69,5 @@ class Item:
             score=d.get("score", 0.0),
             summary=d.get("summary", ""),
             why=d.get("why", ""),
+            brief=d.get("brief", ""),
         )

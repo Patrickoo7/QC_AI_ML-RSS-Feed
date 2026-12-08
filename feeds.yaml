@@ -47,6 +47,8 @@ summaries:
       min_interval_seconds: 4   # free models allow 20 requests per minute
   batch_size: 5                 # items per request
   max_requests: 10              # per run; anything beyond falls back to the original abstract
+  brief_batch_size: 10          # one-line summaries for "More QEC papers" per request
+  brief_max_requests: 3         # per run
 
 # "Read here" on the briefing page fetches the full article through these services,
 # only when you tap it (nothing is stored). Jina Reader is free and needs no account.
@@ -54,6 +56,36 @@ summaries:
 reader:
   services: ["https://r.jina.ai/"]
   worker_url: ""
+
+# Weekly digest: every Sunday, all quantum error correction papers and news of the past
+# week, grouped by theme, each with a one-line summary, plus a short overview.
+# Papers come from the week's editions and from an arXiv search by submission date.
+digest:
+  enabled: true
+  section: qec
+  title: QEC weekly
+  weekday: 6                   # 0 = Monday ... 6 = Sunday
+  arxiv_query: 'cat:quant-ph AND (abs:"error correction" OR abs:"error-correcting" OR abs:"fault-tolerant" OR abs:"fault tolerant" OR abs:"logical qubit" OR abs:"surface code" OR abs:"magic state" OR abs:"decoder")'
+  max_papers: 150
+  brief_max_requests: 8
+  feed_digests: 12
+  other_theme: Other QEC work
+  # A paper goes in the first theme whose keywords appear in its title (or twice in its abstract).
+  themes:
+    - name: Decoders and real-time decoding
+      keywords: [decoder, decoding, belief propagation, minimum-weight perfect matching, union-find, neural decoder]
+    - name: Codes
+      keywords: [surface code, color code, LDPC, qLDPC, bivariate bicycle, toric code, bosonic code, cat qubit,
+                 cat code, GKP, subsystem code, Floquet code, stabilizer code, quantum code, code construction,
+                 erasure qubit]
+    - name: Fault-tolerant architecture
+      keywords: [magic state, distillation, cultivation, lattice surgery, logical gate, transversal,
+                 code switching, resource estimate, compilation, fault-tolerant architecture]
+    - name: Experiments and hardware
+      keywords: [experiment, experimental, demonstration, superconducting, trapped-ion, trapped ion,
+                 neutral atom, neutral-atom, photonic, hardware, processor]
+    - name: Theory, noise and thresholds
+      keywords: [threshold, bound, noise model, leakage, correlated errors, capacity, benchmark]
 
 # Which broad topic an item belongs to. Sources with `topic: auto` are kept only
 # if an item matches one of these (the topic with more keyword hits wins).
@@ -80,13 +112,15 @@ topics:
 sections:
   - id: qec
     title: Quantum error correction
+    show_all: true             # every QEC item beyond the picks is listed with a one-line summary
+    more_title: More QEC papers and news today
     blurb: Making qubits reliable enough for useful computation.
     topic: quantum
     weight: 3
     picks: 3
     min_hits: 2                # a keyword in the title, or at least 2 in the text
     exclude_keywords: [key distribution, QKD, cryptography, post-quantum, PQC,
-                       code translation, code generation, programming, software]
+                       code translation, code generation, programming, software, encoder-decoder]
     keywords: [QEC, error correction, error-correcting, error-corrected, logical qubit, logical error,
                surface code, fault-tolerant, fault tolerance, fault tolerant, decoder, decoding,
                magic state, below threshold, stabilizer code, qLDPC, LDPC code, color code,

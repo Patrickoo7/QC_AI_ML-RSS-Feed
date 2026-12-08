@@ -5,8 +5,9 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
+from . import digest as digest_mod
 from . import opportunities as opps
 from .config import load_config
 from .curate import build_edition
@@ -14,7 +15,7 @@ from .fetch import fetch_all
 from .process import collect_items
 from .render import write_site
 from .state import Store
-from .summarize import Providers, SummaryCache, summarize
+from .summarize import Providers, SummaryCache, summarize, summarize_brief
 
 log = logging.getLogger("rssfeed")
 
@@ -46,9 +47,14 @@ TOP_UP_DAYS = 2        # also fill summary gaps in this many earlier editions
 TOP_UP_REQUESTS = 4    # extra AI requests a daily run may spend on that
 
 
+def listed_items(edition, config) -> list:
+    """Items of `show_all` sections listed beyond the picks (they get one-line summaries)."""
+    return [i for sec in config.sections if sec.show_all for i in edition.more.get(sec.id, [])]
+
+
 def top_up_summaries(editions, config, cache: SummaryCache, providers: Providers, today: str, args,
                      max_requests: int | None = None) -> list:
-    """Summarise picks that an earlier run couldn't (a provider was down or rate-limited).
+    """Summarise picks (and one-liners) that an earlier run couldn't: a provider was down or rate-limited.
 
     Returns the editions that gained summaries, so the caller can save them.
     """
@@ -57,17 +63,66 @@ def top_up_summaries(editions, config, cache: SummaryCache, providers: Providers
     missing = [(e, i) for e in editions for i in e.picked() if not i.summary]
     if max_requests is not None:
         missing = missing[: config.summaries.batch_size * max_requests]
-    if not missing:
-        return []
-    summarize([i for _, i in missing], config.summaries, cache, today, providers,
-              timeout=config.settings.request_timeout * 2)
+    if missing:
+        summarize([i for _, i in missing], config.summaries, cache, today, providers,
+                  timeout=config.settings.request_timeout * 2)
+    briefs = [(e, i) for e in editions for i in listed_items(e, config) if not i.brief]
+    if briefs:
+        summarize_brief([i for _, i in briefs], config.summaries, cache, today, providers,
+                        max_requests=1 if max_requests is not None else None,
+                        timeout=config.settings.request_timeout * 2)
     changed = []
-    for e, i in missing:
-        if i.summary and all(e is not c for c in changed):
+    for e, i in missing + briefs:
+        if (i.summary or i.brief) and all(e is not c for c in changed):
             changed.append(e)
     if changed:
         log.info("summaries: filled gaps in %s", ", ".join(e.date for e in changed))
     return changed
+
+
+def update_digests(args, config, store: Store, editions, providers: Providers, today: str, now: datetime) -> list:
+    """Build the weekly digest when it's due, and a catch-up digest if one was asked for.
+
+    Returns all digests, newest first. The edition of a weekly digest's last day links to it.
+    """
+    digests = store.load_digests()
+    if not config.digest.enabled:
+        return digests
+    jobs = []
+    if args.qec_digest_range:
+        try:
+            start, end = digest_mod.parse_range(args.qec_digest_range)
+            jobs.append((f"{start}_{end}", start, end, False))
+        except ValueError as exc:
+            print(f"Not building the catch-up digest: {exc}", file=sys.stderr)
+    weekly = digest_mod.due(config, date.fromisoformat(today), digests, args.rebuild_today)
+    if weekly:
+        jobs.append((*weekly, True))
+    if not jobs:
+        return digests
+
+    cache = SummaryCache(store.load_summaries())
+    for digest_id, start, end, link in jobs:
+        others = [d for d in digests if d.id != digest_id]
+        try:
+            built = digest_mod.build_digest(config, digest_id, start, end, editions, others, providers, cache,
+                                            today, now, use_ai=not args.no_ai)
+        except Exception:  # the digest must never cost us the daily edition
+            log.exception("digest %s failed", digest_id)
+            continue
+        print(f"Digest {digest_id}: {len(built.items)} items in {len(built.groups)} themes"
+              + (" (with overview)" if built.overview else ""))
+        digests = sorted([built] + others, key=lambda d: (d.end, d.id), reverse=True)
+        if not args.dry_run:
+            store.save_digest(built)
+        for e in editions:
+            if link and e.date == built.end and e.digest != built.id:
+                e.digest = built.id
+                if not args.dry_run:
+                    store.save_edition(e)
+    if not args.dry_run:
+        store.save_summaries(cache.data)
+    return digests
 
 
 def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
@@ -79,6 +134,8 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="build the site but don't save state or the edition")
     parser.add_argument("--no-ai", action="store_true", help="skip AI summaries (use original excerpts)")
     parser.add_argument("--rebuild-today", action="store_true", help="replace today's edition if it already exists")
+    parser.add_argument("--qec-digest-range", default="", metavar="START..END",
+                        help="also build a one-off QEC digest for these dates, e.g. 2026-11-06..2026-11-19")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
 
@@ -97,11 +154,11 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
     providers = Providers(config.summaries)  # shared, so a provider that hits its quota is skipped everywhere
     tracker, opp_cfg, opp_statuses = update_opportunities(args, config, store, items, today, providers)
 
-    def finish(code: int) -> int:
+    def finish(code: int, digests=()) -> int:
         if tracker and not args.dry_run:
             store.save_opportunities(tracker.to_dict())
         write_site(editions, config, results, args.out, now, tracker=tracker, opp_cfg=opp_cfg,
-                   opp_statuses=opp_statuses)
+                   opp_statuses=opp_statuses, digests=digests or store.load_digests())
         return code
 
     if store.has_edition(today) and not args.rebuild_today:
@@ -115,7 +172,7 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
         print(f"Edition {today} already exists; updated the opportunities tracker"
               + (f", added missing AI summaries to {', '.join(e.date for e in changed)}" if changed else "")
               + " and re-rendered the site.")
-        return finish(0)
+        return finish(0, update_digests(args, config, store, editions, providers, today, now))
 
     if failed == len(results):
         print("Every source failed to fetch; not building an edition.", file=sys.stderr)
@@ -143,6 +200,9 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
     else:
         summarised = summarize(picked, config.summaries, cache, today, providers,
                                timeout=config.settings.request_timeout * 2)
+    # One-liners for the rest of the QEC section (with --no-ai only from the cache).
+    summarize_brief(listed_items(edition, config), config.summaries, cache, today, providers,
+                    max_requests=0 if args.no_ai else None, timeout=config.settings.request_timeout * 2)
 
     editions = [edition] + [e for e in editions if e.date != today]
     editions.sort(key=lambda e: e.date, reverse=True)
@@ -167,7 +227,7 @@ def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
         + (f" · {len(tracker.items)} open opportunities, {len(edition.opportunities)} new in edition" if tracker else "")
         + (" · dry run, nothing saved" if args.dry_run else "")
     )
-    return finish(0)
+    return finish(0, update_digests(args, config, store, editions, providers, today, now))
 
 
 if __name__ == "__main__":
