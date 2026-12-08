@@ -891,6 +891,7 @@
   ],
   "qec": [
    {
+    "brief": "This work introduces methods to locate and classify rare correlated errors from high-energy impacts or faulty qubits that limit quantum error correction.",
     "excerpt": "Quantum error correction suppresses independent errors exponentially, so rare correlated events set its error floor. High-energy impacts raise the error rates of many qubits at once, and faulty qubits, such as ones that leak or couple to a defect, make errors that recur for many cycles. Locating and identifying such events has so far required…",
     "id": "https://arxiv.org/abs/2612.09243",
     "kind": "paper",
@@ -907,6 +908,7 @@
     "why": ""
    },
    {
+    "brief": "This paper investigates how circuit parameters bound the states produced by heralded Gottesman-Kitaev-Preskill state generators needed for photonic quantum computers.",
     "excerpt": "Photonic quantum computers require non-Gaussian states, with Gottesman-Kitaev-Preskill (GKP) states being the leading encoding, and heralded generators are a widely studied method to prepare them. It was conjectured that the number of circuit parameters bounds the states these generators can produce, but proving when this bound is attained, and by…",
     "id": "https://arxiv.org/abs/2612.10889",
     "kind": "paper",
@@ -923,6 +925,7 @@
     "why": ""
    },
    {
+    "brief": "This paper establishes tight resource and accuracy bounds for magic T-state preparation using the seven-qubit Steane code.",
     "excerpt": "Magic-state preparation is a central resource bottleneck in fault-tolerant quantum computation. For the seven-qubit Steane code, however, the number of $T$ gates required for third-order error suppression was known only to lie between 10 and 15, and the least attainable infidelity was unknown. Here, we establish tight resource and accuracy bounds…",
     "id": "https://arxiv.org/abs/2612.10263",
     "kind": "paper",
@@ -939,6 +942,7 @@
     "why": ""
    },
    {
+    "brief": "This paper introduces a dynamic end-to-end error budgeting method to improve compiler workflows for fault-tolerant quantum Hamiltonian simulations.",
     "excerpt": "Hamiltonian time evolution simulation is a leading application of fault-tolerant quantum computers, but the executed program is several approximations away from the domain physics. Existing compiler workflows typically assign a static unitary approximation error budget per compilation layer. This paper proposes a novel, dynamic end-to-end error…",
     "id": "https://arxiv.org/abs/2612.09114",
     "kind": "paper",
@@ -955,6 +959,7 @@
     "why": ""
    },
    {
+    "brief": "This paper proposes an extended detector error model that generalizes stim's model for T-gates to simulate exact measurement statistics in fault-tolerant circuits.",
     "excerpt": "We propose an extension of the detector error model for designing universal fault-tolerant quantum circuits, which is a natural generalization of \\texttt{stim}'s detector error model in the presence of $T$-gates. For many magic state preparation protocols, the model lets us simulate the exact measurement statistics of detectors and logical…",
     "id": "https://arxiv.org/abs/2612.09313",
     "kind": "paper",
