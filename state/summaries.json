@@ -761,6 +761,57 @@
   "brief": "This work presents tensor network belief propagation—a technique for statistical inference and error correction—from the perspective of region-based free energy approximations.",
   "date": "2026-12-10"
  },
+ "https://arxiv.org/abs/2612.13763": {
+  "date": "2026-12-11",
+  "summary": "Researchers tested whether AI agents could edit the internal weights of patient world models (simulated medical AI systems) to fix predictions about drug effects without using training gradients or ground truth data. While some edits successfully corrected specific requested drug scenarios, they frequently failed or caused errors in unrequested scenarios or untested dosages.",
+  "why": "It highlights the hidden dangers and limitations of using AI agents to modify clinical prediction models without comprehensive validation."
+ },
+ "https://arxiv.org/abs/2612.13818": {
+  "brief": "Researchers prove that contextuality—the incompatibility of quantum mechanics with certain hidden-variable theories—is both necessary and sufficient for universal quantum computation when using noncontextual auxiliary states.",
+  "date": "2026-12-11"
+ },
+ "https://arxiv.org/abs/2612.14007": {
+  "date": "2026-12-11",
+  "summary": "Researchers introduced DEC-MEM, a new memory mechanism for AI machine learning engineer agents that prevents them from permanently discarding valid hypotheses due to misleading test failures. By investigating the actual causes of negative outcomes and storing supporting evidence, the system allows promising ideas to be fairly re-examined in future research episodes.",
+  "why": "It prevents automated AI researchers from abandoning good ideas because of flawed or misleading experimental setbacks."
+ },
+ "https://arxiv.org/abs/2612.14056": {
+  "brief": "This work constructs new quantum low-density parity-check (qLDPC) codes with good rates, positive relative distance, and efficient linear-time decoding using quaternionic lattices and cube complexes.",
+  "date": "2026-12-11"
+ },
+ "https://arxiv.org/abs/2612.14092": {
+  "date": "2026-12-11",
+  "summary": "Researchers demonstrated that large language models can automatically extract implicit judging criteria and scales from a venture fund's past pitch reviews using a method called instruction distillation. When used as a first-pass filter, the AI accurately ranked pitches like the human committee and successfully pre-screened startup applications.",
+  "why": "This technique allows AI to reliably automate early-stage venture screening by learning unspoken human evaluation standards."
+ },
+ "https://arxiv.org/abs/2612.14103": {
+  "date": "2026-12-11",
+  "summary": "A new logical compiler was developed for quantum low-density parity-check codes that optimizes how quantum circuits are scheduled. By maximizing parallel operations and working around the limits of magic-state factories, the compiler significantly reduces circuit depth and space overhead.",
+  "why": "This optimization helps quantum algorithms run faster and more efficiently under the strict hardware constraints of fault-tolerant architectures."
+ },
+ "https://arxiv.org/abs/2612.14126": {
+  "date": "2026-12-11",
+  "summary": "Researchers proposed a new method for connecting modular quantum processors using a dynamic surface code with hexagonal connectivity. This approach reduces the consumption of entangled quantum pairs (Bell pairs) needed for operations without hurting the performance of the system.",
+  "why": "It optimizes resource use for fault-tolerant quantum computers, making modular architectures more practical to build."
+ },
+ "https://arxiv.org/abs/2612.14542": {
+  "brief": "A new precision-adaptive compiler builds highly efficient reversible quantum circuits for neural network activations, drastically reducing resource overheads compared to traditional table-based methods.",
+  "date": "2026-12-11"
+ },
+ "https://arxiv.org/abs/2612.14608": {
+  "brief": "Researchers analyze hidden information in stochastic quantum interpretations, showing how quantum error correction overcomes fundamental limits on information exposure at a practical thermodynamic cost.",
+  "date": "2026-12-11"
+ },
+ "https://arxiv.org/abs/2612.14674": {
+  "date": "2026-12-11",
+  "summary": "Researchers introduced FTCertQOS, a verified operating system designed to handle the complex, real-time control needs of fault-tolerant quantum computers. Using formal mathematical proofs, the system guarantees key performance properties like no deadlocks and on-time fault tolerance, successfully completing workloads faster in simulations.",
+  "why": "It provides a robust, verified system-software foundation that is essential for scaling up future fault-tolerant quantum computers."
+ },
+ "https://arxiv.org/abs/2612.15094": {
+  "date": "2026-12-11",
+  "summary": "Researchers analyzed how conflicting optimization signals hinder multi-agent reinforcement learning (where multiple AI agents learn together) when they share parameters. They discovered that these conflicts occur in specific layers and shift dynamically during training, leading them to create a new framework called AL-GCM-MARL that detects and resolves these localized conflicts. Experiments show this approach consistently improves cooperation among AI agents without requiring extra parameters.",
+  "why": "It provides a more efficient and effective way for multiple AI agents to learn cooperatively by solving a fundamental bottleneck in parameter sharing."
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -915,6 +966,11 @@
   "date": "2026-11-23",
   "summary": "This blog post explores how perplexity—a mathematical measure of how well a probability model predicts a sample—tracks progress in AI models. It examines how this metric could help developers create a shared framework for evaluating new AI capabilities.",
   "why": "A standardized way to measure perplexity could unify how the developer community evaluates and compares emerging AI technologies."
+ },
+ "https://openai.com/index/reconstructing-molecular-structures-with-ai": {
+  "date": "2026-12-11",
+  "summary": "OpenAI and Ligo Biosciences created CryoAnalysisBench to evaluate AI performance across 100 cryo-EM (cryo-electron microscopy) tasks for reconstructing molecular structures. An AI model called GPT-6.2 Astra successfully matched human expert results on simpler molecular structures.",
+  "why": "It demonstrates the growing capability of AI to assist scientists in complex biological and chemical analyses."
  },
  "https://openai.com/index/ropes-gray-ai-diligence": {
   "date": "2026-10-30",
@@ -1141,10 +1197,20 @@
   "summary": "Physicists have successfully manipulated the largest object yet into a near-quantum state, pushing the boundary where classical physics meets quantum mechanics. This achievement helps explore the transition point where matter stops following classical rules and begins obeying quantum laws.",
   "why": "It helps researchers better understand the mysterious boundary line between the everyday classical world and the subatomic quantum realm."
  },
+ "https://phys.org/news/2026-12-protocol-purifies-qubits-fragile-states.html": {
+  "date": "2026-12-11",
+  "summary": "Quantum computers rely on qubits, which can exist in superpositions of 0 and 1 to process vast combinations of data simultaneously. A new protocol aims to \"purify\" these qubits to protect their fragile states during computation.",
+  "why": "Protecting fragile qubit states is essential for building future quantum computers capable of outperforming classical systems."
+ },
  "https://phys.org/news/2026-12-quantum-entanglement-free-electrons-photons.html": {
   "date": "2026-12-10",
   "summary": "Researchers have successfully generated quantum entanglement between photons (particles of light) and free electrons traveling through a vacuum. While this interaction was previously shown for electrons bound inside atoms, doing so for free electrons marks a major physics milestone.",
   "why": "This breakthrough deepens our fundamental understanding of quantum mechanics and how light and matter interact at a microscopic level."
+ },
+ "https://phys.org/news/2026-12-quantum-memory-efficiency-benchmark.html": {
+  "date": "2026-12-11",
+  "summary": "A newly developed integrated quantum memory system has surpassed the 90% efficiency benchmark for storing and releasing quantum information. Quantum memory systems are critical components needed to build reliable quantum computers and connected networks.",
+  "why": "Improving quantum memory efficiency is a key step toward realizing large-scale quantum networks and computers."
  },
  "https://phys.org/news/2026-12-quantum-precise-additional.html": {
   "date": "2026-12-10",
@@ -1165,6 +1231,11 @@
   "date": "2026-12-10",
   "summary": "A theoretical study published in Physical Review Letters demonstrated that quantum information scrambling can swap the collective states of two many-body systems. This black-hole-inspired technique offers a new way to approach two-way quantum teleportation.",
   "why": "Understanding how information is scrambled and transferred between complex systems provides fresh insights into both quantum communication and theoretical physics."
+ },
+ "https://phys.org/news/2026-12-surface-qubit-quantum-sensor-closer.html": {
+  "date": "2026-12-11",
+  "summary": "Quantum sensors can detect tiny magnetic fields, individual molecules, and atomic spins, but they usually remain trapped inside the crystals that power them. A new \"surface qubit\" design aims to bring these sensors closer to their measurement targets.",
+  "why": "Getting sensors closer to their targets significantly improves their ability to detect microscopic phenomena."
  },
  "https://quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209": {
   "date": "2026-12-10",
@@ -1391,6 +1462,16 @@
   "summary": "Quantum eMotion launched a new modernization practice focused on post-quantum cryptography following its acquisition of Plurilock Security. The initiative combines hardware and software technologies with cybersecurity consulting to help enterprises migrate to NIST-compliant quantum-secure standards by 2030-2031.",
   "why": "It addresses the growing commercial and governmental urgency to secure sensitive data against future quantum computing decryption threats."
  },
+ "https://quantumcomputingreport.com/quantum-machines-launches-quanta-agentic-ai-system-for-autonomous-quantum-processor-bring-up-and-calibration": {
+  "date": "2026-12-11",
+  "summary": "Quantum Machines introduced Quanta, an artificial intelligence system built to autonomously set up and calibrate uncharacterized quantum processors without human help. During trials, the system successfully achieved high gate fidelities on new hardware using a closed-loop architecture.",
+  "why": "Automating the calibration of quantum processors can drastically reduce the time and effort required to operate complex quantum hardware."
+ },
+ "https://quantumcomputingreport.com/quantum-machines-releases-open-source-quam-and-qualibrate-framework-to-automate-silicon-spin-qubit-tune-up-and-calibration": {
+  "date": "2026-12-11",
+  "summary": "Quantum Machines released an open-source framework consisting of the QUAM modeling specification and the QUAlibrate engine to automate the calibration of silicon spin-qubits (the basic units of quantum information). This software replaces manual lab scripts and was successfully tested on Diraq hardware.",
+  "why": "Automating qubit calibration removes a major manual bottleneck in setting up and operating quantum hardware."
+ },
  "https://quantumcomputingreport.com/qubit-pharmaceuticals-sorbonne-universite-and-q-ctrl-demonstrate-3d-protein-hydration-site-prediction-on-ibm-heron-processors": {
   "date": "2026-11-22",
   "summary": "Teams from Qubit Pharmaceuticals, Sorbonne Université, and Q-CTRL used up to 123 qubits on IBM Heron processors to predict 3D protein hydration sites for drug discovery. Their quantum method outperformed certain classical techniques by finding lower-energy solutions and better sampling probabilities.",
@@ -1470,6 +1551,11 @@
   "date": "2026-12-01",
   "summary": "Two research teams successfully demonstrated self-running quantum error correction in 3D superconducting microwave cavities. Using continuous microwave control instead of traditional active corrections, they extended the lifetime of a logical quantum bit beyond the best physical bit in the device.",
   "why": "This milestone, published in Nature Physics, marks a step toward more resilient quantum hardware by correcting errors autonomously."
+ },
+ "https://quantumcomputingreport.com/u-s-national-science-foundation-launches-33-million-quantumx-grand-research-challenge-with-eight-industry-partners": {
+  "date": "2026-12-11",
+  "summary": "The U.S. National Science Foundation started a $33 million, three-year prize competition in partnership with eight industry collaborators. The challenge aims to accelerate the development of quantum algorithms for energy, biotechnology, and financial services.",
+  "why": "It drives the creation of practical quantum applications and bridges the gap between research and industry implementation."
  },
  "https://quantumcomputingreport.com/u-s-naval-research-laboratory-and-bluequbit-demonstrate-multigrid-carleman-linearization-workflow-for-nonlinear-fluid-dynamics-on-ibm-hardware": {
   "date": "2026-11-30",
@@ -1640,6 +1726,16 @@
   "date": "2026-12-10",
   "summary": "Datasette version 1.0a48 introduces several updates, including a new table filter form with autocomplete, an improved UI for restricted API tokens, and drag-and-drop file imports for CSV, TSV, and JSON files. Additionally, users can now create trusted stored queries through the web UI and configure CORS domain permissions.",
   "why": "These updates make managing, querying, and importing data in Datasette significantly more user-friendly and flexible."
+ },
+ "https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac": {
+  "date": "2026-12-11",
+  "summary": "A developer created a small macOS plugin that bundles the compiled llama-server binary from llama.cpp. A single command can now launch a Datasette server running a local language model interface on a Mac.",
+  "why": "It simplifies running local AI models and web interfaces on macOS with a single installation command."
+ },
+ "https://simonwillison.net/2026/Dec/9/running-local-llms": {
+  "date": "2026-12-11",
+  "summary": "A new plugin called datasette-llama-server allows users to run local AI models like Qwen directly inside Datasette via llama.cpp. This enables users to analyze databases, answer questions, and build custom dashboards completely offline.",
+  "why": "It brings powerful local AI capabilities directly into data exploration tools without requiring an internet connection."
  },
  "https://simonwillison.net/2026/Nov/1/delete-uv-lock-first": {
   "date": "2026-11-02",
@@ -2371,6 +2467,21 @@
   "summary": "Rhonexum launched its first commercial product, the Bernina Switch Matrix Baseband, designed to manage control lines inside extreme-cold quantum refrigerators. The device uses standard semiconductor technology (cryo-CMOS) to multiplex signals across multiple quantum computing modalities.",
   "why": "It provides a crucial hardware component for routing and managing the complex wiring inside cryogenic quantum systems."
  },
+ "https://thequantuminsider.com/2026/12/10/classiq-parityqc-connectivity-aware-quantum-compilation": {
+  "date": "2026-12-11",
+  "summary": "Classiq and ParityQC finished the first phase of their EUREKA project by integrating ParityQC's connectivity-aware quantum Fourier transform into Classiq's synthesis engine. In an eight-qubit benchmark, this integration drastically cut down the circuit depth and the number of two-qubit gates.",
+  "why": "It demonstrates how connectivity-aware compilation can dramatically improve the efficiency of quantum circuits on restricted hardware."
+ },
+ "https://thequantuminsider.com/2026/12/10/ibm-showcases-scale-of-its-quantum-business-projects-annual-revenue-potential-of-30-billion-within-a-decade": {
+  "date": "2026-12-11",
+  "summary": "IBM projects its quantum business will reach nearly $5 billion annually by 2030 and potentially $30 billion within a decade. The company is backing this growth with a planned $10 billion investment in quantum computing over five years, alongside roughly 350 organizations already running workloads on its systems.",
+  "why": "This highlights the significant commercial scaling and investment confidence driving the quantum computing industry."
+ },
+ "https://thequantuminsider.com/2026/12/10/jpmorganchase-infleqtion-30-logical-qubits-mortgage-pooling": {
+  "date": "2026-12-11",
+  "summary": "JPMorganChase and Infleqtion tested 30 logical qubits on Infleqtion's Sqale quantum computer to organize simulated home loans into specific mortgage pools. The experiment successfully found a valid result reaching 89.7% of the model's highest possible total value.",
+  "why": "It demonstrates the potential of logical qubits to tackle complex financial optimization problems."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -2461,6 +2572,11 @@
   "summary": "Players of The Binding of Isaac: Repentance Plus negatively reviewed the game on Steam after discovering it used artificial intelligence-generated music. A Reddit user found audio files with Suno metadata in a Grand Theft Auto-themed section of the game.",
   "why": "It highlights the growing player backlash against the use of generative AI tools in commercial video games."
  },
+ "https://theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model": {
+  "date": "2026-12-11",
+  "summary": "Google is introducing two new audio transcription AI models inside the Gemini app called Gemini Transcribe Live 1 and Gemini Transcribe 1. These models offer higher accuracy and allow users to incorporate up to 1,000 custom terms.",
+  "why": "This update improves transcription accuracy and customization directly within Google's consumer AI app."
+ },
  "https://theverge.com/podcast/1038701/anthropic-ipo-ai-safety-openai-nvidia-structure": {
   "date": "2026-11-22",
   "summary": "This podcast episode features a discussion with The Verge's senior AI reporter Hayden Field about Anthropic's IPO. It explores the financial and strategic questions surrounding the AI lab behind Claude going public on the Nasdaq.",
@@ -2535,5 +2651,10 @@
   "date": "2026-12-10",
   "summary": "Canva announced a new AI agent named Cora designed to work across its entire creative suite. The agent uses a deep understanding of Canva's tools to efficiently generate documents, websites, videos, and other formats.",
   "why": "It shows how AI assistants are evolving from single-task tools into versatile agents capable of handling complex, multi-format workflows."
+ },
+ "https://theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants": {
+  "date": "2026-12-11",
+  "summary": "Apple released Software Version 27.3 for its HomeView smart display, introducing support for third-party AI chatbots. Users can now natively converse with AI assistants like ChatGPT, Gemini, and Claude directly through the device.",
+  "why": "It expands the conversational capabilities of Apple's smart display by integrating popular external AI assistants."
  }
 }
