@@ -812,6 +812,108 @@
   "summary": "Researchers analyzed how conflicting optimization signals hinder multi-agent reinforcement learning (where multiple AI agents learn together) when they share parameters. They discovered that these conflicts occur in specific layers and shift dynamically during training, leading them to create a new framework called AL-GCM-MARL that detects and resolves these localized conflicts. Experiments show this approach consistently improves cooperation among AI agents without requiring extra parameters.",
   "why": "It provides a more efficient and effective way for multiple AI agents to learn cooperatively by solving a fundamental bottleneck in parameter sharing."
  },
+ "https://arxiv.org/abs/2612.15734": {
+  "date": "2026-12-12",
+  "summary": "HealDA v2 is a scaled-up AI weather data system that uses millions of observations to independently initialize AI weather forecasts without traditional prediction dependencies. The new version successfully improves forecast skill and gains over three hours of lead time compared to standard initialization methods.",
+  "why": "It demonstrates an end-to-end AI approach that outperforms traditional initialization targets, paving the way for faster and more accurate weather forecasting."
+ },
+ "https://arxiv.org/abs/2612.15959": {
+  "brief": "This paper analyzes how multipartite entanglement and Kibble-Zurek scaling behave in driven spin arrays coupled to a common environment.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.16042": {
+  "brief": "This paper establishes a mathematical link between the complexity of preparing a Choi state and applying its isometry, showing that low-magic black hole states are easy to decode.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.16049": {
+  "brief": "This paper presents streaming decoders for surface codes running on a single CPU that achieve sub-microsecond per-round decoding times, matching high-speed syndrome streams.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.16200": {
+  "brief": "This paper introduces a framework to optimize quantum error correction codes for spatially non-uniform, correlated, and biased physical noise, significantly improving logical performance.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.16311": {
+  "brief": "This work introduces a neural network decoder for quantum LDPC codes that handles delayed atom loss information in neutral-atom processors, achieving high accuracy and fast streaming execution.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.16341": {
+  "brief": "This paper proves a structure theorem and tight angle bounds for the logical actions of transversal diagonal gates in quantum codes.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.16440": {
+  "brief": "This paper demonstrates a method to cultivate magic states directly inside high-rate quantum processor codes rather than using a separate factory.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.16533": {
+  "brief": "This study analyzes the commercial readiness of quantum computing through technical, application, and business lenses, finding real revenue but no market advantage yet.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.16538": {
+  "date": "2026-12-12",
+  "summary": "Researchers introduced \"Banana codes,\" a new family of quantum error-correcting codes designed to protect fragile quantum data with high efficiency. These codes feature a localized structure suited for near-term hardware and achieve a high encoding rate that nearly saturates theoretical limits. They also developed fault-tolerant circuits to extract error information while maintaining the high efficiency of the codes.",
+  "why": "This research provides a more efficient way to protect quantum computers from errors, potentially lowering the hardware overhead needed for practical quantum computing."
+ },
+ "https://arxiv.org/abs/2612.16633": {
+  "date": "2026-12-12",
+  "summary": "The paper introduces PhAIL, a benchmarking framework for physical AI that uses a statistical model to separate robot policy capabilities from task complexities and session variations. Validated across thousands of physical and simulated trials, it successfully compares diverse systems—including reactive policies, language models, and humans—on a single completion scale.",
+  "why": "It establishes a rigorous, standardized way to evaluate and compare the real-world performance of different robotic brains and artificial intelligence models."
+ },
+ "https://arxiv.org/abs/2612.16703": {
+  "date": "2026-12-12",
+  "summary": "Researchers used a trapped-ion quantum processor to store relational information for language models, surpassing the theoretical limits of classical computer memory. By encoding context into quantum states, they successfully achieved high accuracy in handling relationships among up to 128 people.",
+  "why": "This demonstrates that quantum memory could drastically reduce the physical hardware needed to give artificial intelligence models massive, long-term context retention."
+ },
+ "https://arxiv.org/abs/2612.16733": {
+  "brief": "This work introduces an auxiliary-gate sampling protocol for higher-order simulation of density-matrix dynamics in early fault-tolerant quantum algorithms using signed ensembles.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.16818": {
+  "brief": "This paper proves that stabilizer codes with certain transversal non-Clifford gates can be restricted to CSS codes without losing distance or logical capabilities.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.16840": {
+  "brief": "This paper develops a quantum-classical workflow to accurately predict the glutathione reactivity of covalent warheads for fault-tolerant quantum computing in drug discovery.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.16910": {
+  "date": "2026-12-12",
+  "summary": "Researchers introduced a new metric called η (eta) to measure what foundation models learn during the pretraining phase for EEG brain wave data. By testing 15 open foundation models against specific clinical changes, the study proved that η reliably evaluates model performance and predicts how well embeddings organize unedited brain data across different patient datasets.",
+  "why": "This provides a principled, first-principles way to evaluate and compare brain wave AI models without relying solely on downstream task fine-tuning."
+ },
+ "https://arxiv.org/abs/2612.17014": {
+  "brief": "This work introduces a scalable neural decoder for neutral-atom surface codes that handles atom loss and enables efficient closed-loop atom replacement.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.17064": {
+  "brief": "This paper proves that thermal topological order remains robust against perturbations in sound quantum codes at low temperatures without needing a new decoder.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.17131": {
+  "brief": "This paper presents a distributed trapped-ion quantum computing architecture that matches the execution runtime of monolithic systems while distributing entanglement between modules.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.17210": {
+  "brief": "This paper establishes a formal framework for decoding equivalences, allowing decoding algorithms from one quantum code to be mapped and solved on related codes.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.17243": {
+  "date": "2026-12-12",
+  "summary": "This paper introduces a new framework for performing complex, addressable operations (known as non-Clifford magic operations) on high-rate quantum low-density parity-check codes. By embedding smaller codes into larger host codes, the approach achieves significant savings in spacetime volume and reduces logical error rates compared to existing methods.",
+  "why": "It provides a more efficient way to perform necessary quantum computations while maintaining error-correction advantages, bringing fault-tolerant quantum computing closer to reality."
+ },
+ "https://arxiv.org/abs/2612.17257": {
+  "brief": "This paper presents circuit-level methods for simultaneously transferring multiple cultivated magic states into shared quantum LDPC host blocks with low infidelity and spacetime cost.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.17296": {
+  "brief": "This work maps high-rate quantum LDPC codes onto spin-qubit arrays using conveyor shuttling and evaluates their performance under a realistic device-specific noise model.",
+  "date": "2026-12-12"
+ },
+ "https://arxiv.org/abs/2612.17305": {
+  "brief": "This paper introduces a universal local inference decoder for quantum low-density parity-check codes that achieves linear decoding time and robustness to errors.",
+  "date": "2026-12-12"
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -1157,6 +1259,11 @@
   "summary": "Physicists developed a new theoretical model that uses microwave radiation to maintain the entanglement (a close quantum connection) of diamond qubits over longer distances. The approach keeps the qubits driven out of equilibrium while their surrounding material stays in equilibrium, enabling steady-state entanglement.",
   "why": "This could help overcome key physical limitations in building larger and more stable quantum systems."
  },
+ "https://phys.org/news/2026-12-chaotic-quantum-precise-stopwatches.html": {
+  "date": "2026-12-12",
+  "summary": "Researchers discovered that small parts of chaotic quantum systems can change frequently enough to act as extremely precise stopwatches. This technique harnesses quantum chaos, where information spreads rapidly across interacting particles and becomes hard to recover.",
+  "why": "It could lead to the development of the most precise timekeeping devices ever created."
+ },
  "https://phys.org/news/2026-12-giant-atom-reshapes-interact.html": {
   "date": "2026-12-04",
   "summary": "Researchers at EPFL created the first \"giant atom\" in a controlled light environment. This breakthrough creates new possibilities for quantum communication, quantum simulation, and studying light-matter interactions.",
@@ -1247,6 +1354,11 @@
   "summary": "Researchers are injecting artificial \"thoughts\" directly into large language models to explore whether these systems can introspect. The study aims to map out how well AI models understand their own internal processing and states.",
   "why": "Understanding AI introspection could lead to more transparent, self-aware, and reliable language models."
  },
+ "https://quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211": {
+  "date": "2026-12-12",
+  "summary": "Since the beginning of December, artificial intelligence models have successfully solved major open questions across various advanced mathematical fields including analysis, topology, algebraic geometry, and number theory. This rapid progress highlights the growing capability of AI to tackle complex theoretical mathematics.",
+  "why": "It highlights a significant leap in AI reasoning capabilities, showing they can now contribute to frontier-level mathematical research."
+ },
  "https://quantumcomputingreport.com/abu-dhabi-launches-government-post-quantum-readiness-program-with-quantumgate-as-uae-transitions-over-15-of-critical-infrastructure": {
   "date": "2026-12-09",
   "summary": "Abu Dhabi's Department of Government Enablement partnered with QuantumGate to launch a post-quantum readiness program aimed at cataloging encryption methods and assessing risks from future quantum computers. This effort aligns with a national framework that has already moved over 15% of the UAE's critical infrastructure to post-quantum cryptographic algorithms.",
@@ -1317,6 +1429,11 @@
   "summary": "Researchers analyzed the practicality of using quantum computers to train neural networks and found major roadblocks. They discovered that the overhead costs of data preparation, readout, and processing currently hinder practical quantum machine learning applications.",
   "why": "This research realistically outlines the current hardware and algorithmic hurdles that must be overcome before quantum machine learning becomes viable."
  },
+ "https://quantumcomputingreport.com/google-quantum-ai-and-mit-announce-first-commercial-on-premises-quantum-computer-deployment-at-mits-quantum-systems-laboratory": {
+  "date": "2026-12-12",
+  "summary": "Google Quantum AI and MIT announced plans to install Google's first commercial on-premises superconducting quantum computer at MIT's Quantum Systems Laboratory by 2027, with operations beginning in 2028. The shared facility will be used for research in quantum simulation, error correction, and workforce training.",
+  "why": "It marks an important step toward bringing advanced quantum hardware directly into academic and institutional research labs for hands-on utilization."
+ },
  "https://quantumcomputingreport.com/google-quantum-ai-demonstrates-measurement-contextuality-across-105-qubits-on-willow-processors": {
   "date": "2026-11-21",
   "summary": "Google Quantum AI demonstrated quantum measurement contextuality across large two-dimensional arrays of 72 and 105 qubits on Willow processors. The experiments confirmed that quantum properties do not have predetermined values independent of how they are measured.",
@@ -1342,6 +1459,11 @@
   "summary": "IBM announced a structured three-wave roadmap to help enterprises migrate to post-quantum cryptography by 2029. The strategy combines new security algorithms with automated software tools to successively protect data in transit, data at rest, and digital identity layers.",
   "why": "It provides organizations with a concrete timeline and framework to protect sensitive systems against future, powerful quantum computers."
  },
+ "https://quantumcomputingreport.com/ibm-projects-nearly-5-billion-annual-quantum-book-of-business-by-2030-and-30-billion-revenue-potential-within-a-decade": {
+  "date": "2026-12-12",
+  "summary": "During its Quantum Day 2026 event, IBM projected nearly $5 billion in annual quantum business by 2030 and up to $30 billion within a decade. The company also highlighted its active client network, high daily circuit execution rates, and a hardware roadmap aimed at fault tolerance by 2029.",
+  "why": "It highlights the growing commercial confidence and industrial scale of quantum computing as companies prepare for fault-tolerant hardware."
+ },
  "https://quantumcomputingreport.com/ibm-quantum-and-quics-deploy-ai-agents-to-discover-over-500-high-efficiency-magic-state-factories": {
   "date": "2026-11-05",
   "summary": "Researchers from IBM Quantum and QuICS used AI agents and solvers to discover over 500 new high-efficiency \"magic-state factories.\" These factories generate specialized states needed for quantum computing with much lower resource requirements.",
@@ -1361,6 +1483,11 @@
   "date": "2026-11-25",
   "summary": "IonQ's Vector Atomic subsidiary received a DARPA award to build an airborne quantum gravimeter (a device measuring gravity) and finished a 51-day maritime trial of its optical atomic clock. These quantum-sensing technologies help provide reliable navigation and timing in environments where GPS is unavailable.",
   "why": "This could greatly improve navigation resilience for defense platforms operating without GPS."
+ },
+ "https://quantumcomputingreport.com/ionq-and-honeywell-aerospace-expand-quantum-inertial-navigation-partnership-for-gps-denied-aviation-and-defense-missions": {
+  "date": "2026-12-12",
+  "summary": "IonQ and Honeywell Aerospace have expanded their partnership to develop quantum inertial navigation systems for environments without GPS. Building on successful flight tests, the collaboration aims to make the technology smaller and lighter, with new flight tests planned on aircraft for 2027.",
+  "why": "This partnership advances navigation technology that could allow aircraft and defense systems to operate reliably without GPS signals."
  },
  "https://quantumcomputingreport.com/ionq-and-notch-compute-sign-three-year-agreement-to-deploy-100-qubit-tempo-system-qkd-network-and-optical-clock-in-utah": {
   "date": "2026-12-09",
@@ -1596,6 +1723,11 @@
   "date": "2026-10-29",
   "summary": "Researchers at Yonsei University created a new AI-based decoder that speeds up quantum error correction by avoiding the heavy computational bottlenecks of previous models. This new approach matches the accuracy of existing models while enabling the real-time feedback necessary for quantum hardware.",
   "why": "It brings practical, real-time quantum error correction a step closer to reality."
+ },
+ "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings": {
+  "date": "2026-12-12",
+  "summary": "A health tech initiative has reached a milestone of one million AI-powered eye screenings over the past decade. This landmark achievement reflects the growing integration of artificial intelligence in routine medical diagnostics.",
+  "why": "It demonstrates the large-scale, real-world deployment and impact of AI in clinical healthcare settings."
  },
  "https://research.google/blog/a-game-you-cannot-win-unless-you-have-a-quantum-computer": {
   "date": "2026-11-20",
@@ -2062,6 +2194,11 @@
   "summary": "ChatGPT has reclaimed the top spot as the most downloaded free iPhone app in the United States. It was followed by other popular applications like Google Gemini, TikTok, and WhatsApp.",
   "why": "This highlights ChatGPT's ongoing popularity and dominance among consumer mobile applications."
  },
+ "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal": {
+  "date": "2026-12-12",
+  "summary": "The AI agent Instinct is launching its own standalone application because it is being removed from WhatsApp, joining other startups facing similar platform restrictions.",
+  "why": "It highlights how AI startups are adapting by building independent apps when barred from mainstream messaging platforms."
+ },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
   "summary": "Businesses often use multiple advanced AI tools simultaneously, but the resulting actions and outcomes can sometimes be confused or incorrect due to a lack of shared context. Integrating enterprise-wide context is presented as key to making these tools work cohesively.",
@@ -2482,6 +2619,21 @@
   "summary": "JPMorganChase and Infleqtion tested 30 logical qubits on Infleqtion's Sqale quantum computer to organize simulated home loans into specific mortgage pools. The experiment successfully found a valid result reaching 89.7% of the model's highest possible total value.",
   "why": "It demonstrates the potential of logical qubits to tackle complex financial optimization problems."
  },
+ "https://thequantuminsider.com/2026/12/11/alice-bob-selected-phase-2-france-proqcima": {
+  "date": "2026-12-12",
+  "summary": "Alice & Bob has been chosen to advance to Phase 2 of France's national PROQCIMA programme. As one of three candidates in the competition phase, the company will focus on experimental quantum error correction and demonstrations using logical qubits.",
+  "why": "This selection positions Alice & Bob at the forefront of France's national effort to build a sovereign, fault-tolerant quantum computer."
+ },
+ "https://thequantuminsider.com/2026/12/11/quix-quantum-eurohpc-quantum-grand-challenge": {
+  "date": "2026-12-12",
+  "summary": "QuiX Quantum has been chosen for Phase 1 of the EuroHPC Quantum Grand Challenge. The Dutch photonic quantum computing company will evaluate its technology roadmap, commercial readiness, and financial status as it works toward industrial-scale systems.",
+  "why": "This participation helps European photonic quantum companies assess and accelerate their progress toward industrial-scale commercialization."
+ },
+ "https://thequantuminsider.com/2026/12/11/sealsq-forecasts-56-percent-revenue-growth-fy2026": {
+  "date": "2026-12-12",
+  "summary": "SEALSQ has announced revenue expectations of at least $28.5 million for fiscal year 2026, marking a 56% growth from the previous year. The company also forecasted around $50 million in revenue for 2027, driven by secure semiconductors and related services.",
+  "why": "It provides financial growth projections for a company operating in the secure semiconductor and digital security sector."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -2546,6 +2698,16 @@
   "date": "2026-12-08",
   "summary": "Tech giants OpenAI, Nvidia, Microsoft, and Notion are backing a new initiative to connect AI agents across different platforms. The companies have committed to adopting \"Interoperable Context\" standards, which let different AI agents share skills, plugins, and instructions with one another.",
   "why": "This collaboration could pave the way for a more integrated ecosystem where AI agents from various companies can seamlessly work together."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra": {
+  "date": "2026-12-12",
+  "summary": "OpenAI is releasing GPT-6.3 Astra, a new flagship AI model that processes audio and video directly instead of converting them into still images and text first. This native perception makes the efficient model more capable of handling multimedia inputs.",
+  "why": "It enables more seamless and direct AI processing of rich audio and visual information."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video": {
+  "date": "2026-12-12",
+  "summary": "Google's SynthID Detector can now spot C2PA content credentials alongside its own watermarking approach. This update helps flag AI-generated or AI-edited media and provides background details on how the content was created.",
+  "why": "It improves the ability to track and verify the provenance of AI-generated media across different formats."
  },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
