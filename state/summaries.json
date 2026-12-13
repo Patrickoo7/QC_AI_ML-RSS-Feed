@@ -954,6 +954,11 @@
   "summary": "Google reportedly admitted that its new AI Mode negatively impacts Search revenue, leading to a 15% drop and a massive market value decline. This development has sparked speculation about a potential AI bear market.",
   "why": "It highlights the difficult economic tension companies face in monetizing expensive AI search features while protecting traditional ad revenue."
  },
+ "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07": {
+  "date": "2026-12-13",
+  "summary": "OpenAI announced GPT-6.3 Astra for its 11th birthday, featuring a smarter model, a three-times cheaper cost per task, and native audio and video processing. It also includes strong 3D rendering abilities and a persistent mode.",
+  "why": "This represents a major capability upgrade and cost reduction for OpenAI's flagship AI models."
+ },
  "https://latent.space/p/arca": {
   "date": "2026-11-01",
   "summary": "A discussion by Arca's head of AI explores the use of AI agents for complex financial tasks that take days to complete. The piece highlights the importance of persistent memory, custom harnesses, and multi-day agentic workflows.",
@@ -1394,6 +1399,11 @@
   "summary": "BMO Financial Group, DUTH, and IBM used quantum processors to run a game-theoretic machine learning workflow for selecting financial features. The quantum method achieved quality comparable to classical techniques while using significantly fewer algorithmic samples.",
   "why": "It demonstrates practical quantum utility in solving real-world financial machine learning problems."
  },
+ "https://quantumcomputingreport.com/cnrs-physics-laboratories-awarded-two-erc-consolidator-grants-for-chiral-spin-photon-interfaces-and-quantum-matter-dynamics": {
+  "date": "2026-12-13",
+  "summary": "Two researchers from CNRS Physics-affiliated laboratories received 2026 ERC Consolidator Grants worth up to €2 million each over five years. The funding will support the CONTROL project on chiral spin-photon interfaces and the DEEP-Q project studying out-of-equilibrium quantum matter dynamics.",
+  "why": "This funding enables European researchers to advance fundamental physics in spin-photon interfaces and quantum dynamics."
+ },
  "https://quantumcomputingreport.com/cornell-and-harvard-demonstrate-quantum-displacement-sensing-inside-a-superconducting-cavity-exceeding-1000-thermal-photons": {
   "date": "2026-12-06",
   "summary": "Researchers from Cornell and Harvard created a quantum displacement sensing protocol that operates inside a superconducting microwave cavity despite the presence of over 1,000 thermal photons. This technique removes the strict requirement to cool the sensor mode down to its absolute vacuum ground state.",
@@ -1514,6 +1524,11 @@
   "summary": "Researchers from LANL and Cornell created a framework to extract hidden quantum information structures from complex physical simulations. Their method shows that traditional measurements miss a lot of data, proving that multipartite entanglement (a complex form of quantum linking) can be certified during state changes.",
   "why": "It turns standard quantum simulators into multi-purpose quantum information laboratories."
  },
+ "https://quantumcomputingreport.com/lmu-munich-awarded-two-erc-consolidator-grants-for-moire-quantum-tomography-and-fermionic-simulation": {
+  "date": "2026-12-13",
+  "summary": "Researchers at LMU Munich and TUM secured five-year ERC Consolidator Grants of up to €2 million each for advanced quantum research. The LMU projects will specifically investigate moiré quantum tomography and strongly correlated fermionic systems, while TUM focuses on programmable DNA-based spin sensors.",
+  "why": "This substantial funding supports breakthrough research into complex quantum states and sensing technologies."
+ },
  "https://quantumcomputingreport.com/mit-and-quantum-machines-demonstrate-real-time-reinforcement-learning-atom-cooling-in-7-3-microseconds-on-opx": {
   "date": "2026-12-03",
   "summary": "Researchers at MIT and Quantum Machines used an FPGA-based quantum controller to cool a single cesium atom using real-time reinforcement learning in just 7.3 microseconds. The method used a neural network trained via sim-to-real transfer learning to reduce the atom's longitudinal energy.",
@@ -1553,6 +1568,11 @@
   "date": "2026-11-28",
   "summary": "German quantum computing company planqc opened a new UK subsidiary in Cambridge with a multi-million euro investment. The facility focuses on developing next-generation optical-lattice architectures to scale neutral-atom processors.",
   "why": "This expansion strengthens international collaboration and advances hardware development for neutral-atom quantum computers."
+ },
+ "https://quantumcomputingreport.com/podcast-with-sella-brosh-ceo-and-co-founder-of-nvision-quantum-technologies": {
+  "date": "2026-12-13",
+  "summary": "NVision Quantum Technologies took a different approach to quantum hardware by using synthetic chemistry to design a special molecule instead of building a traditional qubit. This molecule holds a nuclear-spin qubit, emits single photons on demand, and can be applied as a very thin film on photonic chips.",
+  "why": "This chemical approach offers a novel way to integrate quantum properties directly onto optical chips for quantum technologies."
  },
  "https://quantumcomputingreport.com/qarakal-quantum-demonstrates-unconditional-68-ns-superconducting-qubit-reset-cutting-qec-reset-time-45x": {
   "date": "2026-12-04",
@@ -1808,6 +1828,21 @@
   "date": "2026-12-02",
   "summary": "Astral has released version 1.0 of ty, its fast type checker for Python, which is now recommended for production use. OpenAI adopted ty as its default type checker, achieving a median 24x speedup and a 73% reduction in peak memory usage during internal migration.",
   "why": "It offers Python developers a dramatically faster and more memory-efficient tool for catching code errors early."
+ },
+ "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette": {
+  "date": "2026-12-13",
+  "summary": "A new release of the datasette-graphql plugin adds support for Datasette Agent, allowing users to get AI assistance when constructing GraphQL queries for SQLite data. A demonstration video showcases this feature alongside GPT-6.3 Astra solving a data query challenge.",
+  "why": "It streamlines database querying by combining GraphQL endpoints with intelligent AI assistants."
+ },
+ "https://simonwillison.net/2026/Dec/11/datasette-graphql": {
+  "date": "2026-12-13",
+  "summary": "The new datasette-graphql 3.2a0 release adds optional integration with Datasette Agent. When installed together, the agent receives new tools to help users compose and test GraphQL queries.",
+  "why": "It improves developer workflows by giving AI agents direct capabilities to handle database query languages."
+ },
+ "https://simonwillison.net/2026/Dec/11/gpt-63-astra": {
+  "date": "2026-12-13",
+  "summary": "OpenAI announced GPT-6.3 Astra, a new flagship AI model with strong benchmark scores and significantly lower operational costs than competitors like Claude Fable 5.2. The model supports advanced multi-modal features like direct audio input, video understanding, and persistent reasoning across multiple tool calls. Additionally, OpenAI increased usage limits by 3x for subscribers and boosted API serving speeds by 25%.",
+  "why": "It delivers high frontier-model performance and multimodal capabilities at a fraction of previous costs, making advanced AI much more accessible for everyday tasks."
  },
  "https://simonwillison.net/2026/Dec/4/november": {
   "date": "2026-12-05",
@@ -2198,6 +2233,16 @@
   "date": "2026-12-12",
   "summary": "The AI agent Instinct is launching its own standalone application because it is being removed from WhatsApp, joining other startups facing similar platform restrictions.",
   "why": "It highlights how AI startups are adapting by building independent apps when barred from mainstream messaging platforms."
+ },
+ "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot": {
+  "date": "2026-12-13",
+  "summary": "Hyprlabs, a new company co-founded by Zoox co-founder Tim Kentley-Klay, has unveiled a shape-shifting delivery robot. The startup plans to adopt a unique business model that completely eliminates delivery fees for customers.",
+  "why": "It introduces a novel mechanical design and business approach to the automated last-mile delivery market."
+ },
+ "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown": {
+  "date": "2026-12-13",
+  "summary": "OpenAI reportedly missed most of its revenue targets during the month of November, indicating a significant slowdown in its financial growth. The company has not yet detailed the reasons behind this miss.",
+  "why": "It signals potential financial headwinds for one of the leading companies in the artificial intelligence industry."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -2753,6 +2798,11 @@
   "date": "2026-10-31",
   "summary": "The Wikimedia Foundation is advocating for a nuanced legal approach in AI copyright cases that protects the training of large language models on copyrighted material while discouraging chatbots from regurgitating it. They warn that an extreme ruling could either block helpful AI tools or threaten the open web.",
   "why": "This legal stance could help shape how copyright law balances AI innovation with the protection of open-source knowledge platforms like Wikipedia."
+ },
+ "https://theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures": {
+  "date": "2026-12-13",
+  "summary": "OpenAI's recent technical report reveals that a single ChatGPT query consumes a median of 0.33 watt-hours of energy. The report measures this impact using relatable comparisons like seconds of television watched rather than full data center community tolls.",
+  "why": "This provides clearer insight into the energy footprint of widely used artificial intelligence tools."
  },
  "https://theverge.com/tech/1021339/google-gemini-4-carbon-cybersecurity-frontier": {
   "date": "2026-10-29",
