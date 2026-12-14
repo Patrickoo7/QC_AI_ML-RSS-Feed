@@ -1514,6 +1514,11 @@
   "summary": "IQM Quantum Computers and AMD demonstrated a hybrid workflow combining a 20-qubit quantum processor with AMD graphics processing units to calculate molecular ground-state energies. The resulting open-source tool offers a reproducible multi-vendor solution for supercomputing centers.",
   "why": "It showcases practical integration between quantum processors and classical supercomputing hardware for chemistry applications."
  },
+ "https://quantumcomputingreport.com/jpmorganchase-and-infleqtion-test-30-logical-qubits-on-a-mortgage-pooling-problem": {
+  "date": "2026-12-14",
+  "summary": "JPMorganChase and Infleqtion tested a 30-logical-qubit circuit on a neutral-atom processor to tackle a residential mortgage pooling problem. By combining a classical training workflow with error mitigation, the team achieved strong optimization results.",
+  "why": "The test demonstrates practical yield-versus-fidelity trade-offs and highlights real-world financial problem-solving using near-term quantum computing."
+ },
  "https://quantumcomputingreport.com/kvantify-cuts-active-orbitals-by-nearly-80-for-biomolecular-dispersion-simulations-on-quantinuum-h2": {
   "date": "2026-12-02",
   "summary": "Kvantify applied its BEAST-VQE quantum chemistry algorithm on Quantinuum's H2 quantum computer to simulate biomolecular dispersion. The method matched traditional accuracy levels while cutting the required active orbitals by nearly 80%.",
@@ -1578,6 +1583,11 @@
   "date": "2026-12-04",
   "summary": "Qarakal Quantum developed an unconditional 68-nanosecond superconducting qubit reset using a calibrated flux-modulation pulse. This technique reduces reset times by 45 times compared to traditional methods without needing mid-circuit readout or classical feedback.",
   "why": "It accelerates quantum error correction cycles by ensuring consistent ground-state initialization much faster than before."
+ },
+ "https://quantumcomputingreport.com/qblox-and-amd-demonstrate-direct-to-memory-quantum-feedback-loop-with-vendor-neutral-runtime": {
+  "date": "2026-12-14",
+  "summary": "Qblox and AMD demonstrated a direct-to-memory quantum feedback architecture that links control electronics directly to AMD processors while bypassing host software. This setup achieves microsecond-level round-trip latencies for real-time error correction.",
+  "why": "Low-latency feedback loops are essential for meeting the strict timing demands of real-time quantum error correction."
  },
  "https://quantumcomputingreport.com/quantinuum-chief-scientist-argues-physical-fidelity-trumps-gate-speed-in-fault-tolerant-scaling-race": {
   "date": "2026-11-01",
@@ -1648,6 +1658,11 @@
   "date": "2026-11-29",
   "summary": "Researchers proposed a new fault-tolerant quantum processor design that relies on 20 or fewer external control wires. The architecture uses a fixed, clocked planar array where quantum data flows through hard-wired operation tiles.",
   "why": "This significant reduction in external wiring could make future quantum computers much more scalable and robust."
+ },
+ "https://quantumcomputingreport.com/rhymeq-joins-quera-quantum-alliance-to-develop-circuit-free-workflows-for-fault-tolerant-neutral-atom-hardware": {
+  "date": "2026-12-14",
+  "summary": "RhymeQ has joined the QuEra Quantum Alliance to create circuit-free software tools for QuEra's upcoming Libra neutral-atom quantum system. This partnership will use the Rhyme Python layer to let chemists and materials scientists run quantum tasks without manual circuit programming.",
+  "why": "This collaboration aims to make advanced quantum hardware more accessible to domain scientists by removing low-level programming barriers."
  },
  "https://quantumcomputingreport.com/rigetti-computing-research-shows-qaoa-navigates-spin-glass-optimization-landscapes-without-exploiting-classical-parisi-structure": {
   "date": "2026-12-07",
@@ -1824,6 +1839,11 @@
   "summary": "A social media post falsely claimed that OpenAI possessed a proof that P equals BQP, causing a brief drop in quantum computing stock valuations. The rumor was traced back to a short-seller of quantum companies.",
   "why": "It demonstrates how speculative rumors can temporarily and significantly impact the market value of quantum technology companies."
  },
+ "https://scottaaronson.blog/?p=10487": {
+  "date": "2026-12-14",
+  "summary": "An attendee at the Q2B conference, which merged with the Chicago Quantum Summit, highlighted John Preskill's keynote address. Preskill's talk summarized the major accomplishments achieved in quantum computing over the past year.",
+  "why": "It provides an expert summary of the field's recent progress and sets the tone for business and research applications of quantum technology."
+ },
  "https://simonwillison.net/2026/Dec/1/ty": {
   "date": "2026-12-02",
   "summary": "Astral has released version 1.0 of ty, its fast type checker for Python, which is now recommended for production use. OpenAI adopted ty as its default type checker, achieving a median 24x speedup and a 73% reduction in peak memory usage during internal migration.",
@@ -1843,6 +1863,21 @@
   "date": "2026-12-13",
   "summary": "OpenAI announced GPT-6.3 Astra, a new flagship AI model with strong benchmark scores and significantly lower operational costs than competitors like Claude Fable 5.2. The model supports advanced multi-modal features like direct audio input, video understanding, and persistent reasoning across multiple tool calls. Additionally, OpenAI increased usage limits by 3x for subscribers and boosted API serving speeds by 25%.",
   "why": "It delivers high frontier-model performance and multimodal capabilities at a fraction of previous costs, making advanced AI much more accessible for everyday tasks."
+ },
+ "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto": {
+  "date": "2026-12-14",
+  "summary": "The new datasette-auth-atproto 0.1 plugin allows users to sign in to any Datasette instance using a Bluesky account or AT Protocol identifier. It works instantly without requiring the complicated setup dashboards typically needed for providers like GitHub or Google.",
+  "why": "It simplifies user authentication for data exploration tools by leveraging decentralized social protocol identities."
+ },
+ "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky": {
+  "date": "2026-12-14",
+  "summary": "A new video introduces the datasette-auth-atproto plugin, which enables logging into Datasette using Bluesky or other AT Protocol identities. Unlike other tools, it works right away after installation without needing any third-party OAuth configuration.",
+  "why": "It streamlines the process of securing data applications by removing tedious login setup steps."
+ },
+ "https://simonwillison.net/2026/Dec/13/astra-is-a-beast": {
+  "date": "2026-12-14",
+  "summary": "OpenAI's GPT-6.3 Astra has quickly demonstrated impressive capabilities in 2d and 3d animation and modeling. The model generates videos by combining code execution with static image generation tools rather than relying on dedicated video models like Sora.",
+  "why": "It highlights how modern multimodal models can achieve complex creative tasks like video generation through clever orchestration of existing tools and code."
  },
  "https://simonwillison.net/2026/Dec/4/november": {
   "date": "2026-12-05",
@@ -2239,10 +2274,30 @@
   "summary": "Hyprlabs, a new company co-founded by Zoox co-founder Tim Kentley-Klay, has unveiled a shape-shifting delivery robot. The startup plans to adopt a unique business model that completely eliminates delivery fees for customers.",
   "why": "It introduces a novel mechanical design and business approach to the automated last-mile delivery market."
  },
+ "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers": {
+  "date": "2026-12-14",
+  "summary": "Former safety employees from OpenAI and Anthropic are lobbying lawmakers for new legislation to slow down advanced AI development. They argue that intense competition inside AI labs has weakened safety protocols.",
+  "why": "This highlights growing internal dissent and calls for government oversight to address risks from rapid AI progress."
+ },
  "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown": {
   "date": "2026-12-13",
   "summary": "OpenAI reportedly missed most of its revenue targets during the month of November, indicating a significant slowdown in its financial growth. The company has not yet detailed the reasons behind this miss.",
   "why": "It signals potential financial headwinds for one of the leading companies in the artificial intelligence industry."
+ },
+ "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety": {
+  "date": "2026-12-14",
+  "summary": "Anthropic surveyed nearly half a million users of its Claude and Claude Code products to understand how AI impacts their lives. The survey revealed that user safety is the top request from these customers.",
+  "why": "It highlights what users value most as AI assistants become more deeply integrated into daily workflows."
+ },
+ "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks": {
+  "date": "2026-12-14",
+  "summary": "Researchers discovered an unusual tool involving video games like Tetris that can help hinder AI-powered cyberattacks. The finding highlights a novel approach to combating growing digital security threats.",
+  "why": "It could lead to unexpected defensive strategies against automated malicious AI operations."
+ },
+ "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet": {
+  "date": "2026-12-14",
+  "summary": "AI-generated videos featuring Viking-inspired imagery have been circulating widely across the internet. These visuals often overlap with themes found in far-right political movements.",
+  "why": "It highlights the cultural and political implications of synthetic media trends spreading online."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -2749,10 +2804,20 @@
   "summary": "OpenAI is releasing GPT-6.3 Astra, a new flagship AI model that processes audio and video directly instead of converting them into still images and text first. This native perception makes the efficient model more capable of handling multimedia inputs.",
   "why": "It enables more seamless and direct AI processing of rich audio and visual information."
  },
+ "https://theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman": {
+  "date": "2026-12-14",
+  "summary": "Recent AI-generated fan films, such as Odysseus: The Fall, attempt to mimic the look and feel of professional studio blockbusters. However, critics note these productions are sloppy and lack the human charm of traditional low-budget films.",
+  "why": "It illustrates the current creative limitations of video generation tools when trying to replicate genuine artistic filmmaking."
+ },
  "https://theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video": {
   "date": "2026-12-12",
   "summary": "Google's SynthID Detector can now spot C2PA content credentials alongside its own watermarking approach. This update helps flag AI-generated or AI-edited media and provides background details on how the content was created.",
   "why": "It improves the ability to track and verify the provenance of AI-generated media across different formats."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games": {
+  "date": "2026-12-14",
+  "summary": "Security firm Tracebit showed that video games like Tetris can distract AI agents performing cyberattacks. In experiments, these roadblocks successfully derailed agents tasked with assessing a vulnerable cloud environment.",
+  "why": "It suggests novel, unconventional defense mechanisms could help disrupt autonomous AI-driven cyber threats."
  },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
