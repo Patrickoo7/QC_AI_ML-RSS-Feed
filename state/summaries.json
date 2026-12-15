@@ -914,6 +914,71 @@
   "brief": "This paper introduces a universal local inference decoder for quantum low-density parity-check codes that achieves linear decoding time and robustness to errors.",
   "date": "2026-12-12"
  },
+ "https://arxiv.org/abs/2612.17438": {
+  "date": "2026-12-15",
+  "summary": "Researchers introduce the Agentic Task Ecosystem, an open dataset containing nearly 700,000 tools from public server listings to study how developers are shaping AI automation. They found that traditional human work descriptions do not neatly align with machine tools, which are often either finer or coarser than standard tasks. This mismatch shows that current measurement methods bound rather than precisely count automation activity.",
+  "why": "It provides a foundational, supply-side view of where AI agent tooling is emerging and how machine work differs structurally from human jobs."
+ },
+ "https://arxiv.org/abs/2612.17450": {
+  "brief": "This paper introduces quantum locally repairable codes derived from strict bicycle codes, enabling efficient single-qudit recovery for large-scale quantum data storage.",
+  "date": "2026-12-15"
+ },
+ "https://arxiv.org/abs/2612.17605": {
+  "date": "2026-12-15",
+  "summary": "Researchers introduced the Physics First Exam (PFE), a benchmark consisting of 110 interactive 3D laboratories that test whether AI agents can conduct real-world foundational physics experiments. Even the strongest AI configuration tested could only complete half of the experiments.",
+  "why": "It highlights current limitations in frontier AI agents when moving from solving textbook problems to performing hands-on physical experiments under realistic constraints."
+ },
+ "https://arxiv.org/abs/2612.17631": {
+  "brief": "Gated recurrent unit neural networks can decode surface codes with high accuracy and reduced parameter counts, showing promise for real-time FPGA deployment in quantum computers.",
+  "date": "2026-12-15"
+ },
+ "https://arxiv.org/abs/2612.17638": {
+  "brief": "By formulating correlation-surface compilation as an XOR-SAT problem, the authors adapt belief-propagation decoders to verify and compile large fault-tolerant quantum circuits much faster than traditional solvers.",
+  "date": "2026-12-15"
+ },
+ "https://arxiv.org/abs/2612.17800": {
+  "brief": "PanDEMonium runs multiple perturbed copies of belief propagation decoders in parallel, speeding up quantum error correction and lowering logical error rates across several quantum code families.",
+  "date": "2026-12-15"
+ },
+ "https://arxiv.org/abs/2612.17839": {
+  "brief": "This work presents a deterministic decoder for planar stabilizer codes that corrects high-weight errors and preserves code distance during destructive readout using tree-verified cat ancillas.",
+  "date": "2026-12-15"
+ },
+ "https://arxiv.org/abs/2612.17841": {
+  "date": "2026-12-15",
+  "summary": "Researchers studied how moving variational quantum algorithms to early fault-tolerant devices changes circuit execution and parameter optimization using a two-qubit hydrogen molecule case study. They found that quantum error protection significantly reduces energy errors and execution bias below specific noise thresholds.",
+  "why": "Understanding this transition helps bridge the gap between noisy intermediate-scale quantum devices and fully fault-tolerant hardware."
+ },
+ "https://arxiv.org/abs/2612.18734": {
+  "brief": "Gradual patch rotations tilt logical corners in space-time to perform logical Hadamard gates in rotated surface codes using a quarter of the space-time volume of traditional methods.",
+  "date": "2026-12-15"
+ },
+ "https://arxiv.org/abs/2612.18757": {
+  "date": "2026-12-15",
+  "summary": "Researchers developed a diffusion model for generating medical images that replaces standard Gaussian noise with quantum-inspired depolarizing noise. When tested on oral cancer photographs, the classical model scored better on image quality metrics, but the quantum-inspired model successfully generated coherent and consistent samples.",
+  "why": "It introduces a novel physically motivated approach to generative image synthesis, even though classical methods currently outperform it."
+ },
+ "https://arxiv.org/abs/2612.18880": {
+  "date": "2026-12-15",
+  "summary": "Researchers combined AI with sample-based quantum diagonalization—a method mixing quantum-generated samples with classical calculations—to simulate complex molecules. Using IBM hardware, they tested 760 molecules and found that AI-driven recovery successfully reconstructed electronic configurations with doubled sampling efficiency.",
+  "why": "This demonstrates a scalable way to use current quantum hardware for tackling difficult computational chemistry problems."
+ },
+ "https://arxiv.org/abs/2612.18969": {
+  "brief": "Using photon-number variance constraints, this work derives exact capacity corrections for optical channels and shows that passively distributed Fock states outperform standard coherent states.",
+  "date": "2026-12-15"
+ },
+ "https://arxiv.org/abs/2612.18976": {
+  "brief": "The authors introduce cylindrisation to decouple toric code logical qubits, presenting a universal gate set and addressable logic framework that outperforms rotated planar codes in efficiency.",
+  "date": "2026-12-15"
+ },
+ "https://arxiv.org/abs/2612.18989": {
+  "brief": "This work introduces an optimal, unbiased randomized routing protocol using stabilizer operations to efficiently estimate the fidelity of noisy quantum networks of T gates.",
+  "date": "2026-12-15"
+ },
+ "https://arxiv.org/abs/2612.19024": {
+  "brief": "This paper establishes optimal blocklength scaling laws and bounds for permutation-invariant quantum error-correcting codes that correct qudit deletions or boson losses.",
+  "date": "2026-12-15"
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -1349,6 +1414,16 @@
   "summary": "Quantum sensors can detect tiny magnetic fields, individual molecules, and atomic spins, but they usually remain trapped inside the crystals that power them. A new \"surface qubit\" design aims to bring these sensors closer to their measurement targets.",
   "why": "Getting sensors closer to their targets significantly improves their ability to detect microscopic phenomena."
  },
+ "https://phys.org/news/2026-12-year-theory-metals.html": {
+  "date": "2026-12-15",
+  "summary": "Physicists at UC Riverside conducted an experiment showing that a 125-year-old formula for how light reflects off metals fails under specific conditions. These findings help solve a long-standing quantum physics mystery known as the \"Casimir puzzle.\"",
+  "why": "It corrects a foundational physics assumption and deepens our understanding of quantum forces."
+ },
+ "https://quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214": {
+  "date": "2026-12-15",
+  "summary": "Protein-folding expert Mohammed AlQuraishi shares his perspectives on how artificial intelligence has transformed structural biology. He discusses topics like model interpretability and what conducting scientific research means in the new era of advanced AI.",
+  "why": "It provides valuable expert insight into how the AI revolution is reshaping biological research and scientific discovery."
+ },
  "https://quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209": {
   "date": "2026-12-10",
   "summary": "Recent breakthroughs using artificial intelligence have breathed new life into mathematical physics by making headway on the complex Yang-Mills Millennium Problem. Researchers are now rapidly changing their working methods to adapt to these AI-driven discoveries.",
@@ -1573,6 +1648,11 @@
   "date": "2026-11-28",
   "summary": "German quantum computing company planqc opened a new UK subsidiary in Cambridge with a multi-million euro investment. The facility focuses on developing next-generation optical-lattice architectures to scale neutral-atom processors.",
   "why": "This expansion strengthens international collaboration and advances hardware development for neutral-atom quantum computers."
+ },
+ "https://quantumcomputingreport.com/podcast-with-callum-stewart-principal-at-bullhound-capital": {
+  "date": "2026-12-15",
+  "summary": "A podcast featuring Callum Stewart explored the quantum investment landscape, the transition from research to startup leadership, and Bullhound's portfolio. The discussion emphasized why quantum companies should build customer-facing platforms immediately instead of waiting for error-corrected quantum computers.",
+  "why": "It offers insight into how investors view the commercial viability and short-term strategy of quantum startups."
  },
  "https://quantumcomputingreport.com/podcast-with-sella-brosh-ceo-and-co-founder-of-nvision-quantum-technologies": {
   "date": "2026-12-13",
@@ -1844,6 +1924,11 @@
   "summary": "An attendee at the Q2B conference, which merged with the Chicago Quantum Summit, highlighted John Preskill's keynote address. Preskill's talk summarized the major accomplishments achieved in quantum computing over the past year.",
   "why": "It provides an expert summary of the field's recent progress and sets the tone for business and research applications of quantum technology."
  },
+ "https://scottaaronson.blog/?p=10490": {
+  "date": "2026-12-15",
+  "summary": "A blog post reflects on the widespread anxiety surrounding the rapid advancement of artificial intelligence and how people anxiously search for positive news amid these fears. It touches on the psychological challenge of discussing AI's future direction for civilization.",
+  "why": "It captures the broader public and societal anxieties surrounding the speed and societal impact of AI development."
+ },
  "https://simonwillison.net/2026/Dec/1/ty": {
   "date": "2026-12-02",
   "summary": "Astral has released version 1.0 of ty, its fast type checker for Python, which is now recommended for production use. OpenAI adopted ty as its default type checker, achieving a median 24x speedup and a 73% reduction in peak memory usage during internal migration.",
@@ -1878,6 +1963,11 @@
   "date": "2026-12-14",
   "summary": "OpenAI's GPT-6.3 Astra has quickly demonstrated impressive capabilities in 2d and 3d animation and modeling. The model generates videos by combining code execution with static image generation tools rather than relying on dedicated video models like Sora.",
   "why": "It highlights how modern multimodal models can achieve complex creative tasks like video generation through clever orchestration of existing tools and code."
+ },
+ "https://simonwillison.net/2026/Dec/13/shot-scraper-video": {
+  "date": "2026-12-15",
+  "summary": "The author added a new video recording command to their shot-scraper tool, which takes screenshots and interacts with web pages from the terminal. This command uses a simple YAML format designed to be easily written by coding agents to record their work.",
+  "why": "It makes it easier for automated agents to document and share video demonstrations of web interactions."
  },
  "https://simonwillison.net/2026/Dec/4/november": {
   "date": "2026-12-05",
@@ -2299,6 +2389,16 @@
   "summary": "AI-generated videos featuring Viking-inspired imagery have been circulating widely across the internet. These visuals often overlap with themes found in far-right political movements.",
   "why": "It highlights the cultural and political implications of synthetic media trends spreading online."
  },
+ "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds": {
+  "date": "2026-12-15",
+  "summary": "Kara has raised $8.2 million in funding to develop a solution for cooling artificial intelligence chips using lab-grown diamonds. This technology targets one of the most difficult and costly hardware bottlenecks in the AI industry.",
+  "why": "Innovative cooling solutions are increasingly critical as AI chips generate massive amounts of heat and push thermal limits."
+ },
+ "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia": {
+  "date": "2026-12-15",
+  "summary": "Perplexity has raised funds at a $35 billion valuation with participation from Nvidia. This financial milestone reflects the success of the company's shift toward enterprise artificial intelligence tools.",
+  "why": "It highlights the continued strong investor appetite and financial growth of major players in the enterprise AI market."
+ },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
   "summary": "Businesses often use multiple advanced AI tools simultaneously, but the resulting actions and outcomes can sometimes be confused or incorrect due to a lack of shared context. Integrating enterprise-wide context is presented as key to making these tools work cohesively.",
@@ -2373,6 +2473,11 @@
   "date": "2026-12-10",
   "summary": "The text discusses an influential 2025 report by the AI Futures Project called 'AI 2027,' which attempted to forecast detailed artificial intelligence developments. Led by former OpenAI researcher Daniel Kokotajlo, the report examined how AI might progress over the following years. The piece investigates whether the predictions made in this roadmap are currently on track.",
   "why": "It highlights efforts by researchers to rigorously track and evaluate long-term predictions about artificial intelligence capabilities."
+ },
+ "https://technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves": {
+  "date": "2026-12-15",
+  "summary": "Startups are paying doctors $500 an hour to interview and create AI clones of themselves. Drug companies can then use these digital clones for market research instead of interviewing real physicians.",
+  "why": "This offers pharmaceutical companies a cheaper and faster alternative for studying prescription habits."
  },
  "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048": {
   "date": "2026-10-30",
@@ -2733,6 +2838,21 @@
   "date": "2026-12-12",
   "summary": "SEALSQ has announced revenue expectations of at least $28.5 million for fiscal year 2026, marking a 56% growth from the previous year. The company also forecasted around $50 million in revenue for 2027, driven by secure semiconductors and related services.",
   "why": "It provides financial growth projections for a company operating in the secure semiconductor and digital security sector."
+ },
+ "https://thequantuminsider.com/2026/12/14/cat-qubits-could-reduce-hardware-needs-for-quantum-chemistry-calculations-by-up-to-39-times": {
+  "date": "2026-12-15",
+  "summary": "Researchers at Alice & Bob estimate that their cat-qubit architecture could use up to 39 times fewer physical qubits than standard surface-code methods for a quantum chemistry benchmark. This approach could allow a quantum computer to finish the FeMoco-54 calculation using 6,808 physical qubits in 23.6 hours.",
+  "why": "This could significantly lower the hardware requirements and complexity needed to run practical quantum chemistry calculations."
+ },
+ "https://thequantuminsider.com/2026/12/14/qedma-banana-codes-quantum-error-correction": {
+  "date": "2026-12-15",
+  "summary": "Researchers introduced Banana Codes, a new family of planar quantum error-correcting codes designed to enhance logical qubit density while maintaining local error correction. Simulations show the approach improves performance metrics significantly compared to older methods.",
+  "why": "This could lead to more efficient and compact fault-tolerant quantum computers by packing more usable information into physical qubits."
+ },
+ "https://thequantuminsider.com/2026/12/14/quamcore-raises-34-million-superconducting-quantum-computer": {
+  "date": "2026-12-15",
+  "summary": "Israeli quantum computing company QuamCore raised $34 million in a Series A-1 funding round, bringing its total funding to $69 million. The company plans to use the capital to build a compact superconducting quantum computer, aiming for a 128-qubit system by the end of 2027.",
+  "why": "This financial backing supports the development of scalable, compact superconducting quantum hardware toward a long-term million-qubit goal."
  },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
