@@ -949,6 +949,11 @@
   "summary": "Researchers studied how moving variational quantum algorithms to early fault-tolerant devices changes circuit execution and parameter optimization using a two-qubit hydrogen molecule case study. They found that quantum error protection significantly reduces energy errors and execution bias below specific noise thresholds.",
   "why": "Understanding this transition helps bridge the gap between noisy intermediate-scale quantum devices and fully fault-tolerant hardware."
  },
+ "https://arxiv.org/abs/2612.18001": {
+  "date": "2026-12-16",
+  "summary": "This paper examines why text-to-image AI models remain vulnerable to jailbreak attacks, which bypass safety filters to generate harmful images. The authors suggest that this vulnerability is deeply rooted in the core generative process shared by these models rather than just poor safeguards.",
+  "why": "Understanding these inherent sensitivities could help researchers design fundamentally more robust safeguards for image generation models."
+ },
  "https://arxiv.org/abs/2612.18734": {
   "brief": "Gradual patch rotations tilt logical corners in space-time to perform logical Hadamard gates in rotated surface codes using a quarter of the space-time volume of traditional methods.",
   "date": "2026-12-15"
@@ -978,6 +983,85 @@
  "https://arxiv.org/abs/2612.19024": {
   "brief": "This paper establishes optimal blocklength scaling laws and bounds for permutation-invariant quantum error-correcting codes that correct qudit deletions or boson losses.",
   "date": "2026-12-15"
+ },
+ "https://arxiv.org/abs/2612.19483": {
+  "brief": "A new learned generalized-check decoder improves logical error rates for Quantum Tanner codes by combining exact component decoding with learned global message passing.",
+  "date": "2026-12-16"
+ },
+ "https://arxiv.org/abs/2612.19557": {
+  "date": "2026-12-16",
+  "summary": "Researchers introduced AIMS-Matter, an AI agent that allows scientists to set up and run complex materials science calculations using natural language. The system automates routine tasks like building atomic structures and analyzing results across several active research domains.",
+  "why": "It streamlines computational materials research by automating tedious workflows while letting researchers retain control over the underlying physics."
+ },
+ "https://arxiv.org/abs/2612.19590": {
+  "date": "2026-12-16",
+  "summary": "Researchers developed EFFORT-Bench, a new benchmark using millions of real-world legal timecard entries to measure how well AI models can forecast remaining human work. Evaluating multiple language models and baseline methods, the team found that conventional supervised methods remain competitive, and that extra information does not always improve predictions. The benchmark provides a multidimensional framework to assess artificial intelligence's planning and evidence-grounding skills.",
+  "why": "It addresses a critical gap in AI evaluation by testing predictive planning and forecasting rather than just immediate task completion."
+ },
+ "https://arxiv.org/abs/2612.20011": {
+  "brief": "PandoraZX speeds up ZX-diagram simplification for fault-tolerant quantum compilation by storing diagrams in a relational database and using SQL procedures.",
+  "date": "2026-12-16"
+ },
+ "https://arxiv.org/abs/2612.20125": {
+  "brief": "Researchers demonstrate a quantum information advantage in a store-and-query task using a superconducting IBM quantum processor.",
+  "date": "2026-12-16"
+ },
+ "https://arxiv.org/abs/2612.20408": {
+  "brief": "This paper establishes exact single-letter capacity formulas and hashing optimality for CSS and stabilizer quantum error-correcting codes over memoryless qubit Pauli channels in low-noise regions.",
+  "date": "2026-12-16"
+ },
+ "https://arxiv.org/abs/2612.20473": {
+  "date": "2026-12-16",
+  "summary": "The Chinese Institute of Commercial Cryptography Standards released 119 first-round candidates for its Next-generation Commercial Cryptographic Algorithms program. During the first week of the competition, 191 security flaws were published, with independent researchers using an AI-assisted workflow to discover 110 of them. The findings demonstrate how artificial intelligence can rapidly uncover critical vulnerabilities in cryptographic designs.",
+  "why": "It highlights the growing role of AI in cryptanalysis and the rapid security vetting of next-generation encryption standards."
+ },
+ "https://arxiv.org/abs/2612.20553": {
+  "brief": "Confidence-gated cascades calibrated with the Nishimori logistic law achieve hypergraph-level decoding accuracy for topological quantum codes at matching-scale speeds.",
+  "date": "2026-12-16"
+ },
+ "https://arxiv.org/abs/2612.20977": {
+  "brief": "Researchers prove the stability of emergent logical symmetries at finite energy density in perturbed quantum low-density parity-check codes with linear confinement.",
+  "date": "2026-12-16"
+ },
+ "https://arxiv.org/abs/2612.21047": {
+  "date": "2026-12-16",
+  "summary": "Researchers introduced Automated Knowledge Transfer (AutoKT), a three-stage framework that uses large language models to transfer algorithmic knowledge from existing solvers to new target problems. The method includes local migration, global migration, and validation stages to ensure correct implementation. Experiments showed that AutoKT outperforms traditional domain heuristics and general-purpose coding agents across various transfer tiers.",
+  "why": "This could significantly accelerate the development of efficient algorithms by automating the reuse of proven optimization strategies."
+ },
+ "https://arxiv.org/abs/2612.21355": {
+  "brief": "This paper establishes copy complexity bounds for estimating multiple expectation values of an unknown quantum state using a persistent quantum memory.",
+  "date": "2026-12-16"
+ },
+ "https://arxiv.org/abs/2612.21421": {
+  "brief": "Selecting better parity-check matrices and syndromes for bit-flipping decoding improves success rates and optimization outcomes in quantum interferometry.",
+  "date": "2026-12-16"
+ },
+ "https://arxiv.org/abs/2612.21770": {
+  "brief": "This study determines the amount of work a quantum engine can extract from monitored system-environment states using a finite quantum memory and measurement records.",
+  "date": "2026-12-16"
+ },
+ "https://arxiv.org/abs/2612.22323": {
+  "date": "2026-12-16",
+  "summary": "This paper establishes theoretical guarantees for single-shot quantum error correction, a technique that suppresses errors using only a single round of noisy measurements to save time. The authors proved that certain quantum error-correcting code families maintain positive error thresholds and exponentially suppress logical errors even when subjected to realistic, general circuit-level noise. These findings provide a rigorous foundation for building fault-tolerant quantum computers using efficient local decoders.",
+  "why": "It proves that single-shot error correction can work under realistic hardware noise conditions, paving the way for faster and more efficient quantum error suppression."
+ },
+ "https://arxiv.org/abs/2612.22522": {
+  "date": "2026-12-16",
+  "summary": "Researchers used a 36-qubit superconducting quantum processor to perform logical operations on a specific type of quantum error-correcting code known as a bivariate bicycle code. They successfully implemented several types of logical gates and created entangled quantum states while measuring error rates. This advances these codes from simple quantum memories to active processors, bringing low-overhead fault-tolerant quantum computing closer to reality.",
+  "why": "It demonstrates a way to perform logical operations on quantum data with lower hardware overhead than traditional methods, a key step toward scalable quantum computers."
+ },
+ "https://arxiv.org/abs/2612.22638": {
+  "brief": "This study determines how the delay in releasing gate records limits the optimal lifetime of a quantum memory under adversarial attacks.",
+  "date": "2026-12-16"
+ },
+ "https://arxiv.org/abs/2612.22642": {
+  "date": "2026-12-16",
+  "summary": "Researchers extended a noise model to study fault-tolerant logical gates using photonic quantum computing. They simulated Clifford logical gates under noise, establishing a fault-tolerance threshold of approximately 18.2 dB and estimating the required lattice size for low error probabilities.",
+  "why": "This research provides concrete resource estimates and noise thresholds needed to build reliable, fault-tolerant photonic quantum computers."
+ },
+ "https://arxiv.org/abs/2612.22713": {
+  "brief": "Invariant theory for CSS codes is used to derive linear programming bounds, find new magic state distillation methods, and study classical self-dual codes.",
+  "date": "2026-12-16"
  },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
@@ -1074,6 +1158,11 @@
   "summary": "OpenAI's proactive assistant feature, Dots, is now available worldwide for ChatGPT Plus subscribers. It helps users manage everyday tasks, work across various apps, and assist both at home and at work.",
   "why": "This broadens user access to advanced AI assistant capabilities that were previously restricted to higher pricing tiers."
  },
+ "https://openai.com/index/enterprise-ai-in-2027": {
+  "date": "2026-12-16",
+  "summary": "Enterprise adoption of artificial intelligence more than doubled in 2026, with AI agents spreading across various industries. This rapid growth has also widened the operational gap between leading firms and lagging companies.",
+  "why": "It underscores the accelerating integration of autonomous AI into business operations and the urgency for companies to adapt."
+ },
  "https://openai.com/index/expanding-our-salesforce-partnership": {
   "date": "2026-12-03",
   "summary": "OpenAI and Salesforce have broadened their partnership to integrate Salesforce workflows into ChatGPT and dots using an updated plugin. This update covers sales, marketing, and revenue operations workflows.",
@@ -1123,6 +1212,11 @@
   "date": "2026-12-10",
   "summary": "Mazda and OpenAI are investigating the use of AI agents for car design. They are employing simulations to evaluate crash safety components and enhance aerodynamics for future automotive research.",
   "why": "This partnership showcases how generative AI agents are expanding into complex engineering and physical product design."
+ },
+ "https://openai.com/index/norad-tracks-santa-2026": {
+  "date": "2026-12-16",
+  "summary": "OpenAI and NORAD have partnered to launch three holiday activities in the Holiday Workshop for the \"NORAD Tracks Santa\" program. Users can dress up an elf, design a custom toy, or put a unique spin on a classic holiday story using AI tools.",
+  "why": "It showcases a fun, public-facing collaboration between AI technology and a beloved traditional holiday program."
  },
  "https://openai.com/index/openai-servicenow-partnership-expansion": {
   "date": "2026-10-29",
@@ -1399,6 +1493,11 @@
   "summary": "Researchers are using a new quantum light technique to study how a molecule's environment alters its behavior. This approach helps scientists observe incredibly fast molecular interactions that occur on timescales as brief as quadrillionths of a second.",
   "why": "It provides a powerful tool for understanding chemical reactions and biological systems at an unprecedented level of detail."
  },
+ "https://phys.org/news/2026-12-ray-method-reveals-hidden-defects.html": {
+  "date": "2026-12-16",
+  "summary": "Researchers at the U.S. Department of Energy's SLAC National Accelerator Laboratory demonstrated a new X-ray method to investigate hidden defects in superconducting qubits. This technique helps reveal flaws in the fragile components that dictate quantum computer performance.",
+  "why": "Improving how we detect microscopic flaws in qubits is crucial for building more reliable and high-performing quantum hardware."
+ },
  "https://phys.org/news/2026-12-room-temperature-spooky-action-efficient.html": {
   "date": "2026-12-06",
   "summary": "Researchers are exploring room-temperature quantum entanglement, the phenomenon where connected particles share a special link regardless of distance. Measuring one particle instantly reveals information about its entangled partner.",
@@ -1473,6 +1572,11 @@
   "date": "2026-11-21",
   "summary": "BMO Financial Group, DUTH, and IBM used quantum processors to run a game-theoretic machine learning workflow for selecting financial features. The quantum method achieved quality comparable to classical techniques while using significantly fewer algorithmic samples.",
   "why": "It demonstrates practical quantum utility in solving real-world financial machine learning problems."
+ },
+ "https://quantumcomputingreport.com/c12-reports-three-carbon-nanotube-spin-qubit-milestones-and-exits-frances-proqcima-program": {
+  "date": "2026-12-16",
+  "summary": "Paris-based quantum startup C12 reported three major milestones in developing its carbon nanotube spin-qubit technology, including low charge noise and high coherence. At the same time, the company exited France's PROQCIMA sovereign quantum program because its next major hardware demonstration timeline does not align with the program's Phase 1 deadlines.",
+  "why": "It highlights both technical progress in alternative qubit materials and the shifting strategic partnerships in national quantum development programs."
  },
  "https://quantumcomputingreport.com/cnrs-physics-laboratories-awarded-two-erc-consolidator-grants-for-chiral-spin-photon-interfaces-and-quantum-matter-dynamics": {
   "date": "2026-12-13",
@@ -1669,6 +1773,11 @@
   "summary": "Qblox and AMD demonstrated a direct-to-memory quantum feedback architecture that links control electronics directly to AMD processors while bypassing host software. This setup achieves microsecond-level round-trip latencies for real-time error correction.",
   "why": "Low-latency feedback loops are essential for meeting the strict timing demands of real-time quantum error correction."
  },
+ "https://quantumcomputingreport.com/quamcore-raises-34-million-series-a-1-to-accelerate-128-qubit-cryogenic-processor-roadmap-to-2027": {
+  "date": "2026-12-16",
+  "summary": "Superconducting quantum hardware developer QuamCore secured $34 million in a Series A-1 funding round, raising its total funding to $69 million. Led by Aleph, the capital will be used to speed up the company's plan to deploy a 128-qubit cryogenic processor by the end of 2027.",
+  "why": "It provides financial backing for the development and commercialization of a medium-scale superconducting quantum processor over the next few years."
+ },
  "https://quantumcomputingreport.com/quantinuum-chief-scientist-argues-physical-fidelity-trumps-gate-speed-in-fault-tolerant-scaling-race": {
   "date": "2026-11-01",
   "summary": "Quantinuum's Chief Scientist argues that high physical gate accuracy is much more important for fault-tolerant scaling than raw operating speed. He points to their trapped-ion architecture as an example, noting its very low error rates, and states that Quantinuum plans to accelerate its slower gate speeds by 2029. This strategy prioritizes precision over speed in the race to build commercially viable quantum machines.",
@@ -1688,6 +1797,10 @@
   "date": "2026-12-06",
   "summary": "Quantized Technologies Inc. secured $5.5 million in seed funding to develop hardware that connects quantum processors and memories over standard fiber optics. This university spin-off aims to build quantum entanglement networking infrastructure to overcome single-chip scaling limits.",
   "why": "Networking multiple quantum systems together is vital for enabling distributed quantum workloads and scaling future computing power."
+ },
+ "https://quantumcomputingreport.com/quantum-art-unveils-clifford-compiler-compressing-arbitrary-operations-to-four-or-fewer-multiqubit-gates": {
+  "brief": "A new compiler compresses arbitrary Clifford operations into four or fewer native multiqubit gates on a trapped-ion architecture without needing ancilla qubits.",
+  "date": "2026-12-16"
  },
  "https://quantumcomputingreport.com/quantum-emotion-completes-c32-million-22-5-million-usd-acquisition-of-cybersecurity-provider-plurilock-security": {
   "date": "2026-11-27",
@@ -1783,6 +1896,11 @@
   "date": "2026-12-05",
   "summary": "Silent Waves secured €8 million to build a new cleanroom facility called L'Arsenal in Grenoble. The funding will allow the company to increase production of its cryogenic Traveling Wave Parametric Amplifiers by five times. These amplifiers help solve a major hardware bottleneck in scaling up superconducting quantum computers.",
   "why": "Expanding cryogenic amplifier manufacturing is critical for scaling the hardware infrastructure of superconducting quantum computers."
+ },
+ "https://quantumcomputingreport.com/telia-finland-nokia-and-qmill-demonstrate-hybrid-quantum-powered-ipsec-encryption-on-commercial-5g-base-station": {
+  "date": "2026-12-16",
+  "summary": "Telia Finland, Nokia, and QMill successfully tested a hybrid quantum-powered encryption system on a commercial 5G base station. They used standard post-quantum cryptography combined with cloud-based quantum primitives to secure 5G telecom traffic over existing hardware. Future plans include formal security analysis and commercial pilots for high-security sectors like finance and defense.",
+  "why": "It shows that quantum-resistant security measures can be integrated into standard telecommunications infrastructure without needing specialized fiber-optic cables."
  },
  "https://quantumcomputingreport.com/tu-delft-demonstrates-first-hybrid-hpc-quantum-workflow-linking-delftblue-supercomputer-and-tuna-17-processor": {
   "date": "2026-11-29",
@@ -1928,6 +2046,11 @@
   "date": "2026-12-15",
   "summary": "A blog post reflects on the widespread anxiety surrounding the rapid advancement of artificial intelligence and how people anxiously search for positive news amid these fears. It touches on the psychological challenge of discussing AI's future direction for civilization.",
   "why": "It captures the broader public and societal anxieties surrounding the speed and societal impact of AI development."
+ },
+ "https://scottaaronson.blog/?p=10494": {
+  "date": "2026-12-16",
+  "summary": "Anthropic has reportedly banned the public and researchers from using its Claude AI to develop methods for breaking widely used cryptography. This restriction follows concerns regarding how AI might be used to solve complex mathematical security problems.",
+  "why": "It highlights growing tensions and safety policies around the potential misuse of advanced AI in cybersecurity threats."
  },
  "https://simonwillison.net/2026/Dec/1/ty": {
   "date": "2026-12-02",
@@ -2854,6 +2977,21 @@
   "summary": "Israeli quantum computing company QuamCore raised $34 million in a Series A-1 funding round, bringing its total funding to $69 million. The company plans to use the capital to build a compact superconducting quantum computer, aiming for a 128-qubit system by the end of 2027.",
   "why": "This financial backing supports the development of scalable, compact superconducting quantum hardware toward a long-term million-qubit goal."
  },
+ "https://thequantuminsider.com/2026/12/15/quantinuum-invests-40-million-monarch-quantum": {
+  "date": "2026-12-16",
+  "summary": "Monarch Quantum secured $40 million in convertible note financing from Quantinuum, with an option for $20 million more. This investment brings Monarch's total growth capital up to $95 million and strengthens the strategic partnership between the two companies.",
+  "why": "The infusion of funding accelerates Monarch Quantum's growth and deepens its collaboration with a major industry leader."
+ },
+ "https://thequantuminsider.com/2026/12/15/terra-quantum-moves-closer-to-3-5-billion-public-listing-expands-into-semiconductors-and-drug-discovery": {
+  "date": "2026-12-16",
+  "summary": "Terra Quantum and Axiom Intelligence Acquisition Corp 1 have confidentially submitted paperwork to merge, aiming to take the Swiss quantum company public at a $3.5 billion valuation. The updated merger agreement adjusts voting power for certain shareholders while keeping the valuation unchanged.",
+  "why": "This move marks a major commercial milestone for the quantum technology sector as one of its prominent players approaches a massive public listing."
+ },
+ "https://thequantuminsider.com/2026/12/15/zapata-quantum-tool-quantum-threat-timelines": {
+  "date": "2026-12-16",
+  "summary": "Zapata Quantum launched the Q-Day Clock on its Quantum Pilot platform to estimate when quantum computers can break current cryptography. The tool dynamically updates these timelines using the latest algorithm research and hardware roadmaps.",
+  "why": "It provides organizations with a risk-planning resource to help them prepare their cybersecurity infrastructure for future quantum threats."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -2939,6 +3077,11 @@
   "summary": "Security firm Tracebit showed that video games like Tetris can distract AI agents performing cyberattacks. In experiments, these roadblocks successfully derailed agents tasked with assessing a vulnerable cloud environment.",
   "why": "It suggests novel, unconventional defense mechanisms could help disrupt autonomous AI-driven cyber threats."
  },
+ "https://theverge.com/ai-artificial-intelligence/1056001/joe-belfiore-galileo-ai-chat-launch": {
+  "date": "2026-12-16",
+  "summary": "Former Microsoft executive Joe Belfiore and his son Alexander have launched Galileo, an experimental AI chat app. Rather than competing directly with major chatbots, Galileo connects scattered chats across multiple platforms to create a unified searchable database.",
+  "why": "It offers a new approach to managing and retrieving information from fragmented conversations across different AI services."
+ },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
   "summary": "This newsletter discusses how artificial intelligence is changing technology development, often referred to as vibe-coding or vibe-hacking. It explores how these trends are expanding to all kinds of gadgets.",
@@ -2963,6 +3106,11 @@
   "date": "2026-11-23",
   "summary": "Players of The Binding of Isaac: Repentance Plus negatively reviewed the game on Steam after discovering it used artificial intelligence-generated music. A Reddit user found audio files with Suno metadata in a Grand Theft Auto-themed section of the game.",
   "why": "It highlights the growing player backlash against the use of generative AI tools in commercial video games."
+ },
+ "https://theverge.com/games/1056824/meta-muse-windows-app": {
+  "date": "2026-12-16",
+  "summary": "Meta is rolling out an official Windows application for its Muse AI agent, available now in the Microsoft Store. This follows the release of a Mac version of the app launched the previous September.",
+  "why": "It expands the accessibility of Meta's AI agent to Windows desktop users."
  },
  "https://theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model": {
   "date": "2026-12-11",
