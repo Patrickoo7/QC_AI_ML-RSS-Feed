@@ -1063,6 +1063,52 @@
   "brief": "Invariant theory for CSS codes is used to derive linear programming bounds, find new magic state distillation methods, and study classical self-dual codes.",
   "date": "2026-12-16"
  },
+ "https://arxiv.org/abs/2612.23181": {
+  "brief": "This paper presents a deterministic, postselection-free method to prepare Gottesman--Kitaev--Preskill (GKP) qudit states from vacuum by exploiting indefinite causal order and adaptive feedback.",
+  "date": "2026-12-17"
+ },
+ "https://arxiv.org/abs/2612.23467": {
+  "date": "2026-12-17",
+  "summary": "Researchers developed a benchmark called FALSELEAD to test how well AI models can audit past experimental records for false or misleading claims. The best single system correctly identified less than 40% of the errors, though combining multiple models significantly improved overall detection rates.",
+  "why": "This helps ensure that self-improving AI systems do not base future experiments on flawed or unsupported conclusions."
+ },
+ "https://arxiv.org/abs/2612.23715": {
+  "date": "2026-12-17",
+  "summary": "Scientists studied a new way to protect quantum information from errors using a single trapped ion. Their experiments showed that this approach naturally suppresses certain types of errors while allowing for repeated self-correction of others.",
+  "why": "Reducing and managing errors efficiently is one of the biggest hurdles in building practical, large-scale quantum computers."
+ },
+ "https://arxiv.org/abs/2612.24567": {
+  "date": "2026-12-17",
+  "summary": "This review paper explores recent progress in photonic quantum computing, focusing on boson sampling—a specialized task using light particles that can outperform classical computers. It discusses how new adaptive and nonlinear technologies are pushing these systems closer to practical applications and universal quantum computing.",
+  "why": "It provides a comprehensive look at how light-based quantum systems are evolving from experimental physics into broader computing paradigms."
+ },
+ "https://arxiv.org/abs/2612.24639": {
+  "brief": "Researchers developed a hierarchical method to fit comprehensive hardware noise models from quantum error-correction syndrome data, outperforming standard Pauli baselines across four different qubit platforms.",
+  "date": "2026-12-17"
+ },
+ "https://arxiv.org/abs/2612.24687": {
+  "date": "2026-12-17",
+  "summary": "Researchers proposed Multi-Orchestration Reinforcement Learning (MORL), a training approach that exposes AI agents to multiple diverse reasoning and tool-use structures instead of just one fixed method. Using a dynamic selection strategy called D-MORL, the system allocates training effort to the most useful structures over time, outperforming standard single-structure baselines on search question-answering benchmarks.",
+  "why": "This technique helps AI agents learn more flexible reasoning strategies and generalize better across different types of tasks."
+ },
+ "https://arxiv.org/abs/2612.24978": {
+  "brief": "The authors propose a general design framework for dissipative cat qubits that replaces traditional lossy buffer modes with structured environments to drastically suppress unwanted error channels.",
+  "date": "2026-12-17"
+ },
+ "https://arxiv.org/abs/2612.25005": {
+  "brief": "This work introduces hardware-efficient circuit designs that significantly reduce the CNOT gate depth required to generate all two-body parities across various quantum architectures.",
+  "date": "2026-12-17"
+ },
+ "https://arxiv.org/abs/2612.25012": {
+  "date": "2026-12-17",
+  "summary": "Researchers built QNDB, a prototype open-source database engine designed to test how quantum algorithms integrate with data storage and querying. Running on a classical simulator, the system successfully combined data encoding, error-corrected storage, and Grover-accelerated search, matching theoretical speedups.",
+  "why": "This is a key step toward understanding how future quantum computers might efficiently process large databases."
+ },
+ "https://arxiv.org/abs/2612.25069": {
+  "date": "2026-12-17",
+  "summary": "Researchers introduced AnchorOpt, a framework that optimizes runtime decisions like tool use and error recovery for AI agents. By breaking down complex runtime control into local decisions and sequential updates, the method improves agent performance across multiple environments.",
+  "why": "It provides a systematic way to make AI agents more reliable and effective when managing complex tasks and tools."
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -1428,6 +1474,11 @@
   "summary": "Researchers discovered that small parts of chaotic quantum systems can change frequently enough to act as extremely precise stopwatches. This technique harnesses quantum chaos, where information spreads rapidly across interacting particles and becomes hard to recover.",
   "why": "It could lead to the development of the most precise timekeeping devices ever created."
  },
+ "https://phys.org/news/2026-12-crystal-based-nuclear-clock-sustained.html": {
+  "date": "2026-12-17",
+  "summary": "Physicists have been developing more precise clocks for advanced timekeeping and fundamental physics research. A new crystal-based nuclear clock has achieved a sustained 30-hour operation, improving upon conventional atomic clocks that rely on electron transitions.",
+  "why": "This level of stability in nuclear clocks could significantly enhance precision measurement capabilities for science and technology."
+ },
  "https://phys.org/news/2026-12-giant-atom-reshapes-interact.html": {
   "date": "2026-12-04",
   "summary": "Researchers at EPFL created the first \"giant atom\" in a controlled light environment. This breakthrough creates new possibilities for quantum communication, quantum simulation, and studying light-matter interactions.",
@@ -1502,6 +1553,11 @@
   "date": "2026-12-06",
   "summary": "Researchers are exploring room-temperature quantum entanglement, the phenomenon where connected particles share a special link regardless of distance. Measuring one particle instantly reveals information about its entangled partner.",
   "why": "Harnessing this effect at room temperature could lead to the development of much more efficient quantum sensors."
+ },
+ "https://phys.org/news/2026-12-scientists-history-corkscrew.html": {
+  "date": "2026-12-17",
+  "summary": "Chemist Michael Zuerch participated as an external reviewer for a physics graduate student's qualifying exam, expecting a routine presentation of fundamental physics. Instead, the exam explored the twisted history of corkscrew light.",
+  "why": "It highlights academic research milestones and the unexpected discoveries that often emerge during graduate physics examinations."
  },
  "https://phys.org/news/2026-12-scrambled-lost-black-hole-route.html": {
   "date": "2026-12-10",
@@ -1717,6 +1773,11 @@
   "date": "2026-12-03",
   "summary": "Researchers at MIT and Quantum Machines used an FPGA-based quantum controller to cool a single cesium atom using real-time reinforcement learning in just 7.3 microseconds. The method used a neural network trained via sim-to-real transfer learning to reduce the atom's longitudinal energy.",
   "why": "It provides a fast, robust control solution that overcomes traditional model-based limitations for quantum computing and sensing."
+ },
+ "https://quantumcomputingreport.com/monarch-quantum-secures-40-million-convertible-note-investment-from-quantinuum-to-scale-u-s-quantum-photonics-manufacturing": {
+  "date": "2026-12-17",
+  "summary": "Monarch Quantum secured a $40 million investment from Quantinuum to expand its manufacturing of laser and photonic hardware in the United States. This funding will help supply critical subsystems for Quantinuum's upcoming fault-tolerant quantum computers.",
+  "why": "It highlights the growing commercial investment in specialized hardware supply chains needed to scale quantum processors."
  },
  "https://quantumcomputingreport.com/nec-demonstrates-japans-first-outdoor-daytime-free-space-quantum-key-distribution-over-340-meters-using-cv-qkd": {
   "date": "2026-12-04",
@@ -2052,6 +2113,11 @@
   "summary": "Anthropic has reportedly banned the public and researchers from using its Claude AI to develop methods for breaking widely used cryptography. This restriction follows concerns regarding how AI might be used to solve complex mathematical security problems.",
   "why": "It highlights growing tensions and safety policies around the potential misuse of advanced AI in cybersecurity threats."
  },
+ "https://scottaaronson.blog/?p=10496": {
+  "date": "2026-12-17",
+  "summary": "A blog post discusses an advance on the elliptic curve discrete logarithm problem made by Kaiyi Zhang and GPT. It also mentions an upcoming Berkeley Simons Laufer Winter School focused on mechanistic interpretation in neural networks.",
+  "why": "It highlights new mathematical advances achieved with AI assistance and points to educational opportunities in AI safety research."
+ },
  "https://simonwillison.net/2026/Dec/1/ty": {
   "date": "2026-12-02",
   "summary": "Astral has released version 1.0 of ty, its fast type checker for Python, which is now recommended for production use. OpenAI adopted ty as its default type checker, achieving a median 24x speedup and a 73% reduction in peak memory usage during internal migration.",
@@ -2091,6 +2157,16 @@
   "date": "2026-12-15",
   "summary": "The author added a new video recording command to their shot-scraper tool, which takes screenshots and interacts with web pages from the terminal. This command uses a simple YAML format designed to be easily written by coding agents to record their work.",
   "why": "It makes it easier for automated agents to document and share video demonstrations of web interactions."
+ },
+ "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites": {
+  "date": "2026-12-17",
+  "summary": "The new release of the datasette-agent-sandbox-sprites 0.1a0 plugin lets AI agent sessions execute code inside a secure sandbox powered by Fly's Sprites 2.0. A video demo accompanies the release to showcase how it works in practice.",
+  "why": "It expands the capabilities of Datasette Agent by allowing secure, isolated code execution for complex data tasks."
+ },
+ "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent": {
+  "date": "2026-12-17",
+  "summary": "A developer demonstrated using Fly.io's newly released Sprites 2.0 sandboxing product as a secure environment for Datasette Agent. This setup enables safe code execution to handle tasks like importing arbitrary data and running complex data cleanup operations.",
+  "why": "It provides a practical solution for safely running untrusted or arbitrary code within AI and data-handling agents."
  },
  "https://simonwillison.net/2026/Dec/4/november": {
   "date": "2026-12-05",
@@ -2521,6 +2597,16 @@
   "date": "2026-12-15",
   "summary": "Perplexity has raised funds at a $35 billion valuation with participation from Nvidia. This financial milestone reflects the success of the company's shift toward enterprise artificial intelligence tools.",
   "why": "It highlights the continued strong investor appetite and financial growth of major players in the enterprise AI market."
+ },
+ "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months": {
+  "date": "2026-12-17",
+  "summary": "Cognition, the creator of the AI coding agent Devin, has acquired security startup Zellic. This is the company's second cybersecurity acquisition in as many months as it expands its security capabilities.",
+  "why": "It shows AI coding companies are actively incorporating cybersecurity tools and expertise into their platforms."
+ },
+ "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model": {
+  "date": "2026-12-17",
+  "summary": "Google has launched Titanium, its first dedicated frontier cybersecurity model. According to the company, the model possesses significant capabilities and helped researchers discover zero-day vulnerabilities in critical systems.",
+  "why": "It highlights the growing role of advanced AI models in identifying and defending against previously unknown software vulnerabilities."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -2992,6 +3078,21 @@
   "summary": "Zapata Quantum launched the Q-Day Clock on its Quantum Pilot platform to estimate when quantum computers can break current cryptography. The tool dynamically updates these timelines using the latest algorithm research and hardware roadmaps.",
   "why": "It provides organizations with a risk-planning resource to help them prepare their cybersecurity infrastructure for future quantum threats."
  },
+ "https://thequantuminsider.com/2026/12/16/qphox-announces-e25-million-series-a-to-connect-and-scale-quantum-computers": {
+  "date": "2026-12-17",
+  "summary": "QphoX raised €25 million in a Series A funding round to develop optical interconnects for distributed quantum computing. Their technology converts microwave photons into optical photons so quantum processors can communicate over fiber optics.",
+  "why": "This hardware advancement is crucial for scaling up quantum computers by connecting multiple processors together."
+ },
+ "https://thequantuminsider.com/2026/12/16/quantumct-buys-dwave-gate-model-quantum-computer-15-million": {
+  "date": "2026-12-17",
+  "summary": "QuantumCT has purchased D-Wave's first-ever gate-model quantum computer for $15 million, making them the inaugural customer for this specific hardware line. The newly operational 17-qubit system will be installed and maintained in New Haven, Connecticut, for error-correction benchmarking.",
+  "why": "It marks a commercial milestone for D-Wave as they expand beyond their traditional annealing systems into gate-model quantum computing."
+ },
+ "https://thequantuminsider.com/2026/12/16/xanadu-releases-pennylane-2-fault-tolerant-quantum-computing": {
+  "date": "2026-12-17",
+  "summary": "Xanadu released PennyLane 2.0 in open beta with new tools for developing fault-tolerant quantum programs and quantum resource estimation. The updated software can compile much larger quantum programs in about three minutes on a standard laptop instead of several hours.",
+  "why": "This significantly speeds up the development and testing of complex quantum algorithms on everyday hardware."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -3081,6 +3182,11 @@
   "date": "2026-12-16",
   "summary": "Former Microsoft executive Joe Belfiore and his son Alexander have launched Galileo, an experimental AI chat app. Rather than competing directly with major chatbots, Galileo connects scattered chats across multiple platforms to create a unified searchable database.",
   "why": "It offers a new approach to managing and retrieving information from fragmented conversations across different AI services."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity": {
+  "date": "2026-12-17",
+  "summary": "Four states filed a lawsuit against major AI companies like OpenAI, Anthropic, Google, Meta, and SpaceX to halt the development of advanced AI models. The legal action argues that these increasingly powerful systems present a danger to public safety.",
+  "why": "It represents a significant legal and regulatory challenge to the pace and direction of advanced AI development."
  },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
@@ -3201,5 +3307,10 @@
   "date": "2026-12-11",
   "summary": "Apple released Software Version 27.3 for its HomeView smart display, introducing support for third-party AI chatbots. Users can now natively converse with AI assistants like ChatGPT, Gemini, and Claude directly through the device.",
   "why": "It expands the conversational capabilities of Apple's smart display by integrating popular external AI assistants."
+ },
+ "https://theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai": {
+  "date": "2026-12-17",
+  "summary": "Adobe is introducing a new setting in Creative Cloud, starting with Photoshop and Lightroom, that allows users to turn off all generative AI features. This change is a direct response to creatives requesting more control and transparency over AI tools in their software.",
+  "why": "It gives creative professionals the ability to completely opt out of integrated artificial intelligence features in their daily software workflows."
  }
 }
