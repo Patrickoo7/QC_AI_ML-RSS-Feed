@@ -1109,6 +1109,81 @@
   "summary": "Researchers introduced AnchorOpt, a framework that optimizes runtime decisions like tool use and error recovery for AI agents. By breaking down complex runtime control into local decisions and sequential updates, the method improves agent performance across multiple environments.",
   "why": "It provides a systematic way to make AI agents more reliable and effective when managing complex tasks and tools."
  },
+ "https://arxiv.org/abs/2612.25317": {
+  "brief": "This paper presents an open ahead-of-time shuttling compiler for trapped-ion quantum architectures that natively supports dynamic quantum programs with branches and loops without causing exponential overhead or scalability barriers.",
+  "date": "2026-12-18"
+ },
+ "https://arxiv.org/abs/2612.25399": {
+  "date": "2026-12-18",
+  "summary": "Researchers evaluated an AI-driven system for discovering predictive market signals, known as alpha factors, by testing various configurations. They found that grounding the agents' hypotheses in existing scientific literature drove the performance, whereas adding an evolutionary loop or adversarial review provided little to no added value.",
+  "why": "It shows that anchoring AI research agents in established literature is far more cost-effective and crucial for success than complex search algorithms alone."
+ },
+ "https://arxiv.org/abs/2612.25601": {
+  "date": "2026-12-18",
+  "summary": "The paper presents AgentOrdeal, a reproducible benchmark designed to standardize the security evaluation of autonomous AI agents through fixed scenarios, deterministic detectors, and severity-weighted scoring. Testing multiple agent targets and reference servers revealed significant variations in security scores and highlighted flaws in previous evaluation methods.",
+  "why": "It establishes a rigorous, standardized way to compare the security performance of AI agents, addressing a major gap in current reproducible testing."
+ },
+ "https://arxiv.org/abs/2612.25628": {
+  "date": "2026-12-18",
+  "summary": "The authors introduce the First Exam for Agentic Laboratories (FEAL), a test to evaluate how safely and reliably autonomous AI agents can conduct scientific experiments. Testing 12 different models across 90 experiment families showed that even the top-performing model passed every instance in only a fraction of the tasks.",
+  "why": "This benchmark helps researchers measure whether AI agents can safely handle real-world laboratory autonomy without missing failed measurements or safety hazards."
+ },
+ "https://arxiv.org/abs/2612.25871": {
+  "brief": "This book chapter introduces fundamental concepts of quantum error correction, explaining how parity checks, encoding, and syndrome extraction protect fragile physical qubits within reliable quantum memories.",
+  "date": "2026-12-18"
+ },
+ "https://arxiv.org/abs/2612.26041": {
+  "brief": "This work combines constraint-preserving simulated bifurcation with stabilizer-orbit expansion to improve maximum-likelihood surface-code decoding by efficiently accounting for degenerate physical errors.",
+  "date": "2026-12-18"
+ },
+ "https://arxiv.org/abs/2612.26230": {
+  "brief": "This work develops a fault-tolerant, measurement-free framework to correct erasure errors using a specific four-qubit code and conversion units that transform erasures into Pauli errors.",
+  "date": "2026-12-18"
+ },
+ "https://arxiv.org/abs/2612.26491": {
+  "date": "2026-12-18",
+  "summary": "The authors introduce Cassie-Juris-400M, a specialized, highly efficient neural network designed to identify speakers and legal roles within Indian court judgments. It outperformed frontier large language models while running at significantly higher speeds and a fraction of the computing cost.",
+  "why": "It demonstrates that tailored hierarchical encoders can handle complex legal document analysis more accurately and economically than generalized LLMs."
+ },
+ "https://arxiv.org/abs/2612.26673": {
+  "brief": "This paper constructs efficient physical circuits for spatial Hadamard pipes and Y-basis blocks in surface codes, making full Clifford spacetime symmetry practical for lattice-surgery compilers.",
+  "date": "2026-12-18"
+ },
+ "https://arxiv.org/abs/2612.26713": {
+  "brief": "This paper introduces a geometric approach to spatially coupled quantum low-density parity-check codes, establishing conditions under which finite Pauli parity-check matrices admit multidimensional spatially coupled representations.",
+  "date": "2026-12-18"
+ },
+ "https://arxiv.org/abs/2612.26794": {
+  "date": "2026-12-18",
+  "summary": "Researchers developed a new decoding method called Bootstrap to help process specific quantum logic gates in real time on fault-tolerant quantum computers. The algorithm efficiently determines necessary logical corrections or flags errors by analyzing how past error measurements match up with potential faults. This approach helps pave the way for practical near-term implementations of these gates using trapped ion and neutral atom hardware.",
+  "why": "It provides an efficient way to handle real-time error correction for essential quantum gates, bringing fault-tolerant quantum computing closer to hardware realization."
+ },
+ "https://arxiv.org/abs/2612.26797": {
+  "brief": "This study demonstrates how structural features and decision tree models can efficiently predict and rank the logical error rates of bivariate bicycle codes without requiring extensive decoding simulations.",
+  "date": "2026-12-18"
+ },
+ "https://arxiv.org/abs/2612.26838": {
+  "brief": "This paper presents a unified software library called qliff that simulates Clifford circuits and performs quantum error correction tasks under realistic non-Pauli device noise significantly faster than existing tools.",
+  "date": "2026-12-18"
+ },
+ "https://arxiv.org/abs/2612.26879": {
+  "brief": "This paper constructs a family of quantum low-density parity-check codes that achieve efficient coherent encoding with optimal logarithmic depth and no additional ancilla qubits.",
+  "date": "2026-12-18"
+ },
+ "https://arxiv.org/abs/2612.26983": {
+  "brief": "This work develops recursive stabilizer decompositions that improve upper bounds on the exact stabilizer rank of qubit and qutrit magic states, enabling faster classical simulation of quantum circuits.",
+  "date": "2026-12-18"
+ },
+ "https://arxiv.org/abs/2612.27134": {
+  "date": "2026-12-18",
+  "summary": "Researchers tested distance-3 and distance-5 color codes on the Quantinuum Helios device to evaluate error rates for quantum memory and special non-Clifford operations called T gates. They successfully executed up to 1,000 T gates in sequence, demonstrating stable quantum computer operation for up to six minutes and over 200,000 physical operations. The results show consistent error suppression and support the capability to perform arbitrary logical rotations with high precision.",
+  "why": "It demonstrates long-term stable operation and effective error suppression in a physical quantum processor, marking an important step toward large-scale universal quantum computation."
+ },
+ "https://arxiv.org/abs/2612.27216": {
+  "date": "2026-12-18",
+  "summary": "Researchers introduced a framework called Quantum Universal Adaptive Circuits (QUACs) that lets programmers trade off the number of extra qubits (space) against circuit execution depth. Tested on a 98-qubit trapped-ion processor, QUACs successfully halved circuit runtimes and errors for specific algorithms while using only a few extra qubits. The team also used the method to execute deep 500-qubit circuits with high fidelity.",
+  "why": "It offers a practical way to optimize quantum circuit performance on current hardware by balancing hardware resources against computation time."
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -1188,6 +1263,11 @@
   "date": "2026-12-01",
   "summary": "Netomi announced its Agentic Digital Experience Studio, which uses advanced OpenAI technology to dynamically shape a brand's digital environment for individual customers. This tool aims to bring autonomous, goal-directed AI agents to enterprise customer service.",
   "why": "It represents a push toward more personalized and autonomous customer interactions driven by frontier AI models in business settings."
+ },
+ "https://openai.com/business/customer-stories/perfectted": {
+  "date": "2026-12-18",
+  "summary": "The matcha brand PerfectTed integrates ChatGPT, Codex, and the OpenAI API into its operations. The company uses these tools to unlock creativity and automate workflows as it scales globally.",
+  "why": "It highlights how everyday businesses can leverage generative AI to enhance team productivity and scale their operations."
  },
  "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex": {
   "date": "2026-12-09",
@@ -1469,6 +1549,11 @@
   "summary": "Physicists developed a new theoretical model that uses microwave radiation to maintain the entanglement (a close quantum connection) of diamond qubits over longer distances. The approach keeps the qubits driven out of equilibrium while their surrounding material stays in equilibrium, enabling steady-state entanglement.",
   "why": "This could help overcome key physical limitations in building larger and more stable quantum systems."
  },
+ "https://phys.org/news/2026-12-century-quantum-probing-protons-dark.html": {
+  "date": "2026-12-18",
+  "summary": "Physicists are utilizing a quantum property known as spin to investigate the structure of atomic particles and search for dark matter. A special issue of Science Advances features work from Indiana University physicists exploring these applications.",
+  "why": "Understanding quantum spin helps address some of the most profound unanswered questions in modern physics."
+ },
  "https://phys.org/news/2026-12-chaotic-quantum-precise-stopwatches.html": {
   "date": "2026-12-12",
   "summary": "Researchers discovered that small parts of chaotic quantum systems can change frequently enough to act as extremely precise stopwatches. This technique harnesses quantum chaos, where information spreads rapidly across interacting particles and becomes hard to recover.",
@@ -1478,6 +1563,11 @@
   "date": "2026-12-17",
   "summary": "Physicists have been developing more precise clocks for advanced timekeeping and fundamental physics research. A new crystal-based nuclear clock has achieved a sustained 30-hour operation, improving upon conventional atomic clocks that rely on electron transitions.",
   "why": "This level of stability in nuclear clocks could significantly enhance precision measurement capabilities for science and technology."
+ },
+ "https://phys.org/news/2026-12-extreme-cold-advance-paves-interconnected.html": {
+  "date": "2026-12-18",
+  "summary": "Researchers at Chalmers University of Technology in Sweden have achieved a technical advance in extreme cold conditions. This development helps pave the way for connecting multiple quantum computers into integrated networks.",
+  "why": "Networking separate quantum systems together is considered a crucial step for scaling up quantum computers to tackle large-scale industrial and scientific problems."
  },
  "https://phys.org/news/2026-12-giant-atom-reshapes-interact.html": {
   "date": "2026-12-04",
@@ -1523,6 +1613,11 @@
   "date": "2026-12-11",
   "summary": "Quantum computers rely on qubits, which can exist in superpositions of 0 and 1 to process vast combinations of data simultaneously. A new protocol aims to \"purify\" these qubits to protect their fragile states during computation.",
   "why": "Protecting fragile qubit states is essential for building future quantum computers capable of outperforming classical systems."
+ },
+ "https://phys.org/news/2026-12-qa-years-loop-quantum-gravity.html": {
+  "date": "2026-12-18",
+  "summary": "Researchers are reflecting on the 40-year history of loop quantum gravity, a field that attempts to bridge Einstein's theory of general relativity and quantum mechanics. These two foundational theories describe the universe differently and cannot currently be used together without conflict.",
+  "why": "Bridging this gap is crucial for developing a complete theory of quantum gravity that explains how the cosmos works on both the largest and smallest scales."
  },
  "https://phys.org/news/2026-12-quantum-entanglement-free-electrons-photons.html": {
   "date": "2026-12-10",
@@ -1794,6 +1889,11 @@
   "summary": "NVIDIA showcased its Groq 3 LPX accelerator achieving up to 5x higher accuracy and 14x faster runtime in quantum error correction decoding. The company also expanded partnerships with several quantum firms to integrate their technologies with NVIDIA platforms.",
   "why": "This progress supports the development of fault-tolerant quantum computers and aligns with government targets for quantum scaling."
  },
+ "https://quantumcomputingreport.com/orca-computing-closes-32-40-9m-usd-million-series-b-appoints-graham-cairns-as-cto-and-advances-proqure-nonlinear-photonic-system": {
+  "date": "2026-12-18",
+  "summary": "ORCA Computing raised £32 million in a Series B funding round, bringing its total capital to £56.3 million. The company will use the funds to manufacture and deploy photonic quantum accelerators (hardware that speeds up processing using light) into enterprise data centers.",
+  "why": "This substantial funding injection accelerates the commercial deployment of optical quantum computing systems in real-world business environments."
+ },
  "https://quantumcomputingreport.com/parityqc-and-university-of-innsbruck-chart-nisq-to-fault-tolerance-roadmap-for-exchange-only-spin-qubits": {
   "date": "2026-12-05",
   "summary": "ParityQC and the University of Innsbruck outlined a roadmap for exchange-only semiconductor spin qubits, showing they can efficiently run quantum algorithms with fewer steps. Their analysis validates the Parity Twine architecture and sets hardware targets for future fault-tolerant systems.",
@@ -1814,6 +1914,11 @@
   "summary": "German quantum computing company planqc opened a new UK subsidiary in Cambridge with a multi-million euro investment. The facility focuses on developing next-generation optical-lattice architectures to scale neutral-atom processors.",
   "why": "This expansion strengthens international collaboration and advances hardware development for neutral-atom quantum computers."
  },
+ "https://quantumcomputingreport.com/planqc-uk-leads-nearly-14-million-17-9m-usd-proqure-consortium-to-construct-1000-qubit-ytterbium-171-neutral-atom-testbed": {
+  "date": "2026-12-18",
+  "summary": "planqc UK leads a consortium including Phasecraft and the University of Cambridge in winning a nearly £14 million contract. The group will build a full-stack neutral-atom quantum computing testbed in Cambridge featuring at least 1,000 physical qubits using ytterbium-171 atoms.",
+  "why": "This project represents a major step toward scaling up neutral-atom quantum computers to handle complex computational tasks."
+ },
  "https://quantumcomputingreport.com/podcast-with-callum-stewart-principal-at-bullhound-capital": {
   "date": "2026-12-15",
   "summary": "A podcast featuring Callum Stewart explored the quantum investment landscape, the transition from research to startup leadership, and Bullhound's portfolio. The discussion emphasized why quantum companies should build customer-facing platforms immediately instead of waiting for error-corrected quantum computers.",
@@ -1833,6 +1938,11 @@
   "date": "2026-12-14",
   "summary": "Qblox and AMD demonstrated a direct-to-memory quantum feedback architecture that links control electronics directly to AMD processors while bypassing host software. This setup achieves microsecond-level round-trip latencies for real-time error correction.",
   "why": "Low-latency feedback loops are essential for meeting the strict timing demands of real-time quantum error correction."
+ },
+ "https://quantumcomputingreport.com/qphox-raises-e25-million-25m-usd-series-a-for-optical-quantum-interconnects": {
+  "date": "2026-12-18",
+  "summary": "Delft-based startup QphoX has raised a €25 million ($29 million USD) Series A funding round to develop optical quantum interconnects. The company builds quantum transducers that translate microwave signals into optical photons, enabling different quantum processors to communicate over standard optical fibers.",
+  "why": "This technology is crucial for scaling quantum computing power by linking multiple separate quantum processors into a unified network."
  },
  "https://quantumcomputingreport.com/quamcore-raises-34-million-series-a-1-to-accelerate-128-qubit-cryogenic-processor-roadmap-to-2027": {
   "date": "2026-12-16",
@@ -2167,6 +2277,11 @@
   "date": "2026-12-17",
   "summary": "A developer demonstrated using Fly.io's newly released Sprites 2.0 sandboxing product as a secure environment for Datasette Agent. This setup enables safe code execution to handle tasks like importing arbitrary data and running complex data cleanup operations.",
   "why": "It provides a practical solution for safely running untrusted or arbitrary code within AI and data-handling agents."
+ },
+ "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon": {
+  "date": "2026-12-18",
+  "summary": "A blogger used GPT-6.3 Astra and generative AI tools to determine whether a Welsh mountain range could fit inside the Grand Canyon. The AI-assisted geospatial analysis concluded that it would fit if turned upside down.",
+  "why": "It demonstrates creative, experimental applications of advanced language models for geospatial reasoning and problem-solving."
  },
  "https://simonwillison.net/2026/Dec/4/november": {
   "date": "2026-12-05",
@@ -3093,6 +3208,21 @@
   "summary": "Xanadu released PennyLane 2.0 in open beta with new tools for developing fault-tolerant quantum programs and quantum resource estimation. The updated software can compile much larger quantum programs in about three minutes on a standard laptop instead of several hours.",
   "why": "This significantly speeds up the development and testing of complex quantum algorithms on everyday hardware."
  },
+ "https://thequantuminsider.com/2026/12/17/northwest-quantum-nexus-pnwer-two-year-partnership": {
+  "date": "2026-12-18",
+  "summary": "The Northwest Quantum Nexus and the Pacific Northwest Economic Region signed a two-year memorandum of understanding to coordinate quantum technology development. The partnership establishes joint funding efforts, cross-border collaboration, and shared regional summits across the Pacific Northwest and Western Canada.",
+  "why": "Regional collaborations help streamline resources and accelerate the commercial and academic growth of quantum technology ecosystems."
+ },
+ "https://thequantuminsider.com/2026/12/17/quantum-logic-raises-1-1-million-pre-seed-funding": {
+  "date": "2026-12-18",
+  "summary": "Quantum Logic has secured €1.1 million in pre-seed funding to build specialized electronics that operate at extremely low temperatures (cryogenic temperatures) for quantum computers. Their first product, a cryogenic demultiplexer, is designed to direct control signals for up to 100 qubits through just a single line. The funding will be used to grow the team, build a proof-of-concept, and start working with customers.",
+  "why": "It addresses the major wiring and control bottleneck in scaling up the number of qubits in a quantum computer."
+ },
+ "https://thequantuminsider.com/2026/12/17/ten-years-after-alphago-moth-turns-go-into-a-test-for-quantum-computers": {
+  "date": "2026-12-18",
+  "summary": "Moth tested a quantum-assisted Go-playing system using quantum processors from Quantinuum and IBM to help a classical artificial intelligence evaluate the board. During a test with 81 qubits, the Quantinuum Helios system successfully reproduced a map of the board's influence with low error.",
+  "why": "This demonstrates how near-term quantum processors can be paired with classical AI to assist in complex strategic evaluation tasks."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -3187,6 +3317,11 @@
   "date": "2026-12-17",
   "summary": "Four states filed a lawsuit against major AI companies like OpenAI, Anthropic, Google, Meta, and SpaceX to halt the development of advanced AI models. The legal action argues that these increasingly powerful systems present a danger to public safety.",
   "why": "It represents a significant legal and regulatory challenge to the pace and direction of advanced AI development."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation": {
+  "date": "2026-12-18",
+  "summary": "The Claude desktop app introduced a new quick write beta feature that lets users dictate text using AI directly in other apps across Windows, Mac, and Linux. This eliminates the need to manually copy and paste dictations from the main Claude application.",
+  "why": "It streamlines the dictation workflow by allowing voice-to-text input seamlessly across different software applications."
  },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
