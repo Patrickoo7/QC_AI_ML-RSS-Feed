@@ -1,0 +1,1273 @@
+{
+ "end": "2026-12-20",
+ "generated": "2026-12-20T00:00:51.494728+00:00",
+ "groups": [
+  {
+   "items": [
+    {
+     "brief": "This paper introduces Competitive-BP, an improved belief propagation decoder that uses parallel hardware ensembles to achieve high decoding accuracy and low latency for quantum stabilizer codes.",
+     "excerpt": "We propose an improved belief propagation decoder named Competitive-BP (Comp-BP). Using an ensemble of independent EWAInit-BP, Comp-BP exhibits high decoding accuracy and strong potential for parallel hardware implementation. With sufficient parallel hardware and a fixed per-instance iteration budget, Comp-BP can substantially improve decoding…",
+     "id": "https://arxiv.org/abs/2612.28246",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.28246",
+     "published": "2026-12-18T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Comp-BP: a high-accuracy belief propagation decoder for real-time decoding of quantum stabilizer codes",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper introduces a variational framework for correlated decoding in quantum error correction that uses syndrome-dependent reweighting to recover error correlations and significantly lower logical error rates.",
+     "excerpt": "We introduce a variational framework for correlated decoding in quantum error correction and derive from it two general and efficient reweighting algorithms. Many practical decoders map the detector error model (DEM) of a noisy circuit onto a simpler DEM that is more efficient to decode, for example by decomposing hyperedges into the edges of a…",
+     "id": "https://arxiv.org/abs/2612.29412",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.29412",
+     "published": "2026-12-17T18:56:37+00:00",
+     "score": 7.0,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Information-Optimal Correlated Decoding of Quantum LDPC Codes",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Researchers developed a new decoding method called Bootstrap to help process specific quantum logic gates in real time on fault-tolerant quantum computers.",
+     "excerpt": "Single-qubit SU(2) gates are ubiquitous in quantum algorithms. Synthesizing a fault-tolerant SU(2) gate from a Clifford+$T$ gate set requires decoding $T$-gate injections in real time. We present the Bootstrap decoder for a logical SU(2) gate in a transversal quantum architecture based on self-dual codes. Bootstrap builds on an \"inner\"…",
+     "id": "https://arxiv.org/abs/2612.26794",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.26794",
+     "published": "2026-12-16T15:31:42+00:00",
+     "score": 7.85,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "Researchers developed a new decoding method called Bootstrap to help process specific quantum logic gates in real time on fault-tolerant quantum computers. The algorithm efficiently determines necessary logical corrections or flags errors by analyzing how past error measurements match up with potential faults. This approach helps pave the way for practical near-term implementations of these gates using trapped ion and neutral atom hardware.",
+     "title": "The Bootstrap decoder for logical SU(2) gates in transversal quantum architectures",
+     "topic": "quantum",
+     "why": "It provides an efficient way to handle real-time error correction for essential quantum gates, bringing fault-tolerant quantum computing closer to hardware realization."
+    },
+    {
+     "brief": "This work combines constraint-preserving simulated bifurcation with stabilizer-orbit expansion to improve maximum-likelihood surface-code decoding by efficiently accounting for degenerate physical errors.",
+     "excerpt": "Degeneracy in quantum error correction means the most probable physical error does not generally maximize logical-class probability. We combine constraint-preserving simulated bifurcation (CP-SB) with complete stabilizer-orbit expansion (SOE) to bridge low-energy search and maximum-likelihood decoding. Bifurcation dynamics in independent…",
+     "id": "https://arxiv.org/abs/2612.26041",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.26041",
+     "published": "2026-12-16T07:22:26+00:00",
+     "score": 6.24,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Complete Local Degeneracy Aggregation for Surface-Code Decoding via Constraint-Preserving Simulated Bifurcation",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "A new learned generalized-check decoder improves logical error rates for Quantum Tanner codes by combining exact component decoding with learned global message passing.",
+     "excerpt": "Quantum Tanner (QT) codes have a strong underlying local-code structure that can be exploited by generalized-check decoders, which decode component codes locally and perform global message passing between components. We introduce a learned generalized-check decoder that keeps the exact BCJR component decoding and learns only the global message…",
+     "id": "https://arxiv.org/abs/2612.19483",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.19483",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Learning Global Message Passing for Generalized-Check Decoding of Quantum Tanner Codes",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Confidence-gated cascades calibrated with the Nishimori logistic law achieve hypergraph-level decoding accuracy for topological quantum codes at matching-scale speeds.",
+     "excerpt": "Fast graph-matching decoders for topological quantum codes achieve high throughput but trail slower hypergraph solvers in accuracy. Confidence-gated cascades bridge this divide by deferring only uncertain syndromes, yet existing gates rely on empirical threshold tuning. Here we calibrate the complementary matching gap $g$ on surface and color…",
+     "id": "https://arxiv.org/abs/2612.20553",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.20553",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Nishimori-Calibrated Decoding Cascades for Topological Quantum Codes",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "PanDEMonium runs multiple perturbed copies of belief propagation decoders in parallel, speeding up quantum error correction and lowering logical error rates across several quantum code families.",
+     "excerpt": "Quantum error correction needs a classical decoder that keeps pace with the hardware, so that errors do not accumulate while qubits wait for corrections. Belief propagation (BP) decoders are fast, but on many codes they converge slowly or get trapped in cycles, and their accurate variants, Relay-BP and BP+OSD, fix this with serial work that…",
+     "id": "https://arxiv.org/abs/2612.17800",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.17800",
+     "published": "2026-12-14T05:00:00+00:00",
+     "score": 7.04,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "PanDEMonium: Parallel Perturbed Detector Error Models for Fast and Accurate Decoding in Quantum Error Correction",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This work presents a deterministic decoder for planar stabilizer codes that corrects high-weight errors and preserves code distance during destructive readout using tree-verified cat ancillas.",
+     "excerpt": "Given local stabilizer generators, qubit coordinates, and an ideal syndrome for a distance-$d$ planar stabilizer code on $n$ qubits, our deterministic decoder corrects every Pauli error of weight below $d/2$ in time $n^{O(qr^2)}$, where $q$ bounds the number of qubits per lattice point and $r$ bounds the check range. For planar local…",
+     "id": "https://arxiv.org/abs/2612.17839",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.17839",
+     "published": "2026-12-14T05:00:00+00:00",
+     "score": 6.74,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Full-radius decoding of planar local stabilizer codes and distance-preserving destructive readout",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Gated recurrent unit neural networks can decode surface codes with high accuracy and reduced parameter counts, showing promise for real-time FPGA deployment in quantum computers.",
+     "excerpt": "Real-time surface-code quantum error correction requires accurate decoders that operate within the resource and timing constraints of classical hardware. There may be scaling advantages to running decoding algorithms on edge hardware, with the possibility of co-locating in the cryogenics offering even further savings. This motivates studies of…",
+     "id": "https://arxiv.org/abs/2612.17631",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.17631",
+     "published": "2026-12-14T05:00:00+00:00",
+     "score": 6.34,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv cs.LG"
+     ],
+     "summary": "",
+     "title": "Hardware-Efficient Recurrent Neural Decoders for Surface Codes: Toward Real-Time FPGA Deployment",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "By formulating correlation-surface compilation as an XOR-SAT problem, the authors adapt belief-propagation decoders to verify and compile large fault-tolerant quantum circuits much faster than traditional solvers.",
+     "excerpt": "Fault-tolerant quantum computations built from surface-code lattice surgery are commonly specified as ZX-diagrams, whose logical correctness is certified by \\emph{correlation surfaces}: sets of stabilizers that propagate logical Pauli operators from inputs to outputs. Computing these surfaces relies either on general SAT encodings or ad-hoc graph…",
+     "id": "https://arxiv.org/abs/2612.17638",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.17638",
+     "published": "2026-12-14T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "XOR-SAT and Belief Propagation for Correlation Surfaces in Fault-Tolerant Quantum Circuits",
+     "topic": "quantum",
+     "why": ""
+    }
+   ],
+   "name": "Decoders and real-time decoding"
+  },
+  {
+   "items": [
+    {
+     "brief": "This paper classifies equivariant quantum codes satisfying Poincaré duality, showing they are equivalent to copies of homological codes under a local Clifford circuit.",
+     "excerpt": "Many families of quantum codes, such as the toric, colour and bivariate bicycle codes, are symmetric under translations. A foundational result shows that translation-invariant quantum codes in 2D Euclidean space are equivalent to copies of the toric code. This and later results rest on the commutativity of the translation group. In this work we…",
+     "id": "https://arxiv.org/abs/2612.29331",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.29331",
+     "published": "2026-12-18T05:00:00+00:00",
+     "score": 6.44,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Classification of quantum codes from symmetry and duality",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "We introduce in-place escape, a technique to transfer arbitrary logical states into a shared block for efficient quantum low-density parity-check code computation while preserving code distance and entanglement.",
+     "excerpt": "Gate teleportation offers a route to addressable universal computation in high-rate quantum low-density parity-check codes, but it requires suitable logical resource states within a single resource block. Preparing and transferring these inhomogeneous states can incur substantial overhead, creating a bottleneck for logical computation even when…",
+     "id": "https://arxiv.org/abs/2612.29389",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.29389",
+     "published": "2026-12-18T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "High-fidelity in-place preparation of logical states in qLDPC codes for universal computation",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "We show that lattice surgery operations on generalized surface codes naturally realize algebraic structures such as Hopf and quasi-Hopf algebras, aiding the simulation of gapped topological phases.",
+     "excerpt": "Lattice surgery implements logical operations on encoded qubits by merging and splitting surface-code patches. For a fixed two-dimensional quantum-double model based on a finite-dimensional $C^*$-Hopf algebra $H$, we consider a rectangular patch with alternating rough and smooth boundaries. The merge and split maps realize the Hopf--Frobenius…",
+     "id": "https://arxiv.org/abs/2612.29440",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.29440",
+     "published": "2026-12-18T05:00:00+00:00",
+     "score": 5.54,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Algebraic structures from lattice surgery on Hopf-algebra surface codes",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "We introduce Diting, a high-accuracy, deterministic correlated matching decoder for surface codes that avoids stochastic perturbations and significantly lowers logical error rates compared to standard methods.",
+     "excerpt": "Correlated matching improves on minimum-weight perfect matching by using a matching in an $X$-graph to reweight the corresponding $Z$ graph, thereby exploiting correlations between $X$- and $Z$-type errors. Its accuracy is limited by two approximations: reweighting is conditioned on a single matching obtained from the source graph, and the decoder…",
+     "id": "https://arxiv.org/abs/2612.28191",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.28191",
+     "published": "2026-12-18T05:00:00+00:00",
+     "score": 5.24,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Diting: Improved Correlated Matching with High Accuracy for Surface Codes",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Researchers developed a new type of quantum error-correcting code that uses a balanced mix of three types of quantum operations instead of the traditional two.",
+     "excerpt": "Reducing the qubit overhead of quantum error correction is a central challenge for fault-tolerant quantum computation. While structured high-rate quantum low-density parity-check (qLDPC) codes promise substantial savings, previous studies mainly focus on Calderbank-Shor-Steane (CSS) codes that separate checks into pure $X$ and pure $Z$ operators…",
+     "id": "https://arxiv.org/abs/2612.29199",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.29199",
+     "published": "2026-12-17T17:24:57+00:00",
+     "score": 7.58,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "Researchers developed a new type of quantum error-correcting code that uses a balanced mix of three types of quantum operations instead of the traditional two. This approach bypasses previous limitations, reducing the required number of checks per qubit by up to 25% and shrinking overall block lengths significantly.",
+     "title": "Symplectic Group-Algebra Quantum LDPC Codes Beyond the CSS Barrier",
+     "topic": "quantum",
+     "why": "This breakthrough substantially lowers the physical qubit overhead needed to build fault-tolerant quantum computers."
+    },
+    {
+     "brief": "Researchers analyzed how a specific quantum error-correction method performs when using realistic, finite-energy resources instead of ideal theoretical ones.",
+     "excerpt": "Gottesman-Kitaev-Preskill (GKP) states offer a promising way to encode qubits into the modes of a bosonic field and enable reliable quantum error correction. A circuit for generating magic GKP states was proposed by B.Q. Baragiola et al. [Phys. Rev. Lett. 123, 200502 (2019)], exploiting ideal, infinitely squeezed GKP auxiliary states prepared in a…",
+     "id": "https://arxiv.org/abs/2612.28871",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.28871",
+     "published": "2026-12-17T15:03:54+00:00",
+     "score": 7.24,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "Researchers analyzed how a specific quantum error-correction method performs when using realistic, finite-energy resources instead of ideal theoretical ones. They found that producing useful quantum states remains possible if the input squeezing reaches a sufficiently high threshold of around 13.15 dB. This analysis helps determine the practical viability of a prominent quantum circuit design for photonic systems.",
+     "title": "Finite squeezing analysis of all-Gaussian universality with the Gottesman-Kitaev-Preskill code",
+     "topic": "quantum",
+     "why": "It bridges the gap between theoretical quantum error-correction proposals and their practical implementation using imperfect, real-world hardware."
+    },
+    {
+     "brief": "This paper constructs efficient physical circuits for spatial Hadamard pipes and Y-basis blocks in surface codes, making full Clifford spacetime symmetry practical for lattice-surgery compilers.",
+     "excerpt": "In topological spacetime diagrams, surface-code Clifford computations can be rotated freely between space and time to trade circuit depth for qubit footprint. At the physical circuit level, however, this symmetry has been obstructed by the lack of efficient circuit constructions for spatial Hadamard pipes and spatial $Y$-basis blocks. At code…",
+     "id": "https://arxiv.org/abs/2612.26673",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.26673",
+     "published": "2026-12-17T05:00:00+00:00",
+     "score": 4.64,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Efficient spatial access to the surface code Hadamard and Y basis",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Researchers tested distance-3 and distance-5 color codes on the Quantinuum Helios device to evaluate error rates for quantum memory and special non-Clifford operations called T gates.",
+     "excerpt": "Large-scale quantum computation requires suppressing logical error rates, which can be done by increasing the distance of an error correcting code as long as physical error rates are below a certain threshold. Universal quantum computation further requires suppressing logical errors across a universal gate set, which includes non-Clifford (magic)…",
+     "id": "https://arxiv.org/abs/2612.27134",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.27134",
+     "published": "2026-12-16T18:27:37+00:00",
+     "score": 7.59,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "Researchers tested distance-3 and distance-5 color codes on the Quantinuum Helios device to evaluate error rates for quantum memory and special non-Clifford operations called T gates. They successfully executed up to 1,000 T gates in sequence, demonstrating stable quantum computer operation for up to six minutes and over 200,000 physical operations. The results show consistent error suppression and support the capability to perform arbitrary logical rotations with high precision.",
+     "title": "Magic gates below the color code threshold",
+     "topic": "quantum",
+     "why": "It demonstrates long-term stable operation and effective error suppression in a physical quantum processor, marking an important step toward large-scale universal quantum computation."
+    },
+    {
+     "brief": "This paper constructs a family of quantum low-density parity-check codes that achieve efficient coherent encoding with optimal logarithmic depth and no additional ancilla qubits.",
+     "excerpt": "Asymptotically good quantum low-density parity-check (qLDPC) codes offer a promising route toward low-overhead quantum error correction. However, achieving efficient coherent encoding while preserving sparse parity checks, constant rate, and linear distance remains a fundamental challenge. In this work, we explicitly construct a family of qLDPC…",
+     "id": "https://arxiv.org/abs/2612.26879",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.26879",
+     "published": "2026-12-16T16:17:52+00:00",
+     "score": 7.56,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Depth-Optimal Coherent Encoding of Good Quantum LDPC Codes",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This study demonstrates how structural features and decision tree models can efficiently predict and rank the logical error rates of bivariate bicycle codes without requiring extensive decoding simulations.",
+     "excerpt": "Comparing quantum error-correcting codes can be costly, often requiring an impractical number of decoding trials. In order to screen candidate codes more efficiently, in this work we study how structural features can be used to distinguish bivariate bicycle codes and estimate their logical error rates. We first consider pairs of both equivalent…",
+     "id": "https://arxiv.org/abs/2612.26797",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.26797",
+     "published": "2026-12-16T15:31:52+00:00",
+     "score": 6.65,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Predicting Bivariate Bicycle Code Performance",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "The authors propose a general design framework for dissipative cat qubits that replaces traditional lossy buffer modes with structured environments to drastically suppress unwanted error channels.",
+     "excerpt": "Engineered dissipation autonomously protects quantum information, most prominently in dissipative cat qubits, where a lossy buffer mode turns a nonlinear interaction into two-photon dissipation. In realistic circuits, the same interaction, together with the filters and parasitic modes around the buffer, also opens undesired dissipation channels…",
+     "id": "https://arxiv.org/abs/2612.24978",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.24978",
+     "published": "2026-12-16T05:00:00+00:00",
+     "score": 5.54,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Dissipative cat qubits without buffer modes",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper presents a deterministic, postselection-free method to prepare Gottesman--Kitaev--Preskill (GKP) qudit states from vacuum by exploiting indefinite causal order and adaptive feedback.",
+     "excerpt": "We develop a deterministic route to finite-energy Gottesman--Kitaev--Preskill (GKP) qudit states from vacuum through indefinite causal order. A quantum switch coherently superposes the two orders of parity and displacement, allowing control measurement to turn their interference into non-Gaussian filters. Adaptive readout combines these filters…",
+     "id": "https://arxiv.org/abs/2612.23181",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.23181",
+     "published": "2026-12-16T05:00:00+00:00",
+     "score": 4.64,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Deterministic Preparation of GKP Qudits with Indefinite Causal Order",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Researchers used a 36-qubit superconducting quantum processor to perform logical operations on a specific type of quantum error-correcting code known as a bivariate bicycle code.",
+     "excerpt": "High-rate quantum low-density parity-check codes encode many logical qubits in a single block, offering a route to fault-tolerant quantum computation with lower overhead than that for surface codes. Bivariate bicycle codes, a leading family of such codes, have been demonstrated as quantum memories, but logical operations on their encoded qubits…",
+     "id": "https://arxiv.org/abs/2612.22522",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.22522",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 7.04,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "Researchers used a 36-qubit superconducting quantum processor to perform logical operations on a specific type of quantum error-correcting code known as a bivariate bicycle code. They successfully implemented several types of logical gates and created entangled quantum states while measuring error rates. This advances these codes from simple quantum memories to active processors, bringing low-overhead fault-tolerant quantum computing closer to reality.",
+     "title": "Demonstration of low-overhead logical operations on a bivariate bicycle code",
+     "topic": "quantum",
+     "why": "It demonstrates a way to perform logical operations on quantum data with lower hardware overhead than traditional methods, a key step toward scalable quantum computers."
+    },
+    {
+     "brief": "Researchers prove the stability of emergent logical symmetries at finite energy density in perturbed quantum low-density parity-check codes with linear confinement.",
+     "excerpt": "The notion of an emergent symmetry in low-energy states of closed quantum systems is ubiquitous in theoretical physics. However, a mathematically precise characterization of such an emergent symmetry, along with a proof of its stability in the presence of a broad class of perturbations, is generally an open problem. In this paper, we provide an…",
+     "id": "https://arxiv.org/abs/2612.20977",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.20977",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Robust emergent symmetry at finite energy density in quantum LDPC codes with linear confinement",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper establishes exact single-letter capacity formulas and hashing optimality for CSS and stabilizer quantum error-correcting codes over memoryless qubit Pauli channels in low-noise regions.",
+     "excerpt": "We establish exact single-letter capacity formulas for Calderbank-Shor-Steane (CSS) and stabilizer codes over memoryless qubit Pauli channels in explicit low-noise regions. We first derive a unified regularized capacity characterization for both code classes, expressing the net coherent-information gain over the block hashing quantity as the…",
+     "id": "https://arxiv.org/abs/2612.20408",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.20408",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 4.94,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "The Capacity of CSS and Stabilizer Codes over Pauli Channels",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Researchers at Alice & Bob estimate that their cat-qubit architecture could use up to 39 times fewer physical qubits than standard surface-code methods for a quantum chemistry benchmark.",
+     "excerpt": "Insider Brief Alice & Bob researchers estimate that their cat-qubit architecture could require 15 to 39 times fewer physical qubits than conventional surface-code approaches to complete a standard quantum chemistry benchmark at comparable speeds. The study estimates that a quantum computer could complete the FeMoco-54 calculation with 6,808…",
+     "id": "https://thequantuminsider.com/2026/12/14/cat-qubits-could-reduce-hardware-needs-for-quantum-chemistry-calculations-by-up-to-39-times",
+     "kind": "news",
+     "link": "https://thequantuminsider.com/2026/12/14/cat-qubits-could-reduce-hardware-needs-for-quantum-chemistry-calculations-by-up-to-39-times/",
+     "published": "2026-12-14T13:52:03+00:00",
+     "score": 6.16,
+     "section": "qec",
+     "sources": [
+      "The Quantum Insider"
+     ],
+     "summary": "Researchers at Alice & Bob estimate that their cat-qubit architecture could use up to 39 times fewer physical qubits than standard surface-code methods for a quantum chemistry benchmark. This approach could allow a quantum computer to finish the FeMoco-54 calculation using 6,808 physical qubits in 23.6 hours.",
+     "title": "Cat Qubits Could Reduce Hardware Needs for Quantum Chemistry Calculations by Up to 39 Times",
+     "topic": "quantum",
+     "why": "This could significantly lower the hardware requirements and complexity needed to run practical quantum chemistry calculations."
+    },
+    {
+     "brief": "The authors introduce cylindrisation to decouple toric code logical qubits, presenting a universal gate set and addressable logic framework that outperforms rotated planar codes in efficiency.",
+     "excerpt": "In this work, we introduce a novel technique we call cylindrisation to decouple the two logical qubits of the toric code during syndrome extraction, and present a unified framework for addressable logic with the toric code. We report numerical simulations of our addressable transversal Clifford operations under $p=0.1\\%$ circuit-level, uniform…",
+     "id": "https://arxiv.org/abs/2612.18976",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.18976",
+     "published": "2026-12-14T05:00:00+00:00",
+     "score": 6.44,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Universal logic with the toric code",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Gradual patch rotations tilt logical corners in space-time to perform logical Hadamard gates in rotated surface codes using a quarter of the space-time volume of traditional methods.",
+     "excerpt": "Patch rotations and logical Hadamard gates in the rotated surface code are conventionally built from purely spatial deformation steps, each of which displaces logical corners within a single time slice and is followed by $d$ rounds of syndrome extraction. We introduce a family of gradual patch rotations in which the logical corners are displaced…",
+     "id": "https://arxiv.org/abs/2612.18734",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.18734",
+     "published": "2026-12-14T05:00:00+00:00",
+     "score": 5.24,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Gradual Patch Rotations: Logical Hadamards at a Quarter of the Space-Time Volume in the Rotated Surface Code",
+     "topic": "quantum",
+     "why": ""
+    }
+   ],
+   "name": "Codes"
+  },
+  {
+   "items": [
+    {
+     "brief": "This paper presents a framework combining a randomized adiabatic quantum linear solver with finite element discretization to solve two-dimensional elasticity problems on unstructured meshes.",
+     "excerpt": "Quantum linear system algorithms prepare a state proportional to the solution at a cost polylogarithmic in the system size, but for finite element problems their benefit depends on access to the stiffness operator and on the growth of its condition number. This work presents RAQC-FEM, a framework that connects a finite element discretization to a…",
+     "id": "https://arxiv.org/abs/2612.27477",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.27477",
+     "published": "2026-12-16T20:01:40+00:00",
+     "score": 6.08,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Quantum Finite Element Analysis of Linear Elasticity on Unstructured Meshes: Emulated Accuracy and Fault-Tolerant Resource Estimates",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper presents an open ahead-of-time shuttling compiler for trapped-ion quantum architectures that natively supports dynamic quantum programs with branches and loops without causing exponential overhead or scalability barriers.",
+     "excerpt": "Dynamic quantum programs use branches and loops, e.g., to react to mid-circuit measurements, a capability required by many fault-tolerant protocols. On Quantum Charge-Coupled Device (QCCD) architectures, this control flow also determines when and where ions must be transported, since gates, measurements, and resets can only be executed in…",
+     "id": "https://arxiv.org/abs/2612.25317",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.25317",
+     "published": "2026-12-15T19:00:07+00:00",
+     "score": 6.36,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Shuttling Compilation for Dynamic Quantum Programs on QCCD Architectures",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Researchers extended a noise model to study fault-tolerant logical gates using photonic quantum computing.",
+     "excerpt": "In fault-tolerant measurement-based quantum computation, logical qubits can be encoded as topological defects in a three-dimensional cluster state, and logical gates are implemented by manipulating these defects. While previous studies have established fault-tolerance thresholds for photonic quantum memories, noise benchmarks of a complete…",
+     "id": "https://arxiv.org/abs/2612.22642",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.22642",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 6.74,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "Researchers extended a noise model to study fault-tolerant logical gates using photonic quantum computing. They simulated Clifford logical gates under noise, establishing a fault-tolerance threshold of approximately 18.2 dB and estimating the required lattice size for low error probabilities.",
+     "title": "From Optical Noise to Fault-Tolerant Logical Gates in Photonic Quantum Computing",
+     "topic": "quantum",
+     "why": "This research provides concrete resource estimates and noise thresholds needed to build reliable, fault-tolerant photonic quantum computers."
+    },
+    {
+     "brief": "PandoraZX speeds up ZX-diagram simplification for fault-tolerant quantum compilation by storing diagrams in a relational database and using SQL procedures.",
+     "excerpt": "Lattice surgery, the leading approach to fault-tolerant computation on surface codes, is naturally expressed by ZX diagrams, which makes ZX simplification a candidate first stage of lattice-surgery compilation. We present PandoraZX, which stores ZX diagrams in a relational database and implements the full\\_reduce routine of PyZX as set-based SQL…",
+     "id": "https://arxiv.org/abs/2612.20011",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.20011",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "PandoraZX: Scalable ZX-Calculus Simplification for Fault-Tolerant Quantum Compilation",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This work introduces an optimal, unbiased randomized routing protocol using stabilizer operations to efficiently estimate the fidelity of noisy quantum networks of T gates.",
+     "excerpt": "In fault-tolerant architectures based on injected magic states, non-Clifford $T$ gates can dominate resource costs and logical errors, and their errors may be coherent, correlated between uses, and carried from one use to the next by a quantum memory. In this work, we treat the $N$ uses of a noisy $T$ gate as a quantum network and quantify them by…",
+     "id": "https://arxiv.org/abs/2612.18989",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.18989",
+     "published": "2026-12-14T05:00:00+00:00",
+     "score": 6.74,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Fidelity estimation of $T$-gate networks with stabilizer operations",
+     "topic": "quantum",
+     "why": ""
+    }
+   ],
+   "name": "Fault-tolerant architecture"
+  },
+  {
+   "items": [
+    {
+     "brief": "Researchers developed a hierarchical method to fit comprehensive hardware noise models from quantum error-correction syndrome data, outperforming standard Pauli baselines across four different qubit platforms.",
+     "excerpt": "Syndrome measurements in quantum error correction carry information on the noise of the hardware. Existing syndrome-based estimators learn Pauli fault probabilities of one circuit, not parameters of the device. We fit a non-Pauli noise model of the device to experimental syndrome shots. The model has relaxation, dephasing, coherent over-rotation…",
+     "id": "https://arxiv.org/abs/2612.24639",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.24639",
+     "published": "2026-12-15T15:10:02+00:00",
+     "score": 7.54,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Hierarchical learning of device noise from syndrome data",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Researchers demonstrate a quantum information advantage in a store-and-query task using a superconducting IBM quantum processor.",
+     "excerpt": "Store-and-query problems arise when a receiver must keep data until a later input selects the computation. A trapped-ion experiment recently certified quantum information advantage: classical protocols reaching a quantum memory's score provably need more bits than its qubits. We present, to our knowledge, the first quantum information advantage on…",
+     "id": "https://arxiv.org/abs/2612.20125",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.20125",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 6.14,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Quantum Information Advantage in Store-and-Query Problems on Superconducting Quantum Processors",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "RhymeQ has joined the QuEra Quantum Alliance to create circuit-free software tools for QuEra's upcoming Libra neutral-atom quantum system.",
+     "excerpt": "RhymeQ has joined the QuEra Quantum Alliance to develop circuit-free software workflows for QuEra's upcoming fault-tolerant neutral-atom system, Libra, launching on Amazon Braket in 2028. Using the Rhyme Python abstraction layer, the partnership aims to enable chemists and materials scientists to run quantum workloads without low-level circuit…",
+     "id": "https://quantumcomputingreport.com/rhymeq-joins-quera-quantum-alliance-to-develop-circuit-free-workflows-for-fault-tolerant-neutral-atom-hardware",
+     "kind": "news",
+     "link": "https://quantumcomputingreport.com/rhymeq-joins-quera-quantum-alliance-to-develop-circuit-free-workflows-for-fault-tolerant-neutral-atom-hardware/",
+     "published": "2026-12-13T03:01:03+00:00",
+     "score": 6.91,
+     "section": "qec",
+     "sources": [
+      "Quantum Computing Report"
+     ],
+     "summary": "RhymeQ has joined the QuEra Quantum Alliance to create circuit-free software tools for QuEra's upcoming Libra neutral-atom quantum system. This partnership will use the Rhyme Python layer to let chemists and materials scientists run quantum tasks without manual circuit programming.",
+     "title": "RhymeQ Joins QuEra Quantum Alliance to Develop Circuit-Free Workflows for Fault-Tolerant Neutral-Atom Hardware",
+     "topic": "quantum",
+     "why": "This collaboration aims to make advanced quantum hardware more accessible to domain scientists by removing low-level programming barriers."
+    },
+    {
+     "brief": "JPMorganChase and Infleqtion tested a 30-logical-qubit circuit on a neutral-atom processor to tackle a residential mortgage pooling problem.",
+     "excerpt": "JPMorganChase and Infleqtion successfully tested a 30-logical-qubit IQP circuit on a neutral-atom processor to solve a residential mortgage pooling problem. Using a train-classical, deploy-quantum workflow with error mitigation, the experiment achieved strong optimization performance and demonstrated practical yield-versus-fidelity tradeoffs for…",
+     "id": "https://quantumcomputingreport.com/jpmorganchase-and-infleqtion-test-30-logical-qubits-on-a-mortgage-pooling-problem",
+     "kind": "news",
+     "link": "https://quantumcomputingreport.com/jpmorganchase-and-infleqtion-test-30-logical-qubits-on-a-mortgage-pooling-problem/",
+     "published": "2026-12-13T01:36:46+00:00",
+     "score": 6.59,
+     "section": "qec",
+     "sources": [
+      "Quantum Computing Report"
+     ],
+     "summary": "JPMorganChase and Infleqtion tested a 30-logical-qubit circuit on a neutral-atom processor to tackle a residential mortgage pooling problem. By combining a classical training workflow with error mitigation, the team achieved strong optimization results.",
+     "title": "JPMorganChase and Infleqtion Test 30 Logical Qubits on a Mortgage Pooling Problem",
+     "topic": "quantum",
+     "why": "The test demonstrates practical yield-versus-fidelity trade-offs and highlights real-world financial problem-solving using near-term quantum computing."
+    }
+   ],
+   "name": "Experiments and hardware"
+  },
+  {
+   "items": [
+    {
+     "brief": "We establish rigorous low-noise bounds on the quantum capacity of the depolarizing channel, determining when standard hashing strategies are strictly optimal and when they fail.",
+     "excerpt": "The qubit depolarizing channel is the standard model of quantum noise. Its quantum capacity vanishes when the total error probability $q$ is at least $1/4$, but it is not known at any $q\\in(0,1/4)$. At low noise the hashing rate is the natural candidate, and degenerate codes improve on it by at most $O(q^2\\log(1/q))$. We study whether hashing is…",
+     "id": "https://arxiv.org/abs/2612.27233",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.27233",
+     "published": "2026-12-18T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "On the Low-Noise Quantum Capacity of the Depolarizing Channel",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Scientists introduced a mathematical framework for analyzing quantum fault tolerance in adaptive circuits that change their gate patterns dynamically based on measurement feedback.",
+     "excerpt": "Fault tolerance is essential for reliable large-scale quantum computation. To reduce qubit and time overheads, circuit compilers can introduce feedback that optimizes resource use during execution. Inspired by the many-worlds formulation of quantum mechanics, we represent such adaptive circuits as branching trees of measurement histories. This…",
+     "id": "https://arxiv.org/abs/2612.28012",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.28012",
+     "published": "2026-12-17T06:28:33+00:00",
+     "score": 7.42,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "Scientists introduced a mathematical framework for analyzing quantum fault tolerance in adaptive circuits that change their gate patterns dynamically based on measurement feedback. Using a branching-tree representation inspired by the many-worlds interpretation of quantum mechanics, they proved positive physical fault thresholds for these flexible systems.",
+     "title": "Many-Worlds Quantum Fault Tolerance: Noise Model and Finite-Threshold Theorem",
+     "topic": "quantum",
+     "why": "It provides a rigorous way to evaluate error resilience in advanced quantum processors that rely on real-time feedback to optimize performance."
+    },
+    {
+     "brief": "This paper establishes theoretical guarantees for single-shot quantum error correction, a technique that suppresses errors using only a single round of noisy measurements to save time.",
+     "excerpt": "Single-shot quantum error correction (QEC) enables reliable error suppression from a single round of noisy syndrome measurements per cycle, substantially reducing time overhead. Existing theoretical analyses of single-shot QEC have focused primarily on phenomenological stochastic noise models. Here we establish single-shot thresholds under…",
+     "id": "https://arxiv.org/abs/2612.22323",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.22323",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 7.04,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "This paper establishes theoretical guarantees for single-shot quantum error correction, a technique that suppresses errors using only a single round of noisy measurements to save time. The authors proved that certain quantum error-correcting code families maintain positive error thresholds and exponentially suppress logical errors even when subjected to realistic, general circuit-level noise. These findings provide a rigorous foundation for building fault-tolerant quantum computers using efficient local decoders.",
+     "title": "Fault-tolerant single-shot quantum error correction under general local circuit noise",
+     "topic": "quantum",
+     "why": "It proves that single-shot error correction can work under realistic hardware noise conditions, paving the way for faster and more efficient quantum error suppression."
+    },
+    {
+     "brief": "This paper establishes copy complexity bounds for estimating multiple expectation values of an unknown quantum state using a persistent quantum memory.",
+     "excerpt": "Quantum memories are being built for networks, repeaters and sensors, yet it is not well understood when a small memory actually helps an experimenter learn about a quantum system. We answer this question for quantum property estimation, where $M$ expectation values $\\mathrm{Tr}(\\rho G_j)$ of an unknown state $\\rho$ must all be estimated to…",
+     "id": "https://arxiv.org/abs/2612.21355",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.21355",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Quantum Memory Fano: Many-Observable Lower Bounds for Quantum Property Estimation with Persistent Memory",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper establishes optimal blocklength scaling laws and bounds for permutation-invariant quantum error-correcting codes that correct qudit deletions or boson losses.",
+     "excerpt": "We prove an optimal scaling law for the minimum blocklength of permutation-invariant (PI) quantum codes. For PI codes which encode a logical system of dimension $K$ into qudits of local dimension $q$ and correct $t$ deletions, we derive a lower bound on the blocklength in terms of all three parameters and prove the existence of PI codes whose…",
+     "id": "https://arxiv.org/abs/2612.19024",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.19024",
+     "published": "2026-12-14T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Optimal bounds on permutation-invariant quantum error-correcting codes",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Using photon-number variance constraints, this work derives exact capacity corrections for optical channels and shows that passively distributed Fock states outperform standard coherent states.",
+     "excerpt": "Quantum optical channel capacities allow for arbitrarily long transmissions and require reliable decoding, whereas practical links use finite blocks and tolerate a specified decoding error. The average energy constraint conventionally used in information-theoretic analyses of optical communication permits large fluctuations in the total photon…",
+     "id": "https://arxiv.org/abs/2612.18969",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.18969",
+     "published": "2026-12-14T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Photon-number fluctuations and exact capacity corrections for quantum optical communication",
+     "topic": "quantum",
+     "why": ""
+    }
+   ],
+   "name": "Theory, noise and thresholds"
+  },
+  {
+   "items": [
+    {
+     "brief": "Researchers released the \"Shor Cuts\" paper, optimizing Shor's algorithm to factor RSA-2048 using fewer resources.",
+     "excerpt": "Researchers from Alice & Bob and CISPA have released the \"Shor Cuts\" paper, significantly reducing the logical qubits, Toffoli gates, and shots required to factor RSA-2048 using Shor's algorithm. By optimizing classical pre-processing, quantum phase accumulation, and post-processing, the method cuts expected total Toffoli gates by up to 20% or…",
+     "id": "https://quantumcomputingreport.com/alice-bobs-shor-cuts-paper-trims-logical-qubits-toffoli-gates-and-shots-for-factoring-rsa-2048",
+     "kind": "news",
+     "link": "https://quantumcomputingreport.com/alice-bobs-shor-cuts-paper-trims-logical-qubits-toffoli-gates-and-shots-for-factoring-rsa-2048/",
+     "published": "2026-12-19T14:46:51+00:00",
+     "score": 7.67,
+     "section": "qec",
+     "sources": [
+      "Quantum Computing Report"
+     ],
+     "summary": "Researchers released the \"Shor Cuts\" paper, optimizing Shor's algorithm to factor RSA-2048 using fewer resources. The method reduces required Toffoli gates by up to 20% and lowers the footprint to 1,200 logical qubits.",
+     "title": "Alice & Bob’s “Shor Cuts” Paper Trims Logical Qubits, Toffoli Gates, and Shots for Factoring RSA-2048",
+     "topic": "quantum",
+     "why": "These hardware-agnostic improvements help narrow the gap between theoretical cryptanalysis and future fault-tolerant quantum hardware development."
+    },
+    {
+     "brief": "The Air Force Office of Scientific Research and the Laboratory for Physical Sciences opened a funding solicitation for up to eight novel qubit architectures.",
+     "excerpt": "The AFOSR and LPS opened the FY2027 INQS solicitation to fund up to eight awards for non-incremental qubit architectures supporting fault-tolerant quantum computing. The program features two tiers: Level 1 provides up to $300,000 over two years for theoretical modeling, while Level 2 offers up to $1.5 million over three years for experimental…",
+     "id": "https://quantumcomputingreport.com/afosr-and-lps-open-fy2027-inqs-solicitation-targeting-up-to-eight-novel-qubit-awards-for-fault-tolerant-systems",
+     "kind": "news",
+     "link": "https://quantumcomputingreport.com/afosr-and-lps-open-fy2027-inqs-solicitation-targeting-up-to-eight-novel-qubit-awards-for-fault-tolerant-systems/",
+     "published": "2026-12-18T17:13:10+00:00",
+     "score": 7.11,
+     "section": "qec",
+     "sources": [
+      "Quantum Computing Report"
+     ],
+     "summary": "The Air Force Office of Scientific Research and the Laboratory for Physical Sciences opened a funding solicitation for up to eight novel qubit architectures. The program offers two tiers of funding: up to $300,000 for theoretical modeling and up to $1.5 million for experimental demonstrations.",
+     "title": "AFOSR and LPS Open FY2027 INQS Solicitation Targeting Up to Eight Novel Qubit Awards for Fault-Tolerant Systems",
+     "topic": "quantum",
+     "why": "It provides targeted financial support to develop non-incremental qubit designs aimed at achieving fault-tolerant quantum computing."
+    },
+    {
+     "brief": "Alice & Bob published research lowering the estimated number of error-corrected logical qubits needed to break an RSA-2048 encryption key using Shor's algorithm.",
+     "excerpt": "Insider Brief Alice & Bob has published new research reducing the estimated logical resources required for Shor’s algorithm to factor an RSA-2048 key. Its time-efficient design requires 1,388 logical qubits, while a space-efficient alternative reduces the requirement to approximately 1,200 at the cost of more Toffoli gates and quantum runs. The…",
+     "id": "https://thequantuminsider.com/2026/12/18/alice-bob-reduces-logical-qubits-rsa-2048-factoring",
+     "kind": "news",
+     "link": "https://thequantuminsider.com/2026/12/18/alice-bob-reduces-logical-qubits-rsa-2048-factoring/",
+     "published": "2026-12-18T14:15:00+00:00",
+     "score": 6.46,
+     "section": "qec",
+     "sources": [
+      "The Quantum Insider"
+     ],
+     "summary": "Alice & Bob published research lowering the estimated number of error-corrected logical qubits needed to break an RSA-2048 encryption key using Shor's algorithm. Their time-efficient design requires 1,388 logical qubits, while a space-efficient alternative reduces this to about 1,200.",
+     "title": "Alice & Bob Reduces Logical Qubit Requirements for RSA-2048 Factoring",
+     "topic": "quantum",
+     "why": "This reduction in required quantum resources brings large-scale cryptographic breaking closer to practical feasibility."
+    },
+    {
+     "brief": "We reveal that quantum models can exhibit abrupt memory discontinuities—similar to classical ones—driven by two distinct modes of collapse where past information ceases to affect future observations.",
+     "excerpt": "Can two stochastic processes look almost identical, yet require radically different amounts of memory to reproduce exactly? Classical models can exhibit such behaviour, with their internal memory requirements changing abruptly even when the probabilities of all finite observations vary smoothly. Quantum models have appeared to smooth these…",
+     "id": "https://arxiv.org/abs/2612.28487",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.28487",
+     "published": "2026-12-18T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Echoes of the Past: Two Modes of Collapse in Quantum Statistical Complexity",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "We link a quantum agent's retained memory to thermodynamic work extraction, showing that a one-qubit quantum transducer can outperform any finite classical-memory transducer.",
+     "excerpt": "The second law of thermodynamics links a classical agent's predictive information to its ability to extract work. To investigate this connection in the quantum regime, we model the agent as a transducer that sequentially processes correlated quantum systems and can retain quantum information in memory. For transducers that thermalize their…",
+     "id": "https://arxiv.org/abs/2612.29371",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.29371",
+     "published": "2026-12-18T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "The Thermodynamic Value of Prediction with Quantum Memory",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper shows that exact reversal of unknown unital quantum noise using the Petz recovery map generally fails with finitely many queries and incurs a cost that diverges with precision.",
+     "excerpt": "An unknown unitary can be inverted exactly with finitely many black-box queries. For noisy channels the canonical reversal is the Petz recovery map, the quantum analogue of Bayes' rule, and one may expect that it, too, can be implemented exactly from finitely many queries to the unknown channel. We show that this fails already for unital noise…",
+     "id": "https://arxiv.org/abs/2612.29409",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.29409",
+     "published": "2026-12-17T18:54:51+00:00",
+     "score": 6.4,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "The price of reversing unknown quantum noise",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper presents computational methods for finding code automorphisms and analyzing logical Clifford groups in quantum and classical error-correcting codes.",
+     "excerpt": "Code automorphisms have important applications in cryptography, decoding and logical operations for quantum error-correcting codes. Finding code automorphisms can be done using Leon's algorithm or by mapping to a graph automorphism problem. For general codes, existing methods for calculating automorphisms (such as Magma) involve the enumeration of…",
+     "id": "https://arxiv.org/abs/2612.29357",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.29357",
+     "published": "2026-12-17T18:40:33+00:00",
+     "score": 6.99,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Automorphism Finding and Logical Clifford Analysis for Quantum and Classical Codes",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper proves that universal quantum computation can tolerate adversarial faults on a constant fraction of physical qubits with constant space overhead and exact simulation.",
+     "excerpt": "How much noise can a quantum computer withstand when the noise is chosen by an adversary? We prove that universal quantum computation can tolerate adversarial faults on a constant fraction of all physical qubits at every time step, with constant space overhead. The adversary may choose its targets adaptively, act coherently and keep a quantum…",
+     "id": "https://arxiv.org/abs/2612.29299",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.29299",
+     "published": "2026-12-17T18:12:57+00:00",
+     "score": 6.99,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Fault-Tolerant Quantum Computation with a Constant Fraction of Adversarial Errors",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper explores the quantum multiple eigenvalue Gaussian-filtered search algorithm for estimating molecular ground state energies, achieving high accuracy with shallower circuits than standard methods.",
+     "excerpt": "Estimating the ground state energy of molecular systems in the clamped nucleus approximation is a promising application of fault-tolerant quantum computers. However, approaches such as standard quantum phase estimation (QPE) have rigorous demands in terms of circuit depth and number of logical qubits required. In this work we explore the…",
+     "id": "https://arxiv.org/abs/2612.29264",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.29264",
+     "published": "2026-12-17T17:56:37+00:00",
+     "score": 6.98,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Estimating molecular ground state energies using a quantum Gaussian-filtered search",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper proposes three improvements to Shor's algorithm that together reduce the Toffoli gate count for factoring RSA-2048 by up to twenty percent at the same qubit count.",
+     "excerpt": "Since its publication in 1994, Shor's algorithm, which factors integers in quantum polynomial time, has been studied extensively. At the logical level, where the quantum machine is assumed to be noise-free, successive works have reduced the number of logical qubits needed to factor RSA-2048. In the last decade, it went from around 6,000 to around…",
+     "id": "https://arxiv.org/abs/2612.28634",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.28634",
+     "published": "2026-12-17T13:18:19+00:00",
+     "score": 6.92,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Shor Cuts: Factoring RSA-2048 with Fewer Logical Qubits and Fewer Shots",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper introduces a geometric approach to spatially coupled quantum low-density parity-check codes, establishing conditions under which finite Pauli parity-check matrices admit multidimensional spatially coupled representations.",
+     "excerpt": "We develop a geometric approach to spatially coupled quantum low-density parity-check codes, complementing existing algebraic constructions. We first show that periodic local stabilizer check patterns on tessellations of $\\R^d$ admit $d$-dimensional tail-biting spatially coupled representations, with coupling memory at most one in each coordinate…",
+     "id": "https://arxiv.org/abs/2612.26713",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.26713",
+     "published": "2026-12-17T05:00:00+00:00",
+     "score": 7.04,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "A Geometric Approach to Spatially Coupled Quantum Low-Density Parity-Check Codes",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper shows that constant-depth quantum computations and factoring can be simulated on noisy quantum computers without requiring mid-circuit fresh qubits or classical feedback.",
+     "excerpt": "In the theory of quantum fault tolerance, mid-circuit fresh qubit initializations and classical feedback play the crucial role of removing the entropy generated by noise and hence keeping the computation alive. In fact, it has been unclear whether noisy quantum circuits without such primitives can offer computational advantage over classical…",
+     "id": "https://arxiv.org/abs/2612.27326",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.27326",
+     "published": "2026-12-16T17:32:12+00:00",
+     "score": 6.64,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Factoring on noisy quantum computers without mid-circuit fresh qubits",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This work develops recursive stabilizer decompositions that improve upper bounds on the exact stabilizer rank of qubit and qutrit magic states, enabling faster classical simulation of quantum circuits.",
+     "excerpt": "Magic states are a fundamental resource for fault-tolerant quantum computation, and their stabilizer rank plays a central role in determining the efficiency of classical simulation of quantum circuits. In this work, we develop recursive stabilizer decompositions that yield improved upper bounds on the exact stabilizer rank of qubit and qutrit…",
+     "id": "https://arxiv.org/abs/2612.26983",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.26983",
+     "published": "2026-12-16T17:14:26+00:00",
+     "score": 6.97,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Recursive Stabilizer Decompositions for Faster Classical Simulation of Quantum Circuits",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This paper presents a unified software library called qliff that simulates Clifford circuits and performs quantum error correction tasks under realistic non-Pauli device noise significantly faster than existing tools.",
+     "excerpt": "Quantum error correction workflows face two persistent bottlenecks: a physics gap, where fast Pauli-frame simulators rely on distorting Pauli twirls to approximate realistic non-Pauli device noise, and a fragmentation gap across separate simulators, detector error model (DEM) builders, decoders, and noise-calibration tools. We present…",
+     "id": "https://arxiv.org/abs/2612.26838",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.26838",
+     "published": "2026-12-16T15:50:17+00:00",
+     "score": 6.95,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Clifford simulator for quantum error correction under non-Pauli device noise",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Xanadu released PennyLane 2.0 in open beta with new tools for developing fault-tolerant quantum programs and quantum resource estimation.",
+     "excerpt": "Insider Brief Xanadu has released PennyLane 2.0 in open beta, adding updated tools for quantum resource estimation, compilation and the development of fault-tolerant quantum programs. The company says PennyLane 2.0 can compile substantially larger quantum programs in approximately three minutes on a standard laptop, compared with several hours for…",
+     "id": "https://thequantuminsider.com/2026/12/16/xanadu-releases-pennylane-2-fault-tolerant-quantum-computing",
+     "kind": "news",
+     "link": "https://thequantuminsider.com/2026/12/16/xanadu-releases-pennylane-2-fault-tolerant-quantum-computing/",
+     "published": "2026-12-16T13:19:28+00:00",
+     "score": 6.45,
+     "section": "qec",
+     "sources": [
+      "The Quantum Insider"
+     ],
+     "summary": "Xanadu released PennyLane 2.0 in open beta with new tools for developing fault-tolerant quantum programs and quantum resource estimation. The updated software can compile much larger quantum programs in about three minutes on a standard laptop instead of several hours.",
+     "title": "Xanadu Releases PennyLane 2.0 for Fault-Tolerant Quantum Computing",
+     "topic": "quantum",
+     "why": "This significantly speeds up the development and testing of complex quantum algorithms on everyday hardware."
+    },
+    {
+     "brief": "This work develops a fault-tolerant, measurement-free framework to correct erasure errors using a specific four-qubit code and conversion units that transform erasures into Pauli errors.",
+     "excerpt": "In this work, we derive a fault-tolerant and measurement-free framework for quantum error correction of erasure errors. It is based on the [[4, 1, 2]] code, combined with detection units flagging erasures and transformation units converting them into Pauli errors. We construct an explicit quantum error correction circuit, an encoding circuit…",
+     "id": "https://arxiv.org/abs/2612.26230",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.26230",
+     "published": "2026-12-16T09:40:05+00:00",
+     "score": 7.17,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Measurement-Free Quantum Error Correction of Erasure Errors",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This work introduces hardware-efficient circuit designs that significantly reduce the CNOT gate depth required to generate all two-body parities across various quantum architectures.",
+     "excerpt": "Generating all two-body parities among $n$ data qubits is a fundamental problem in parity network synthesis, with circuit depth constrained by the underlying hardware connectivity. On a linear nearest-neighbor (LNN) architecture, alternating SWAP matchings give a depth bound of $3n-2$ CNOT layers. We interpret the updates between successive zigzag…",
+     "id": "https://arxiv.org/abs/2612.25005",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.25005",
+     "published": "2026-12-16T05:00:00+00:00",
+     "score": 5.54,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Connectivity-Aware Synthesis for Low-Depth Generation of All Two-Body Parities",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This book chapter introduces fundamental concepts of quantum error correction, explaining how parity checks, encoding, and syndrome extraction protect fragile physical qubits within reliable quantum memories.",
+     "excerpt": "Quantum error correction (QEC) bridges the gap between fragile physical qubits and long-lived logical qubits, providing a feasible framework for fault-tolerant quantum architectures. This chapter introduces the concepts and terminology needed to follow the modern QEC literature, including subsequent chapters. We draw parallels between classical…",
+     "id": "https://arxiv.org/abs/2612.25871",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.25871",
+     "published": "2026-12-16T04:26:33+00:00",
+     "score": 7.39,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "",
+     "title": "Quantum Error Correction for Reliable Quantum Memory",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Researchers built QNDB, a prototype open-source database engine designed to test how quantum algorithms integrate with data storage and querying.",
+     "excerpt": "Quantum algorithms such as Grover search and HHL offer provable asymptotic speedups over classical counterparts, yet few systems attempt to integrate these algorithms with data encoding, fault-tolerant storage, and distributed consensus into a unified database architecture. We explore this design space with QNDB, a proof-of-concept quantum-native…",
+     "id": "https://arxiv.org/abs/2612.25012",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.25012",
+     "published": "2026-12-15T18:09:06+00:00",
+     "score": 7.89,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "Researchers built QNDB, a prototype open-source database engine designed to test how quantum algorithms integrate with data storage and querying. Running on a classical simulator, the system successfully combined data encoding, error-corrected storage, and Grover-accelerated search, matching theoretical speedups.",
+     "title": "QNDB: A Prototype Open-Source Quantum-Native Database Engine for Fault-Tolerant Data Management and Grover-Accelerated Query Processing",
+     "topic": "quantum",
+     "why": "This is a key step toward understanding how future quantum computers might efficiently process large databases."
+    },
+    {
+     "brief": "A new compiler compresses arbitrary Clifford operations into four or fewer native multiqubit gates on a trapped-ion architecture without needing ancilla qubits.",
+     "excerpt": "Quantum Art has announced a new compiler for its trapped-ion quantum architecture that compresses arbitrary Clifford operations into four or fewer native multiqubit gates without using ancilla qubits. This innovation significantly reduces circuit depth and error rates for fault-tolerant workloads like quantum error correction. The breakthrough is…",
+     "id": "https://quantumcomputingreport.com/quantum-art-unveils-clifford-compiler-compressing-arbitrary-operations-to-four-or-fewer-multiqubit-gates",
+     "kind": "news",
+     "link": "https://quantumcomputingreport.com/quantum-art-unveils-clifford-compiler-compressing-arbitrary-operations-to-four-or-fewer-multiqubit-gates/",
+     "published": "2026-12-15T06:13:17+00:00",
+     "score": 6.65,
+     "section": "qec",
+     "sources": [
+      "Quantum Computing Report"
+     ],
+     "summary": "",
+     "title": "Quantum Art Unveils Clifford Compiler Compressing Arbitrary Operations to Four or Fewer Multiqubit Gates",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This study determines how the delay in releasing gate records limits the optimal lifetime of a quantum memory under adversarial attacks.",
+     "excerpt": "A long-range gate can move a qubit out of a region under attack. Yet a record of the gate tells the adversary where to strike next. Here we determine how the delay in releasing these records limits the lifetime of a quantum memory. A controller privately installs a matching of at most $s$ extra pairs on a square grid of $N$ qubits. After each…",
+     "id": "https://arxiv.org/abs/2612.22638",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.22638",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 6.44,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Exponential Lifetime Advantage of Secret Links in Adversarial Quantum Memory",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Selecting better parity-check matrices and syndromes for bit-flipping decoding improves success rates and optimization outcomes in quantum interferometry.",
+     "excerpt": "In decoded quantum interferometry (DQI), the same bit-flipping rule can recover different errors when applied to equivalent parity-check matrices. For binary MAX-XORSAT, an invertible row transformation $H=UA$ preserves the code and the number of syndrome qubits. After measurement, $x=U^Tx'$ recovers an assignment to the original problem. If the…",
+     "id": "https://arxiv.org/abs/2612.21421",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.21421",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 6.14,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Syndrome Representation Selection for Bit-Flipping in Decoded Quantum Interferometry",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Invariant theory for CSS codes is used to derive linear programming bounds, find new magic state distillation methods, and study classical self-dual codes.",
+     "excerpt": "We compute the invariant theory for certain weight enumerators of stabilizer codes on qubits and qutrits with a complete set of transversal Clifford gates. All such codes are CSS codes constructed from two copies of a self-orthogonal binary or ternary code. We use these results for qutrits to show that there are infinitely many codes that distill…",
+     "id": "https://arxiv.org/abs/2612.22713",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.22713",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 5.54,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Applications of invariant theory for CSS codes",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "This study determines the amount of work a quantum engine can extract from monitored system-environment states using a finite quantum memory and measurement records.",
+     "excerpt": "Measuring the environment can leave a system in a pure state without revealing which state it is. We determine how much work an engine can extract from the system given the record and $N$ unmeasured copies of the joint state. For a Haar-random source with system and environment dimensions $a$ and $b$, measuring the stored environments in the same…",
+     "id": "https://arxiv.org/abs/2612.21770",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.21770",
+     "published": "2026-12-15T05:00:00+00:00",
+     "score": 4.94,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Work extraction from monitored quantum trajectories with a finite quantum memory",
+     "topic": "quantum",
+     "why": ""
+    },
+    {
+     "brief": "Scientists studied a new way to protect quantum information from errors using a single trapped ion.",
+     "excerpt": "Encoding logical qubits in high-dimensional qudits provides a mechanism to reduce the resources needed to achieve fault-tolerant error correction. Here, we study the error structure of a $Z$-basis spin-cat encoded in the metastable D$_{5/2}$ manifold of a $^{40}$Ca$^+$ ion. During a bias-preserving maximally-entangling gate, we project a maximum…",
+     "id": "https://arxiv.org/abs/2612.23715",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.23715",
+     "published": "2026-12-15T04:36:14+00:00",
+     "score": 7.7,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv — quantum error correction"
+     ],
+     "summary": "Scientists studied a new way to protect quantum information from errors using a single trapped ion. Their experiments showed that this approach naturally suppresses certain types of errors while allowing for repeated self-correction of others.",
+     "title": "Single-ion logical qubit with strongly biased errors",
+     "topic": "quantum",
+     "why": "Reducing and managing errors efficiently is one of the biggest hurdles in building practical, large-scale quantum computers."
+    },
+    {
+     "brief": "Researchers introduced Banana Codes, a new family of planar quantum error-correcting codes designed to enhance logical qubit density while maintaining local error correction.",
+     "excerpt": "Insider Brief Qedma Quantum Computing researchers have introduced Banana Codes, a family of planar quantum error-correcting codes designed to improve logical qubit density while retaining local error correction. The proposed syndrome-extraction circuits achieve net encoding rates of 25% and approximately 18%, with up to six and four connections…",
+     "id": "https://thequantuminsider.com/2026/12/14/qedma-banana-codes-quantum-error-correction",
+     "kind": "news",
+     "link": "https://thequantuminsider.com/2026/12/14/qedma-banana-codes-quantum-error-correction/",
+     "published": "2026-12-14T15:19:36+00:00",
+     "score": 7.38,
+     "section": "qec",
+     "sources": [
+      "The Quantum Insider"
+     ],
+     "summary": "Researchers introduced Banana Codes, a new family of planar quantum error-correcting codes designed to enhance logical qubit density while maintaining local error correction. Simulations show the approach improves performance metrics significantly compared to older methods.",
+     "title": "Qedma Introduces Banana Codes for Quantum Error Correction",
+     "topic": "quantum",
+     "why": "This could lead to more efficient and compact fault-tolerant quantum computers by packing more usable information into physical qubits."
+    },
+    {
+     "brief": "Researchers studied how moving variational quantum algorithms to early fault-tolerant devices changes circuit execution and parameter optimization using a two-qubit hydrogen molecule case study.",
+     "excerpt": "Moving variational quantum algorithms from noisy intermediate-scale quantum (NISQ) hardware to early fault-tolerant devices changes both how a circuit executes and how its parameters are optimized. We separate these two effects for the variational quantum eigensolver (VQE) on H$_2$ in a minimal basis, an exact two-qubit problem, protected by the…",
+     "id": "https://arxiv.org/abs/2612.17841",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.17841",
+     "published": "2026-12-14T05:00:00+00:00",
+     "score": 7.24,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph",
+      "arXiv cs.AI"
+     ],
+     "summary": "Researchers studied how moving variational quantum algorithms to early fault-tolerant devices changes circuit execution and parameter optimization using a two-qubit hydrogen molecule case study. They found that quantum error protection significantly reduces energy errors and execution bias below specific noise thresholds.",
+     "title": "Logical Encoding, Error Mitigation, and Optimization in Variational Eigensolvers: A Two-Qubit H$_2$ Case Study of the NISQ-to-Early-Fault-Tolerant Transition",
+     "topic": "quantum",
+     "why": "Understanding this transition helps bridge the gap between noisy intermediate-scale quantum devices and fully fault-tolerant hardware."
+    },
+    {
+     "brief": "This paper introduces quantum locally repairable codes derived from strict bicycle codes, enabling efficient single-qudit recovery for large-scale quantum data storage.",
+     "excerpt": "In this paper, we study quantum locally repairable codes (qLRCs), in which any single erased qudit can be recovered from only a few others. qLRCs are a candidate primitive for large-scale quantum data storage. Known qLRC constructions are algebraic (evaluation codes, cyclic or constacyclic codes, algebraic-geometry codes, matrix-product codes…",
+     "id": "https://arxiv.org/abs/2612.17450",
+     "kind": "paper",
+     "link": "https://arxiv.org/abs/2612.17450",
+     "published": "2026-12-14T05:00:00+00:00",
+     "score": 5.84,
+     "section": "qec",
+     "sources": [
+      "arXiv quant-ph"
+     ],
+     "summary": "",
+     "title": "Quantum Locally Repairable Codes from Bicycle Codes",
+     "topic": "quantum",
+     "why": ""
+    }
+   ],
+   "name": "Other QEC work"
+  }
+ ],
+ "id": "2026-W51",
+ "overview": "This week's research features significant progress across decoding algorithms, hardware experiments, and fault-tolerant architecture. Several teams introduced advanced belief-propagation and neural decoders designed to improve real-time performance and lower logical error rates for surface and quantum low-density parity-check codes. On the hardware and experimental front, researchers demonstrated low-overhead logical operations and tested multi-qubit processor architectures on practical workloads. Additionally, new theoretical frameworks refined capacity bounds, noise models, and resource estimates for large-scale fault-tolerant computation.",
+ "start": "2026-12-14",
+ "title": "QEC weekly"
+}
