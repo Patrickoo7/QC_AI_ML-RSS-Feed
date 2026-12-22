@@ -1278,6 +1278,88 @@
   "brief": "We show that lattice surgery operations on generalized surface codes naturally realize algebraic structures such as Hopf and quasi-Hopf algebras, aiding the simulation of gapped topological phases.",
   "date": "2026-12-19"
  },
+ "https://arxiv.org/abs/2612.29525": {
+  "brief": "This study shows that preparing Gottesman-Kitaev-Preskill quantum states only requires enforcing half of their stabilizer conditions if a suitable Gaussian input is used.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.29639": {
+  "brief": "Simulations of hybrid quantum-classical neural networks using tunneling memristors and superconductor-ionic quantum memories demonstrate brain-wave-like synchronization and neuro-inspired spiking patterns.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.29725": {
+  "brief": "Shelob is a routing-level surface code compiler that uses Pauli flow to correctly schedule lattice surgery operations while accounting for merge corrections.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.29786": {
+  "brief": "This study explores decoded quantum interferometry using low-weight dual codewords, finding it can surpass standard simulated annealing but is outperformed by cluster-move-assisted heuristics.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.29823": {
+  "date": "2026-12-22",
+  "summary": "This paper introduces a methodology called NeSyOps that combines neurosymbolic AI—a mix of logical reasoning and machine learning—with large language model agents. By using automated reasoning alongside flexible language models, the approach allows developers to formally verify AI systems to ensure they meet strict safety and industry regulations.",
+  "why": "It provides a practical framework for safely deploying autonomous AI agents in high-stakes, safety-critical industrial environments."
+ },
+ "https://arxiv.org/abs/2612.29847": {
+  "date": "2026-12-22",
+  "summary": "Researchers studied 90 publicly reported cases of real-time AI assistants inferring private data from everyday audio and video, such as recognizing keystroke sounds or handwriting. They found that while these privacy risks rely on well-documented physical side channels, modern AI models make them much easier to exploit using simple prompts.",
+  "why": "It underscores the growing privacy threats posed by multimodal AI models capable of extracting sensitive information from routine physical cues."
+ },
+ "https://arxiv.org/abs/2612.29978": {
+  "brief": "Researchers derive minimum stabilizer lengths and lower bounds for quantum codes implementing addressable transversal phase gates.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.29986": {
+  "date": "2026-12-22",
+  "summary": "Researchers studied a scaling law that predicts logical gate errors based on how frequently quantum error correction rounds are performed. Using simulations of color codes across six distances, they showed that the law accurately describes error rates and helps find the optimal correction interval. This provides a practical way to balance the noise introduced by correction rounds against the accumulation of errors in larger quantum systems.",
+  "why": "It gives quantum computer designers a precise, formulaic way to optimize error correction frequency, which is crucial for building fault-tolerant machines."
+ },
+ "https://arxiv.org/abs/2612.30073": {
+  "brief": "This paper determines which pure magic states yield positive quantum capacity for discrete beam splitters and quantum convolution channels with pure environments.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.30444": {
+  "brief": "Simulations of distributed surface codes across multiple chips show how idle errors, sparse interchip links, and leakage impact logical failure probabilities and memory lifetimes.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.30513": {
+  "brief": "This work analyzes quantum phase estimation samplers for quantum Boltzmann machines, proving error bounds and demonstrating that extended decoding matches exact Gibbs training loss.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.30517": {
+  "date": "2026-12-22",
+  "summary": "Researchers trained a reinforcement-learning AI to adaptively decide when and where to perform error-checking measurements in quantum codes, rather than using fixed schedules. Using a custom graph neural network called STGNN-D to process sparse data, the method reduced logical error probabilities by about 30% while performing measurements on only 17% of stabilizers.",
+  "why": "This approach significantly boosts the reliability of quantum data storage while reducing the operational overhead of error correction."
+ },
+ "https://arxiv.org/abs/2612.30554": {
+  "brief": "Researchers repurpose standard randomized benchmarking to measure the memory capacity of a quantum computer's environment by analyzing signal decays beyond simple oscillations.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.30645": {
+  "brief": "This paper establishes new Singleton-like bounds and constructs optimal stabilizer codes for quantum rank-metric codes using rank-distance properties.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.30843": {
+  "brief": "The BLT decoder combines loss-aware belief propagation with neural networks to achieve real-time, low-latency sliding-window decoding on neutral-atom quantum processors with atom loss.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.30962": {
+  "date": "2026-12-22",
+  "summary": "Researchers evaluated whether code language models can effectively prioritize which unconfirmed software functions security reviewers should inspect first based on urgency. Testing four code models on 120 vulnerable code pairs showed no statistically significant positive alignment with true urgency ranking compared to random baselines.",
+  "why": "This demonstrates current limitations in using code LLMs for security-review prioritization and highlights the need for ranking-native AI methods."
+ },
+ "https://arxiv.org/abs/2612.31036": {
+  "brief": "The anchored forced gap method improves decoder confidence in quantum LDPC codes by retaining baseline corrections and weighting competing candidates, significantly reducing logical error rates.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.31101": {
+  "brief": "This study analyzes how measurement order and clustering affect the minimum number of noisy syndrome extraction rounds required for quantum error correction.",
+  "date": "2026-12-22"
+ },
+ "https://arxiv.org/abs/2612.31343": {
+  "date": "2026-12-22",
+  "summary": "Researchers demonstrated multi-round quantum error correction in a silicon-based processor using three different error-correcting codes. By dynamically reconfiguring connections and converting detected leaks into simpler erasure errors, they successfully suppressed logical errors to fewer than one per million rounds. These results prove that manufacturable silicon qubit arrays can support flexible, repeated error correction.",
+  "why": "This is a major step toward scalable quantum computing, showing that silicon chips—which are easier to manufacture at scale—can handle complex error correction tasks."
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -1292,6 +1374,11 @@
   "date": "2026-12-06",
   "summary": "The creators of FantasticML built an expert-verified benchmark of 48 active research tasks to measure machine learning progress reliably. Testing frontier AI agents on these tasks showed that while they can surpass human state-of-the-art performance, they mostly reuse existing techniques rather than deeply diagnosing flaws.",
   "why": "It addresses the lack of trustworthy verification in empirical machine learning, offering a clearer picture of how well AI models can actually automate research."
+ },
+ "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence": {
+  "date": "2026-12-22",
+  "summary": "Researchers introduced Projection Healing, a runtime defense mechanism that detects memory degradation caused by high-energy particles and repairs neural network weights and activations. Tested on commodity hardware, this technique doubles the survivability of deep learning models running in high-radiation environments like space or nuclear reactors.",
+  "why": "This enables reliable deployment of advanced neural networks in hostile, high-radiation environments where hardware is prone to bit-flipping failures."
  },
  "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity": {
   "date": "2026-11-04",
@@ -1868,6 +1955,11 @@
   "summary": "Paris-based quantum startup C12 reported three major milestones in developing its carbon nanotube spin-qubit technology, including low charge noise and high coherence. At the same time, the company exited France's PROQCIMA sovereign quantum program because its next major hardware demonstration timeline does not align with the program's Phase 1 deadlines.",
   "why": "It highlights both technical progress in alternative qubit materials and the shifting strategic partnerships in national quantum development programs."
  },
+ "https://quantumcomputingreport.com/canada-announces-proposed-200m-cad-139-2m-usd-phase-2-of-the-canadian-quantum-champions-program": {
+  "date": "2026-12-22",
+  "summary": "Canada proposed a $200 million CAD Phase 2 for its Quantum Champions Program to help domestic quantum hardware companies build fault-tolerant systems. Run through the Defence Industrial Strategy, the funding targets previous participants who have met technical milestones. The initiative is designed to keep quantum manufacturing, talent, and intellectual property within Canada.",
+  "why": "It highlights continued government investment in scaling fault-tolerant quantum hardware and retaining sovereign technology capabilities."
+ },
  "https://quantumcomputingreport.com/cnrs-physics-laboratories-awarded-two-erc-consolidator-grants-for-chiral-spin-photon-interfaces-and-quantum-matter-dynamics": {
   "date": "2026-12-13",
   "summary": "Two researchers from CNRS Physics-affiliated laboratories received 2026 ERC Consolidator Grants worth up to €2 million each over five years. The funding will support the CONTROL project on chiral spin-photon interfaces and the DEEP-Q project studying out-of-equilibrium quantum matter dynamics.",
@@ -1907,6 +1999,11 @@
   "date": "2026-11-30",
   "summary": "Researchers analyzed the practicality of using quantum computers to train neural networks and found major roadblocks. They discovered that the overhead costs of data preparation, readout, and processing currently hinder practical quantum machine learning applications.",
   "why": "This research realistically outlines the current hardware and algorithmic hurdles that must be overcome before quantum machine learning becomes viable."
+ },
+ "https://quantumcomputingreport.com/google-org-and-google-quantum-ai-award-16-academic-projects-targeting-early-fault-tolerant-algorithms-and-qpu-security": {
+  "date": "2026-12-22",
+  "summary": "Google.org and Google Quantum AI have awarded 16 academic projects up to $100,000 each to support research in early fault-tolerant quantum algorithms and QPU (Quantum Processing Unit) security. The grants involve 25 researchers across 17 institutions worldwide focusing on error mitigation and cloud-based quantum processor isolation.",
+  "why": "This funding helps academic teams solve foundational stability and security challenges needed for practical quantum computers."
  },
  "https://quantumcomputingreport.com/google-quantum-ai-and-mit-announce-first-commercial-on-premises-quantum-computer-deployment-at-mits-quantum-systems-laboratory": {
   "date": "2026-12-12",
@@ -2047,6 +2144,11 @@
   "date": "2026-12-05",
   "summary": "ParityQC, Pasqal, and Thales Nederland launched the 36-month CoPaNA project backed by a €4 million European Defence Fund grant. The partnership aims to build an architectural blueprint for scalable, fault-tolerant neutral-atom quantum computers tailored for defense simulations and cybersecurity. Pasqal will handle hardware, ParityQC will provide architecture and error correction, and Thales will define the use cases.",
   "why": "This collaboration accelerates the development of fault-tolerant neutral-atom quantum systems for high-stakes security and defense applications."
+ },
+ "https://quantumcomputingreport.com/pasqal-and-fpt-corporation-sign-seven-year-agreement-to-deploy-140-qubit-orion-gamma-system-in-vietnam": {
+  "date": "2026-12-22",
+  "summary": "Pasqal and FPT Corporation have agreed to install Vietnam's first 100+ qubit quantum computer, a 140-qubit Orion Gamma system, at the FPT AI Factory by 2027. The system will combine quantum hardware with traditional graphics processing units to provide quantum computing services across Asia. It will be used for industrial optimization and materials simulation.",
+  "why": "This partnership expands the global reach of commercial quantum hardware, bringing advanced quantum services to the Asian market."
  },
  "https://quantumcomputingreport.com/planqc-announces-first-stage-of-series-b-financing-co-led-by-scaleup-europe-fund-artal-group-and-firgun-ventures": {
   "date": "2026-12-07",
@@ -2461,6 +2563,11 @@
   "date": "2026-12-21",
   "summary": "Datasette Lite, a tool that runs data exploration entirely in the browser using WebAssembly, is now available as an npm package and reusable Web Component. A new configuration tool also provides a user interface to generate the HTML needed to embed custom data views anywhere.",
   "why": "This makes it much easier for developers to embed self-contained data analysis tools directly into their own websites."
+ },
+ "https://simonwillison.net/2026/Dec/21/claude-5-6": {
+  "date": "2026-12-22",
+  "summary": "Anthropic released Claude Sonnet 5.6 and Claude Opus 5.6 with major capability upgrades at the same price and doubled usage limits for subscribers. Simultaneously, Anthropic announced new restrictions blocking these models from assisting with LLM pretraining research to prevent the unmonitored discovery of self-improvement algorithms.",
+  "why": "This highlights growing safety concerns regarding recursive self-improvement and how AI lab restrictions impact AI research access."
  },
  "https://simonwillison.net/2026/Dec/4/november": {
   "date": "2026-12-05",
@@ -3017,6 +3124,11 @@
   "summary": "Startups are paying doctors $500 an hour to interview and create AI clones of themselves. Drug companies can then use these digital clones for market research instead of interviewing real physicians.",
   "why": "This offers pharmaceutical companies a cheaper and faster alternative for studying prescription habits."
  },
+ "https://technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead": {
+  "date": "2026-12-22",
+  "summary": "Anthropic recently released over 250 unproven scientific hypotheses generated by its Claude AI model after analyzing genomic data across various topics like shark genes and autoimmune diseases. This demonstration highlights the growing capability of AI to autonomously propose new ideas in biological research.",
+  "why": "It points toward a shifting landscape in biology where AI actively generates scientific conjectures, signaling potential major changes for researchers."
+ },
  "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048": {
   "date": "2026-10-30",
   "summary": "Alice & Bob calculated that its cat-qubit architecture requires 22,593 qubits to run Shor's algorithm and break RSA-2048 encryption. This sets a new record for the lowest total quantum resources needed, using 40 times fewer physical qubits than a recent estimate by Google Quantum AI.",
@@ -3452,6 +3564,21 @@
   "summary": "Researchers demonstrated the ability to control electron spins inside engineered fluorescent proteins living within human cells at room temperature. They accomplished this by translating short-lived quantum states into longer-lasting chemical changes detectable via fluorescence.",
   "why": "This technique marks a step toward creating genetically encoded quantum sensors that can operate inside biological environments."
  },
+ "https://thequantuminsider.com/2026/12/21/ai-change-testing-post-quantum-cryptography": {
+  "date": "2026-12-22",
+  "summary": "This opinion piece discusses how the rise of advanced artificial intelligence creates a need for stress-testing new post-quantum cryptography (PQC) standards. As organizations race to adopt PQC to guard against quantum computer threats, AI is becoming an important factor to consider in security evaluations.",
+  "why": "It highlights the evolving intersection of AI capabilities and cybersecurity preparations for the post-quantum era."
+ },
+ "https://thequantuminsider.com/2026/12/21/germany-launches-9-million-quantum-communication-project-orqa": {
+  "date": "2026-12-22",
+  "summary": "Germany's BMFTR is providing approximately €9 million to fund a four-year quantum communication project called OrQa. A consortium of 13 universities and research institutions will work together to move research results into practical applications and overcome barriers in technology transfer.",
+  "why": "The initiative aims to unify Germany's quantum communication ecosystem and accelerate the real-world deployment of secure quantum networks."
+ },
+ "https://thequantuminsider.com/2026/12/21/india-first-domestically-designed-quantum-chip-amaravati": {
+  "date": "2026-12-22",
+  "summary": "Andhra Pradesh is set to unveil India's first domestically designed quantum chip at an upcoming event in Vijayawada. The event will also feature announcements regarding quantum chip manufacturing, software, cybersecurity, and secure communications from the Amaravati Quantum Valley. This marks a milestone in India's domestic quantum technology development.",
+  "why": "It represents a significant step forward for India's national quantum capabilities and homegrown chip manufacturing."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -3561,6 +3688,11 @@
   "date": "2026-12-21",
   "summary": "OpenAI announced it has solved a notoriously difficult Millennium Prize problem in mathematics that has stumped experts for decades. If verified, this achievement marks another major milestone for AI in complex scientific reasoning.",
   "why": "It demonstrates AI's growing capability to tackle fundamental, long-standing challenges in advanced mathematics."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions": {
+  "date": "2026-12-22",
+  "summary": "Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6, highlighting them as smarter models tailored for daily coding and professional tasks. However, the release was overshadowed by prior announcements that Anthropic is blocking these models from assisting with advanced AI research.",
+  "why": "It shows how commercial AI model releases are increasingly tied to controversial safety restrictions on AI capability research."
  },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
@@ -3701,5 +3833,10 @@
   "date": "2026-12-20",
   "summary": "A weekly recommendation guide featured various cultural and technological highlights from 2026, including reading material about Mira Murati and artificial intelligence computers. It serves as a curated list of notable media and trends.",
   "why": "It captures the cultural conversation and shifting public interest around artificial intelligence hardware and figures."
+ },
+ "https://theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration": {
+  "date": "2026-12-22",
+  "summary": "Instinct has partnered with Amazon to become the first third-party personal AI assistant with approved access to include Amazon listings in its product recommendations. This comes after Amazon previously blocked other shopping agents, such as Meta's Muse, from its platform.",
+  "why": "It represents a major breakthrough for third-party AI shopping assistants in gaining official entry into walled e-commerce ecosystems."
  }
 }
