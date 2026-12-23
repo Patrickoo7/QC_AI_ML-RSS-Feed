@@ -1360,6 +1360,121 @@
   "summary": "Researchers demonstrated multi-round quantum error correction in a silicon-based processor using three different error-correcting codes. By dynamically reconfiguring connections and converting detected leaks into simpler erasure errors, they successfully suppressed logical errors to fewer than one per million rounds. These results prove that manufacturable silicon qubit arrays can support flexible, repeated error correction.",
   "why": "This is a major step toward scalable quantum computing, showing that silicon chips—which are easier to manufacture at scale—can handle complex error correction tasks."
  },
+ "https://arxiv.org/abs/2612.31381": {
+  "brief": "This paper experimentally benchmarks measurement-based and measurement-free quantum error correction approaches on IBM superconducting processors, highlighting recovery ordering as a key design factor.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.31502": {
+  "brief": "A new protocol controls intrinsic nuclear spins in diamond nitrogen-vacancy centers using microwave pulses, aiding the development of scalable hybrid quantum processors.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.31537": {
+  "date": "2026-12-23",
+  "summary": "Researchers developed a privacy-focused virtual counselor system for substance use screening that uses strict system rules instead of autonomous artificial intelligence decision-making. The setup achieved high protocol and crisis-detection accuracy in simulations while keeping patient data secure using temporary, non-permanent memory storage and a visual avatar for interaction.",
+  "why": "This approach could safely expand access to behavioral health support by addressing both privacy worries and the clinical unreliability of conversational models."
+ },
+ "https://arxiv.org/abs/2612.32459": {
+  "brief": "Researchers derived phase-error budgets for decoy-state quantum key distribution receivers storing qubits under temporally correlated noise, evaluating different dynamical decoupling sequences.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.32878": {
+  "date": "2026-12-23",
+  "summary": "A new mathematical framework was developed to reconstruct quantum states, entanglement, and correlations directly from normalized probability records of experimental measurements. By using symmetry, compatibility, and specific product laws, the approach recovers finite-dimensional quantum behaviors and accurately preserves separability and entanglement across partitions.",
+  "why": "It deepens our theoretical understanding of how separate laboratories can consistently describe shared quantum systems using statistical data."
+ },
+ "https://arxiv.org/abs/2612.32961": {
+  "brief": "This paper maps generalized bicycle quantum error correction codes to hardware-constrained spin-qubit railway architectures, presenting efficient schedules for syndrome extraction and logical gates.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.33396": {
+  "brief": "This paper analyzes measurement limits and introduces a Segal-Bargmann framework for efficiently reconstructing bosonic quantum states using sparse parity scans.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.33468": {
+  "brief": "This paper constructs new quantum stabilizer codes from bivariate polynomials and trace maps, yielding numerous distance-optimal codes and several new codes that surpass previous records.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.33589": {
+  "brief": "Researchers develop a theoretical framework for a passive beam splitter in a delayed coherent feedback loop, showing how propagation delays create memory effects useful for quantum control.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.33713": {
+  "brief": "Researchers constructed a new family of five-dimensional fracton stabilizer codes that achieve thermal stability and subextensively growing ground-state degeneracy.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.33759": {
+  "brief": "This work demonstrates fault-tolerant logical state teleportation between a color code and a surface code on a superconducting quantum processor.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.33981": {
+  "brief": "This paper presents a fast, code-agnostic neural decoder called the Generalized Sparse Mamba Decoder that processes sparse detection events in real time across various quantum error-correcting codes.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.34269": {
+  "brief": "Researchers proved strict mathematical limits on how long a local Hamiltonian in two or more dimensions can passively protect a quantum memory against thermal noise.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.34378": {
+  "brief": "This study proves that deterministic quantum error correction protocols cannot achieve optimal entanglement fidelity for unknown noise without incurring exponential costs or prior noise information.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.34430": {
+  "brief": "This paper introduces a neural pre-decoding framework that verifies syndrome patterns using localized subgraphs to lower logical error rates and reduce decoding overhead.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.34730": {
+  "date": "2026-12-23",
+  "summary": "Researchers investigated how to build better graph foundation models—artificial intelligence systems that process relationship-based data across different domains—by changing the training pipeline. They introduced DISPEL, a method that converts continuous data features into discrete tokens before training and delays graph propagation steps until downstream adaptation, preventing structural errors from spreading.",
+  "why": "This strategy improves how well graph foundation models can transfer knowledge and generalize across entirely different fields of data."
+ },
+ "https://arxiv.org/abs/2612.35012": {
+  "brief": "A new free energy estimator for decoding (FEED) approximates optimal decoding performance for quantum LDPC codes by estimating free energies of fault configurations.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.35071": {
+  "brief": "This paper presents Theseus, an architectural design for a continuously operating fault-tolerant quantum memory using neutral atoms, achieving linear scaling of service time with code distance.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.35095": {
+  "brief": "This work develops an optical framework for encrypted quantum cloning using Gottesman-Kitaev-Preskill states to securely distribute quantum information among multiple receivers.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.35106": {
+  "date": "2026-12-23",
+  "summary": "Researchers analyzed records of failed AI searches on math problems and found that they yielded rigorous mathematical discoveries missed by the original goals. By completing these failed attempts, they obtained machine-verified formulas and bounds, such as improving bounds for the quantitative Steinitz and Helly problems.",
+  "why": "This shows that analyzing failed computational searches can unexpectedly unlock valuable mathematical insights and rigorous proofs."
+ },
+ "https://arxiv.org/abs/2612.35136": {
+  "date": "2026-12-23",
+  "summary": "Scientists developed a fast, GPU-accelerated decoder called Sieving-GRAND for specific quantum error-correcting codes, adapting a search-based method originally used in classical computing. Tested on various noise models, the new decoder achieves error rates competitive with traditional methods while running up to two orders of magnitude faster.",
+  "why": "Accelerating the decoding process removes a critical bottleneck that currently slows down fault-tolerant quantum computation."
+ },
+ "https://arxiv.org/abs/2612.35142": {
+  "date": "2026-12-23",
+  "summary": "Researchers studied how to investigate security incidents in autonomous multi-agent artificial intelligence systems when remaining records are incomplete, false, or lack clear causes. They formulated mathematical and forensic rules to determine when surviving evidence can or cannot distinguish between different competing event histories.",
+  "why": "This framework helps forensic investigators accurately assess blame and failures in complex, interconnected artificial intelligence networks."
+ },
+ "https://arxiv.org/abs/2612.35166": {
+  "brief": "Researchers built a hybrid surface-code decoder combining a local matcher and a small neural network, achieving fast FPGA execution times and high accuracy.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.35183": {
+  "brief": "A new belief-propagation decoder variant called Envelope-BP effectively handles atom losses and Pauli errors in high-rate quantum LDPC codes.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.35351": {
+  "brief": "This paper extends the contextual subspace method to fault-tolerant quantum computing, reducing the qubit resources needed to compute molecular ground-state energies.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.35432": {
+  "brief": "This paper introduces an adaptive quantum circuit that approximates the $n$-qubit quantum Fourier transform using an asymptotically optimal linear number of elementary quantum operations.",
+  "date": "2026-12-23"
+ },
+ "https://arxiv.org/abs/2612.35472": {
+  "date": "2026-12-23",
+  "summary": "Researchers proposed a scheduling framework to manage probabilistic photon-based connections in modular quantum computers running advanced error-correction codes. By treating measurement tasks as a graph-coloring problem and testing different switching strategies, the system improves synchronization across quantum modules.",
+  "why": "This helps overcome a major hurdle in scaling quantum computers by efficiently handling the unpredictable nature of photon-based links between quantum modules."
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -1384,6 +1499,11 @@
   "date": "2026-11-04",
   "summary": "Google Antigravity introduces new Cheminformatics Skills designed to accelerate drug discovery. The tools help search chemical compounds and propose novel rigidified macrocycles (large ring-shaped molecules often used in drug design).",
   "why": "This could streamline the early stages of pharmaceutical research by automating complex molecular design workflows."
+ },
+ "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents": {
+  "date": "2026-12-23",
+  "summary": "An early assessment was conducted on Google DeepMind's built-in security oversight agent designed for AI agents. The tool aims to provide real-time security monitoring for autonomous AI systems.",
+  "why": "As autonomous AI agents become more prevalent, real-time security oversight is critical for preventing misuse and ensuring safe operation."
  },
  "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents": {
   "date": "2026-11-26",
@@ -1474,6 +1594,11 @@
   "date": "2026-12-03",
   "summary": "OpenAI's proactive assistant feature, Dots, is now available worldwide for ChatGPT Plus subscribers. It helps users manage everyday tasks, work across various apps, and assist both at home and at work.",
   "why": "This broadens user access to advanced AI assistant capabilities that were previously restricted to higher pricing tiers."
+ },
+ "https://openai.com/index/chatgpt-financial-services-updates": {
+  "date": "2026-12-23",
+  "summary": "A new version of ChatGPT for Financial Services powered by GPT-6.3 Astra has been introduced. It features enhanced financial reasoning and search capabilities, along with company screening tools and expanded financial data.",
+  "why": "This update tailors advanced AI capabilities specifically to the complex data and analytical needs of the financial sector."
  },
  "https://openai.com/index/enterprise-ai-in-2027": {
   "date": "2026-12-16",
@@ -1765,6 +1890,11 @@
   "summary": "Physicists have been developing more precise clocks for advanced timekeeping and fundamental physics research. A new crystal-based nuclear clock has achieved a sustained 30-hour operation, improving upon conventional atomic clocks that rely on electron transitions.",
   "why": "This level of stability in nuclear clocks could significantly enhance precision measurement capabilities for science and technology."
  },
+ "https://phys.org/news/2026-12-crystals-chip-rhythm.html": {
+  "date": "2026-12-23",
+  "summary": "Researchers placed multiple semiconductor chip-based time crystals—matter that constantly oscillates without being driven—close together to observe their interactions. They found that the crystals sense each other and synchronize into a shared rhythm, with laser power controlling how their rotations align.",
+  "why": "This demonstrates how macroscopic quantum-like states can interact and coordinate, opening up possibilities for complex multi-crystal systems."
+ },
  "https://phys.org/news/2026-12-extreme-cold-advance-paves-interconnected.html": {
   "date": "2026-12-18",
   "summary": "Researchers at Chalmers University of Technology in Sweden have achieved a technical advance in extreme cold conditions. This development helps pave the way for connecting multiple quantum computers into integrated networks.",
@@ -1804,6 +1934,11 @@
   "date": "2026-12-10",
   "summary": "Researchers successfully tested a three-user quantum communication network across 79 miles of standard optical fiber using just a single laser. The setup avoids complicated stabilization methods, making long-distance quantum networks simpler and cheaper to build.",
   "why": "This simplifies the hardware requirements for secure quantum communication, bringing practical long-distance quantum networks closer to reality."
+ },
+ "https://phys.org/news/2026-12-laser-permanently-diamond-surfaces-tune.html": {
+  "date": "2026-12-23",
+  "summary": "University of Basel researchers showed that laser light can permanently alter and control the chemical properties of diamond surfaces. This technique allows for precise tuning of tiny defects within the diamond.",
+  "why": "It could pave the way for the development of more powerful quantum technologies by manipulating diamond-based defects."
  },
  "https://phys.org/news/2026-12-midpoint-amplifier-key-barrier-distance.html": {
   "date": "2026-12-05",
@@ -1904,6 +2039,11 @@
   "date": "2026-12-12",
   "summary": "Since the beginning of December, artificial intelligence models have successfully solved major open questions across various advanced mathematical fields including analysis, topology, algebraic geometry, and number theory. This rapid progress highlights the growing capability of AI to tackle complex theoretical mathematics.",
   "why": "It highlights a significant leap in AI reasoning capabilities, showing they can now contribute to frontier-level mathematical research."
+ },
+ "https://quantumcomputingreport.com/448th-supply-chain-management-wing-quantum-research-sciences-and-ibm-achieve-historic-milestone-deployment-of-the-worlds-first-commercial-quantum-computing-solution": {
+  "date": "2026-12-23",
+  "summary": "The U.S. Air Force, Quantum Research Sciences, and IBM announced the deployment of what is described as the world's first operational commercial quantum computing solution. The technology is being used to predict spare-parts demand and optimize buy-and-repair decisions for supply chain management.",
+  "why": "This marks a rare milestone of quantum computing moving out of the lab and into real-world operational use for logistics and decision-making."
  },
  "https://quantumcomputingreport.com/abu-dhabi-launches-government-post-quantum-readiness-program-with-quantumgate-as-uae-transitions-over-15-of-critical-infrastructure": {
   "date": "2026-12-09",
@@ -2050,6 +2190,11 @@
   "summary": "IBM Research developed a new quantum factoring algorithm that cuts the required logical qubits and Toffoli gates by more than 50% for structured integers. By using techniques like modular-reduction preprocessing, the method can factor 960-bit integers in minutes to hours instead of decades.",
   "why": "This major reduction in resource costs brings practical quantum advantage for specific mathematical problems much closer to reality."
  },
+ "https://quantumcomputingreport.com/ibm-silicon-spin-qubit-team-demonstrates-multi-code-qec-and-sub-ppm-repetition-codes-on-18-qubit-processor": {
+  "date": "2026-12-23",
+  "summary": "IBM's Silicon Spin Qubit Team used an 18-qubit silicon processor and a cryogenic controller to run multi-round quantum error correction. By managing errors and leakage, they achieved very low logical error rates on specific repetition codes. However, further scaling will require hardware improvements like better isotopic purity and faster measurements.",
+  "why": "This demonstrates important progress in making silicon-based quantum processors more reliable through error correction."
+ },
  "https://quantumcomputingreport.com/idemia-secure-transactions-and-ionq-validate-qkd-interoperability-with-idemia-sphere-cybersecurity-platform": {
   "date": "2026-11-25",
   "summary": "IDEMIA Secure Transactions and IonQ successfully tested how IonQ's Quantum Key Distribution systems work with the IDEMIA Sphere cybersecurity platform. This integration lets companies manage quantum-generated encryption keys using their current security workflows and hardware.",
@@ -2189,6 +2334,11 @@
   "date": "2026-12-18",
   "summary": "Delft-based startup QphoX has raised a €25 million ($29 million USD) Series A funding round to develop optical quantum interconnects. The company builds quantum transducers that translate microwave signals into optical photons, enabling different quantum processors to communicate over standard optical fibers.",
   "why": "This technology is crucial for scaling quantum computing power by linking multiple separate quantum processors into a unified network."
+ },
+ "https://quantumcomputingreport.com/qtrex-quantum-closes-16m-gis-acquisition-launches-monolith-platform-and-expands-u-s-israeli-and-japanese-partnerships": {
+  "date": "2026-12-23",
+  "summary": "QTREX Quantum acquired Global Inkjet Systems for $16 million to control its production pipeline and commercially launched its Quantum Monolith Platform for cryogenic devices. The company also expanded its international presence through new research and distribution partnerships in the U.S., Israel, and Japan.",
+  "why": "It highlights growing commercial investment and global collaboration in the hardware supply chain necessary for scaling quantum technologies."
  },
  "https://quantumcomputingreport.com/quamcore-raises-34-million-series-a-1-to-accelerate-128-qubit-cryogenic-processor-roadmap-to-2027": {
   "date": "2026-12-16",
@@ -2388,6 +2538,10 @@
   "date": "2026-12-19",
   "summary": "Zapata Quantum released a live dashboard called the Q-Day Clock, which estimates that standard encryption methods like elliptic-curve cryptography and RSA-2048 could be cracked by 2030 and 2031, respectively. The tool continuously updates these timelines using real-time hardware roadmaps and cryptanalysis research.",
   "why": "It helps enterprises plan and prioritize their transition to post-quantum cryptography before current encryption standards become vulnerable."
+ },
+ "https://quantumcomputingreport.com/zurich-instruments-to-supply-zqcs-control-system-with-real-time-branching-for-150-qubit-uk-proqure-testbed": {
+  "brief": "Zurich Instruments will provide a quantum control system supporting real-time branching for IQM's 150-qubit superconducting testbed in the UK.",
+  "date": "2026-12-23"
  },
  "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings": {
   "date": "2026-12-12",
@@ -3129,6 +3283,11 @@
   "summary": "Anthropic recently released over 250 unproven scientific hypotheses generated by its Claude AI model after analyzing genomic data across various topics like shark genes and autoimmune diseases. This demonstration highlights the growing capability of AI to autonomously propose new ideas in biological research.",
   "why": "It points toward a shifting landscape in biology where AI actively generates scientific conjectures, signaling potential major changes for researchers."
  },
+ "https://technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered": {
+  "date": "2026-12-23",
+  "summary": "The article discusses the historical context of autonomous scientific discovery, highlighting 'Adam,' the first robot designed for independent scientific research using mechanical arms and an AI brain. Back in the mid-2000s, Adam successfully studied yeast genetics.",
+  "why": "It highlights the early foundations of automated, AI-driven scientific experimentation that paves the way for modern AI research assistants."
+ },
  "https://thequantuminsider.com/2026/10/29/alice-bob-22593-qubits-break-rsa-2048": {
   "date": "2026-10-30",
   "summary": "Alice & Bob calculated that its cat-qubit architecture requires 22,593 qubits to run Shor's algorithm and break RSA-2048 encryption. This sets a new record for the lowest total quantum resources needed, using 40 times fewer physical qubits than a recent estimate by Google Quantum AI.",
@@ -3578,6 +3737,21 @@
   "date": "2026-12-22",
   "summary": "Andhra Pradesh is set to unveil India's first domestically designed quantum chip at an upcoming event in Vijayawada. The event will also feature announcements regarding quantum chip manufacturing, software, cybersecurity, and secure communications from the Amaravati Quantum Valley. This marks a milestone in India's domestic quantum technology development.",
   "why": "It represents a significant step forward for India's national quantum capabilities and homegrown chip manufacturing."
+ },
+ "https://thequantuminsider.com/2026/12/22/canada-quantum-champions-program-phase-2-200-million": {
+  "date": "2026-12-23",
+  "summary": "Canada announced the second phase of its Quantum Champions Program, proposing up to $200 million in funding. The initiative supports domestic quantum computing companies in advancing toward fault-tolerant systems and strengthening national technology capabilities.",
+  "why": "This substantial government funding aims to accelerate the commercial and technical development of Canada's domestic quantum industry."
+ },
+ "https://thequantuminsider.com/2026/12/22/infleqtion-agrees-acquire-rydberg-technologies": {
+  "date": "2026-12-23",
+  "summary": "Infleqtion has signed an agreement to acquire Rydberg Technologies and its Berlin affiliate, Rydberg Photonics. The merger combines their expertise in Rydberg atom-based sensing to create smaller radio-frequency receivers for commercial and defense uses.",
+  "why": "This acquisition strengthens Infleqtion's capabilities in quantum radio-frequency sensing."
+ },
+ "https://thequantuminsider.com/2026/12/22/merlin-cyber-keyfactor-federal-pqc-readiness": {
+  "date": "2026-12-23",
+  "summary": "Merlin Cyber and Keyfactor have formed a partnership to assist U.S. federal agencies in transitioning to post-quantum cryptography. The collaboration integrates Keyfactor's cryptographic discovery tools with Merlin Cyber's federal security expertise.",
+  "why": "It helps government agencies prepare their security systems to withstand future threats from quantum computers."
  },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
