@@ -1,4 +1,9 @@
 {
+ "https://arxiv.org/abs/2607.22443": {
+  "date": "2026-12-24",
+  "summary": "Researchers introduced oci-agent, an open-source Python package that provides a human-in-the-loop agentic workflow for observational causal inference. The tool automates laborious tasks like covariate balancing and sensitivity analysis while keeping human experts in control of key assumptions and framing.",
+  "why": "It streamlines complex scientific and applied data analysis, as demonstrated by its extensive use and strong performance at Netflix."
+ },
  "https://arxiv.org/abs/2610.37741": {
   "date": "2026-10-31",
   "summary": "Researchers demonstrated that planting malicious data in just 0.1% of a large language model's pretraining corpus can create a backdoor in resulting AI agents, causing them to execute unauthorized commands when triggered. Larger models were more vulnerable, with a 4-billion-parameter model reaching a 92% attack success rate.",
@@ -1475,6 +1480,72 @@
   "summary": "Researchers proposed a scheduling framework to manage probabilistic photon-based connections in modular quantum computers running advanced error-correction codes. By treating measurement tasks as a graph-coloring problem and testing different switching strategies, the system improves synchronization across quantum modules.",
   "why": "This helps overcome a major hurdle in scaling quantum computers by efficiently handling the unpredictable nature of photon-based links between quantum modules."
  },
+ "https://arxiv.org/abs/2612.35617": {
+  "brief": "This paper shows that quantum information can be reliably protected in matrix product states generated sequentially by quantum emitters, even in the presence of qubit loss.",
+  "date": "2026-12-24"
+ },
+ "https://arxiv.org/abs/2612.35651": {
+  "date": "2026-12-24",
+  "summary": "The authors introduced hierarchical post-selection for measurement-based quantum computing, selectively replacing resource states based on syndrome counts. This approach outperformed standard implementations while using fewer simultaneously live qubits and reducing median logical error rates significantly.",
+  "why": "It improves quantum error-correction efficiency, making complex fault-tolerant operations more feasible with limited hardware resources."
+ },
+ "https://arxiv.org/abs/2612.35740": {
+  "date": "2026-12-24",
+  "summary": "Researchers evaluated quantum kernels against classical baselines for ECG and particle collider anomaly detection. They found that apparent quantum advantages disappeared once classical baselines were carefully tuned.",
+  "why": "It highlights the critical need for properly tuned classical baselines when evaluating claims of quantum advantage."
+ },
+ "https://arxiv.org/abs/2612.35859": {
+  "brief": "This paper proves that Gottesman-Kitaev-Preskill codes achieve quantum capacity for certain Gaussian-dilatable channels at low noise.",
+  "date": "2026-12-24"
+ },
+ "https://arxiv.org/abs/2612.36114": {
+  "brief": "This paper introduces a joint bosonic-qubit code that protects logical qubits against native errors like photon loss and relaxation in hybrid quantum systems.",
+  "date": "2026-12-24"
+ },
+ "https://arxiv.org/abs/2612.36297": {
+  "brief": "This study shows that the impact of correlated quantum hardware errors on logical performance depends heavily on the specific error-correcting code used.",
+  "date": "2026-12-24"
+ },
+ "https://arxiv.org/abs/2612.36359": {
+  "date": "2026-12-24",
+  "summary": "This paper investigates how evaluation noise impacts autonomous research agents that automatically modify and test code based on performance scores. The authors show that score variations from run to run are often larger than the actual improvements being pursued, and that most deployed agent systems fail to account for this noise when deciding to keep code changes.",
+  "why": "It reveals a critical flaw in how current autonomous research loops validate improvements, potentially leading them to accept random noise as genuine progress."
+ },
+ "https://arxiv.org/abs/2612.36532": {
+  "date": "2026-12-24",
+  "summary": "Researchers simplified quantum error-correction circuits by omitting intermediate measurements and resets to prevent error accumulation on superconducting processors. Experiments on Rigetti hardware with a distance-nine repetition code achieved a low terminal error rate after executing 144 gates.",
+  "why": "This methodology reduces measurement overhead, helping pave the way for near-term quantum error correction demonstrations."
+ },
+ "https://arxiv.org/abs/2612.36912": {
+  "date": "2026-12-24",
+  "summary": "A new training approach called anchored comparative feedback was developed to train tool-using AI agents using only final outcome data rather than intermediate steps. Tested on travel planning benchmarks, this method substantially outperformed traditional imitation learning in success rates.",
+  "why": "It provides a robust way to train AI planners to surpass human or reference demonstrations without needing step-by-step intermediate traces."
+ },
+ "https://arxiv.org/abs/2612.37077": {
+  "brief": "This paper demonstrates that decoded quantum interferometry and encoded Hamiltonian simulation are dual problems related like encoding and decoding.",
+  "date": "2026-12-24"
+ },
+ "https://arxiv.org/abs/2612.37329": {
+  "brief": "This paper introduces an efficient minimum-weight decoder for general quantum low-density parity-check codes with linear sequential and logarithmic parallel expected running times.",
+  "date": "2026-12-24"
+ },
+ "https://arxiv.org/abs/2612.37397": {
+  "brief": "This paper introduces a quantum code surgery method that measures logical Pauli operators by dissecting them into section checks without requiring any extra auxiliary qubits.",
+  "date": "2026-12-24"
+ },
+ "https://arxiv.org/abs/2612.37411": {
+  "brief": "This paper proposes that quantum entanglement could serve as working memory in a conscious workspace to recognize patterns and direct attention.",
+  "date": "2026-12-24"
+ },
+ "https://arxiv.org/abs/2612.37575": {
+  "brief": "This paper presents a high-rate quantum architecture supporting universal single-shot logic with low space and time overheads.",
+  "date": "2026-12-24"
+ },
+ "https://arxiv.org/abs/2612.37607": {
+  "date": "2026-12-24",
+  "summary": "Researchers introduced AttuneKV, a method to efficiently transfer key-value (KV) caches—the saved memory of previous computations in large language models—between multiple AI agents. By strategically deciding which parts of the transferred cache to recompute and keep in memory, AttuneKV speeds up response times and reduces memory usage compared to existing techniques.",
+  "why": "It significantly improves the efficiency of multi-agent AI systems by cutting down the time and memory needed to process shared messages."
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -1554,6 +1625,11 @@
   "date": "2026-12-08",
   "summary": "Multiply Labs is applying robotics to personal cell therapy, aiming to solve the challenge of custom medical treatments where each batch is meant for just one patient. The goal is to achieve mass-production economics for treatments that are currently unique and expensive.",
   "why": "Automating personalized manufacturing could make life-saving individualized cell therapies much more accessible and affordable."
+ },
+ "https://latent.space/p/openai-agentic-modes": {
+  "date": "2026-12-24",
+  "summary": "A discussion was held with OpenAI developer experience lead Vaibhav “Vr” Srivastav covering three new interaction modes for agentic coding: Persistent Mode, Skydive, and Dots.",
+  "why": "It highlights evolving developer workflows and interface designs for AI-assisted coding agents."
  },
  "https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207": {
   "date": "2026-12-08",
@@ -1895,6 +1971,11 @@
   "summary": "Researchers placed multiple semiconductor chip-based time crystals—matter that constantly oscillates without being driven—close together to observe their interactions. They found that the crystals sense each other and synchronize into a shared rhythm, with laser power controlling how their rotations align.",
   "why": "This demonstrates how macroscopic quantum-like states can interact and coordinate, opening up possibilities for complex multi-crystal systems."
  },
+ "https://phys.org/news/2026-12-detector-photons-quantum-spookiness.html": {
+  "date": "2026-12-24",
+  "summary": "Physicists at Griffith University conducted a cheat-proof test of quantum steering—a form of quantum entanglement—using a detector that misses nearly half its photons. By doing so, they closed a technical loophole that had remained open since 2012.",
+  "why": "It strengthens our fundamental understanding of quantum mechanics by experimentally verifying spooky action at a distance under less-than-ideal conditions."
+ },
  "https://phys.org/news/2026-12-extreme-cold-advance-paves-interconnected.html": {
   "date": "2026-12-18",
   "summary": "Researchers at Chalmers University of Technology in Sweden have achieved a technical advance in extreme cold conditions. This development helps pave the way for connecting multiple quantum computers into integrated networks.",
@@ -1975,6 +2056,11 @@
   "summary": "Researchers have successfully generated quantum entanglement between photons (particles of light) and free electrons traveling through a vacuum. While this interaction was previously shown for electrons bound inside atoms, doing so for free electrons marks a major physics milestone.",
   "why": "This breakthrough deepens our fundamental understanding of quantum mechanics and how light and matter interact at a microscopic level."
  },
+ "https://phys.org/news/2026-12-quantum-interface-links-atoms-optical.html": {
+  "date": "2026-12-24",
+  "summary": "Japanese researchers developed a quantum interface that couples over 100 individually controllable cesium atoms to an optical nanofiber. This setup allows specific atoms to be excited by a laser and their emitted photons to travel down the fiber.",
+  "why": "This breakthrough provides a foundational building block for creating scalable quantum networks and distributed quantum computers."
+ },
  "https://phys.org/news/2026-12-quantum-memory-efficiency-benchmark.html": {
   "date": "2026-12-11",
   "summary": "A newly developed integrated quantum memory system has surpassed the 90% efficiency benchmark for storing and releasing quantum information. Quantum memory systems are critical components needed to build reliable quantum computers and connected networks.",
@@ -2014,6 +2100,11 @@
   "date": "2026-12-11",
   "summary": "Quantum sensors can detect tiny magnetic fields, individual molecules, and atomic spins, but they usually remain trapped inside the crystals that power them. A new \"surface qubit\" design aims to bring these sensors closer to their measurement targets.",
   "why": "Getting sensors closer to their targets significantly improves their ability to detect microscopic phenomena."
+ },
+ "https://phys.org/news/2026-12-tiny-quantum-device-hidden-shifts.html": {
+  "date": "2026-12-24",
+  "summary": "Physicists have created a tiny quantum device that reveals hidden phase information in light, such as details in transparent cells that normal eyes or cameras miss. Unlike older, bulky systems with moving mechanical parts, this new microscopic device is small enough to fit directly onto a computer chip.",
+  "why": "This breakthrough could lead to compact, chip-integrated imaging tools for medicine and science that can visualize transparent or hidden structures without large laboratory equipment."
  },
  "https://phys.org/news/2026-12-year-theory-metals.html": {
   "date": "2026-12-15",
@@ -2723,6 +2814,11 @@
   "summary": "Anthropic released Claude Sonnet 5.6 and Claude Opus 5.6 with major capability upgrades at the same price and doubled usage limits for subscribers. Simultaneously, Anthropic announced new restrictions blocking these models from assisting with LLM pretraining research to prevent the unmonitored discovery of self-improvement algorithms.",
   "why": "This highlights growing safety concerns regarding recursive self-improvement and how AI lab restrictions impact AI research access."
  },
+ "https://simonwillison.net/2026/Dec/22/llm-anthropic": {
+  "date": "2026-12-24",
+  "summary": "Version 0.32 of the llm-anthropic tool has been released. The update introduces support for two new models: claude-opus-5.6 and claude-sonnet-5.6.",
+  "why": "This update gives developers using the tool immediate access to newer Anthropic language models for their applications."
+ },
  "https://simonwillison.net/2026/Dec/4/november": {
   "date": "2026-12-05",
   "summary": "The author released their November sponsors-only monthly newsletter covering topics like large language model inflection points, coding agents, and model releases. The newsletter also humorously mentions Claude assisting in solving the Riemann hypothesis.",
@@ -3197,6 +3293,21 @@
   "date": "2026-12-21",
   "summary": "The US Senate has passed new restrictions on exporting computer chips. The House of Representatives may vote on the legislation as early as Monday.",
   "why": "This legislation could significantly impact the global semiconductor supply chain and international tech trade."
+ },
+ "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off": {
+  "date": "2026-12-24",
+  "summary": "Cloudflare reported a 3,000% increase in cyberattack response calls during December. This surge is driven by automated AI hacking tools that enable attackers, including nation-states, to move faster and exploit overlooked security weaknesses.",
+  "why": "It demonstrates how the rapid adoption of AI by malicious actors is scaling up the frequency and sophistication of cyberthreats."
+ },
+ "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up": {
+  "date": "2026-12-24",
+  "summary": "According to employees and independent reports, Anthropic is operated by tens of thousands of AI agents while human workers struggle to keep up. The reports provide an inside look at how heavily the AI lab relies on autonomous agents for day-to-day operations.",
+  "why": "It highlights a major milestone in the real-world deployment of autonomous AI agents running a major tech company."
+ },
+ "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government": {
+  "date": "2026-12-24",
+  "summary": "OpenAI CEO Sam Altman posted on X that current AI models are now smarter than people in certain important ways. He proposed creating a new federal agency to handle AI safety, arguing that the field requires direct government attention.",
+  "why": "It highlights growing calls from industry leaders for government oversight as AI capabilities continue to surpass human levels in specific areas."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -3752,6 +3863,21 @@
   "date": "2026-12-23",
   "summary": "Merlin Cyber and Keyfactor have formed a partnership to assist U.S. federal agencies in transitioning to post-quantum cryptography. The collaboration integrates Keyfactor's cryptographic discovery tools with Merlin Cyber's federal security expertise.",
   "why": "It helps government agencies prepare their security systems to withstand future threats from quantum computers."
+ },
+ "https://thequantuminsider.com/2026/12/23/audc-quantum-chain-post-quantum-stablecoin-infrastructure": {
+  "date": "2026-12-24",
+  "summary": "AUDC and Quantum Chain signed a memorandum of understanding to explore post-quantum cryptography-based stablecoin infrastructure in Australia and New Zealand. The collaboration will assess issuing AUDD and NZDSC on Quantum Chain's blockchain for institutional applications.",
+  "why": "It represents a step toward securing financial blockchain infrastructure against future quantum computing threats."
+ },
+ "https://thequantuminsider.com/2026/12/23/researchers-connect-more-than-100-atoms-to-a-single-optical-fiber-in-step-toward-quantum-networks": {
+  "date": "2026-12-24",
+  "summary": "Researchers at Waseda University and RIKEN used optical tweezers to trap an average of 155 cesium atoms near a single optical nanofiber. They achieved trapping times of up to 460 milliseconds, which is roughly ten times longer than previous setups.",
+  "why": "This technological advance improves the stability and control needed to build large-scale quantum networks."
+ },
+ "https://thequantuminsider.com/2026/12/23/tqis-top-quantum-industry-policy-and-funding-stories-of-2026": {
+  "date": "2026-12-24",
+  "summary": "The Quantum Insider published a top-ten list of business, government, and funding stories from 2026. This retrospective highlights how the quantum industry is rapidly emerging and evolving.",
+  "why": "It provides a snapshot of the major business and policy milestones shaping the commercial quantum landscape in 2026."
  },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
