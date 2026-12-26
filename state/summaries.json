@@ -1610,6 +1610,99 @@
   "brief": "The authors construct asymptotically good quantum LDPC codes that support a linear number of parallelizable and addressable transversal phase gates using p-adic Chern-Simons theory.",
   "date": "2026-12-25"
  },
+ "https://arxiv.org/abs/2612.39954": {
+  "brief": "This paper proposes a surface-code experiment for trapped-ion quantum computers to test for extra spin-qubit noise from objective-collapse models, establishing bounds and detection limits for such noise.",
+  "date": "2026-12-26"
+ },
+ "https://arxiv.org/abs/2612.40063": {
+  "brief": "This paper proves that the spectral properties of the Davies generator for thermalized quantum low-density parity-check codes match those of a classical Markov chain, simplifying the analysis of self-correction.",
+  "date": "2026-12-26"
+ },
+ "https://arxiv.org/abs/2612.40270": {
+  "brief": "CASCO is a compiler for zoned neutral-atom quantum computers that treats two-qubit gates as movable communication events to reduce circuit depth and eliminate unnecessary Rydberg stages.",
+  "date": "2026-12-26"
+ },
+ "https://arxiv.org/abs/2612.40271": {
+  "date": "2026-12-26",
+  "summary": "This paper presents the first comprehensive survey dedicated exclusively to certified robustness in deep reinforcement learning, establishing systematic taxonomies for both certification strategies and criteria. The study organizes current methods, analyzes their trade-offs, and outlines major challenges and future research directions.",
+  "why": "It organizes and advances the theoretical framework needed to guarantee the reliability of AI decision-making systems against unexpected environmental noise and attacks."
+ },
+ "https://arxiv.org/abs/2612.40289": {
+  "brief": "This paper introduces semi-hyperbolic tile codes, a new class of quantum error-correcting codes on hyperbolic lattices that achieve significantly higher encoding rates and code distances than standard surface codes.",
+  "date": "2026-12-26"
+ },
+ "https://arxiv.org/abs/2612.40386": {
+  "brief": "Belief-Matching with Pauli Envelopes is a decoding algorithm for neutral-atom surface codes that bridges the gap between accuracy and efficiency by incorporating atom-loss exclusivity into belief propagation.",
+  "date": "2026-12-26"
+ },
+ "https://arxiv.org/abs/2612.40400": {
+  "date": "2026-12-26",
+  "summary": "Researchers introduced DigiGen, a deep graph generative framework designed to create realistic communication network topologies at scale. By combining graph representation learning with geometric mechanisms, DigiGen accurately preserves structural network properties while scaling to large sizes where other models fail.",
+  "why": "It enables the creation of realistic synthetic data for digital twin networks, improving prediction and management in communication systems."
+ },
+ "https://arxiv.org/abs/2612.40529": {
+  "date": "2026-12-26",
+  "summary": "Researchers proposed a hardware-agnostic, three-stage architectural framework to separate the intrinsic requirements of fault-tolerant quantum computing from specific hardware limitations. This roadmap uses workload-level criteria like logical reliability and closed-loop timing to assess architectural needs and guide system co-design.",
+  "why": "It helps clarify system design requirements and track progress as quantum hardware scales up."
+ },
+ "https://arxiv.org/abs/2612.40590": {
+  "brief": "Researchers derived tighter lower bounds for quantum-memory-assisted entropic uncertainty relations involving three angular-momentum measurements in spin-one-half and distributed-memory systems.",
+  "date": "2026-12-26"
+ },
+ "https://arxiv.org/abs/2612.40628": {
+  "date": "2026-12-26",
+  "summary": "Researchers created BlindSpot, an automated framework that generates benchmarks to measure errors of omission when large language models summarize patient health records. The AI-generated benchmark closely matched physician rankings and showed that models struggle most with prompts requiring synthesis across multiple time points.",
+  "why": "It provides a scalable and cost-effective way to evaluate and improve AI reliability in processing complex medical data."
+ },
+ "https://arxiv.org/abs/2612.40645": {
+  "brief": "This paper introduces semi-self-dual tile codes and a fault-tolerant protocol that enables a low-overhead logical Hadamard gate on realistic 2D nearest-neighbor hardware.",
+  "date": "2026-12-26"
+ },
+ "https://arxiv.org/abs/2612.40682": {
+  "brief": "This study investigates native three-qubit Rydberg gates in neutral-atom quantum memories, showing that while gate compression can reduce auxiliary noise, its logical advantage depends heavily on error propagation and fault rates.",
+  "date": "2026-12-26"
+ },
+ "https://arxiv.org/abs/2612.40740": {
+  "date": "2026-12-26",
+  "summary": "The authors developed a real-time dynamic decoding method called TRAQ for fast transversal quantum architectures. By using a modular neural decoder implemented on an FPGA, the system adapts on the fly to mid-circuit measurements and quantum gate operations.",
+  "why": "This approach addresses the challenge of real-time error correction required for complex, universal quantum circuits."
+ },
+ "https://arxiv.org/abs/2612.40874": {
+  "date": "2026-12-26",
+  "summary": "Researchers explored using external computer-use agents connected via IP-KVM to operate offline laboratory instruments designed only for human use. Evaluating these agents across hundreds of tasks showed that large language models can accurately control standard lab software entirely through simulated keyboard and mouse actions.",
+  "why": "This technique allows existing laboratory equipment to become self-driving without installing new software on offline instrument computers."
+ },
+ "https://arxiv.org/abs/2612.40885": {
+  "brief": "Researchers show that stitching small quantum codes derived from absolutely maximally entangled states using diagonal gates yields codes whose distance is controlled by the gate range.",
+  "date": "2026-12-26"
+ },
+ "https://arxiv.org/abs/2612.40927": {
+  "date": "2026-12-26",
+  "summary": "Researchers introduced Higher-Order Confidence Intervals (HOCI), a new framework to measure the performance variation of large language models across multiple evaluation runs. By testing models on a small random subset of problems and using statistical corrections, HOCI estimates performance differences accurately at a fraction of the usual cost.",
+  "why": "It provides a more efficient and reliable way to compare the capabilities of different language models without requiring expensive full-benchmark re-evaluations."
+ },
+ "https://arxiv.org/abs/2612.41187": {
+  "brief": "TimeLeap is a real-time streaming belief-propagation decoder designed to handle delayed atom-loss detections in neutral-atom quantum computers with low latency and high error-reduction performance.",
+  "date": "2026-12-26"
+ },
+ "https://arxiv.org/abs/2612.41267": {
+  "date": "2026-12-26",
+  "summary": "Researchers proposed a new mutual-inductance coupling model for superconducting quantum processors that eliminates the need for a dedicated control line on the coupler. Simulations showed that tuning the effective coupling via qubit frequency achieves high gate fidelity and reduces wiring complexity.",
+  "why": "This design simplifies hardware scaling by easing the tight wiring and crosstalk budgets in large quantum processors."
+ },
+ "https://arxiv.org/abs/2612.41406": {
+  "date": "2026-12-26",
+  "summary": "Researchers developed a new memory rule for AI coding assistants that stores past issue records only when initial attempts fail, using a budget to limit potential harm from bad data. Evaluated on large language models, this method successfully improved code repair success rates while strictly bounding potential performance losses.",
+  "why": "It provides a mathematically sound way to give AI coding agents memory without degrading their reliability when retrieving flawed historical data."
+ },
+ "https://arxiv.org/abs/2612.41411": {
+  "brief": "This paper classifies constant-depth logical gates for quantum low-density parity-check codes using topology and cohomology, demonstrating a method to generate the full diagonal Clifford hierarchy on encoded qubits.",
+  "date": "2026-12-26"
+ },
+ "https://arxiv.org/abs/2612.41419": {
+  "brief": "This paper constructs a classical obfuscator for polynomial-size quantum circuits using post-quantum one-way functions, allowing quantum channels to be evaluated securely via classical programs and superposition queries.",
+  "date": "2026-12-26"
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -2898,6 +2991,16 @@
   "summary": "Datasette Edit is a new tool for creating, modifying, and cleaning SQLite database files directly in the browser using WebAssembly and Pyodide. It also includes optional AI-powered exploration features that run via an OpenRouter account backend.",
   "why": "It offers a lightweight, browser-based environment for private data management enhanced by artificial intelligence."
  },
+ "https://simonwillison.net/2026/Dec/25/building-datasette-plugins": {
+  "date": "2026-12-26",
+  "summary": "The author demonstrates how to build and release a Datasette plugin called datasette-sparklines using a cookiecutter template, GitHub Actions, and Claude Code. The resulting plugin turns JSON number arrays into inline charts and is available on PyPI.",
+  "why": "It showcases a practical, modern workflow for developing and publishing software tools using AI assistants and automation."
+ },
+ "https://simonwillison.net/2026/Dec/25/pelican-brass-band": {
+  "date": "2026-12-26",
+  "summary": "An animated holiday scene featuring a pelican brass band playing Christmas carols to harbor seals was created using Claude (Opus 5.6). The project includes a humorous hidden detail of a diva pelican inside a gift box.",
+  "why": "It highlights the creative capabilities of advanced AI models in generating complex, imaginative visual scenes."
+ },
  "https://simonwillison.net/2026/Dec/4/november": {
   "date": "2026-12-05",
   "summary": "The author released their November sponsors-only monthly newsletter covering topics like large language model inflection points, coding agents, and model releases. The newsletter also humorously mentions Claude assisting in solving the Riemann hypothesis.",
@@ -3972,6 +4075,11 @@
   "date": "2026-12-25",
   "summary": "An expert commentary discusses the impending arrival of the quantum internet, highlighting its potential capabilities and the reasons society needs it. It builds on how the traditional internet transformed global communication over the past three decades.",
   "why": "It previews a massive technological leap that will eventually redefine global networking and security."
+ },
+ "https://thequantuminsider.com/2026/12/24/tqis-top-quantum-research-stories-of-2026": {
+  "date": "2026-12-26",
+  "summary": "The Quantum Insider highlighted its top-read research stories of the year, emphasizing that scientific advances remain foundational to the success of quantum companies. Over the years, these research updates have consistently proven to be among the most popular content for readers.",
+  "why": "It highlights the key scientific breakthroughs driving commercial and technological progress in the quantum industry."
  },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
