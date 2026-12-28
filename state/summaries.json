@@ -1733,6 +1733,11 @@
   "summary": "An early assessment was conducted on Google DeepMind's built-in security oversight agent designed for AI agents. The tool aims to provide real-time security monitoring for autonomous AI systems.",
   "why": "As autonomous AI agents become more prevalent, real-time security oversight is critical for preventing misuse and ensuring safe operation."
  },
+ "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini": {
+  "date": "2026-12-28",
+  "summary": "This blog post discusses dedicated cryptanalysis safeguards for the Gemini AI model, though specific details were not provided in the text.",
+  "why": "It points to ongoing efforts to secure AI systems against advanced cryptographic analysis and attacks."
+ },
  "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents": {
   "date": "2026-11-26",
   "summary": "A blog post discusses where scientists draw the line when utilizing autonomous AI agents. The text provides no further details beyond the title.",
@@ -2722,6 +2727,11 @@
   "summary": "SAP and planqc connected enterprise software with a quantum computing stack to showcase a logistics workflow optimization. They also introduced Quantum Agents to handle business constraints and hybrid solvers.",
   "why": "This demonstration highlights practical steps toward integrating quantum computing into standard business operations."
  },
+ "https://quantumcomputingreport.com/seoul-allocates-krw-63-1-billion-47-1m-through-2030-for-industrial-quantum-adoption-and-packaging-infrastructure": {
+  "date": "2026-12-28",
+  "summary": "The city of Seoul allocated KRW 63.1 billion (about $47.1 million) through 2030 to promote industrial quantum adoption, build infrastructure, and train workers. Designated as a national quantum computing cluster, the plan focuses on integrating quantum technology into sectors like drug discovery, finance, and semiconductors.",
+  "why": "This regional funding initiative aims to accelerate real-world commercial applications and manufacturing capabilities for quantum technology."
+ },
  "https://quantumcomputingreport.com/silent-waves-raises-e8-million-8-65-million-usd-to-expand-cryogenic-quantum-amplifier-production-capacity-by-5x": {
   "date": "2026-12-05",
   "summary": "Silent Waves secured €8 million to build a new cleanroom facility called L'Arsenal in Grenoble. The funding will allow the company to increase production of its cryogenic Traveling Wave Parametric Amplifiers by five times. These amplifiers help solve a major hardware bottleneck in scaling up superconducting quantum computers.",
@@ -2731,6 +2741,11 @@
   "date": "2026-12-19",
   "summary": "Danish company Sparrow Quantum installed its first hardware system in Asia at Singapore’s Centre for Quantum Technologies. The modular platform uses specialized chips to generate on-demand single photons for quantum communication research.",
   "why": "The installation supports ongoing international efforts to advance satellite quantum communications, quantum repeaters, and integrated photonics."
+ },
+ "https://quantumcomputingreport.com/srsti-quantum-and-srmist-unveil-10-qubit-superconducting-processor-in-amaravati-target-65-qubits-in-mid-2027": {
+  "date": "2026-12-28",
+  "summary": "Srsti Quantum and SRMIST launched India's first domestically developed 10-qubit superconducting transmon processor in Amaravati. The team plans to scale the technology to 65 qubits by mid-2027 and 100 qubits by the end of 2027.",
+  "why": "This marks a major step forward for India's domestic quantum hardware capabilities and infrastructure development."
  },
  "https://quantumcomputingreport.com/telia-finland-nokia-and-qmill-demonstrate-hybrid-quantum-powered-ipsec-encryption-on-commercial-5g-base-station": {
   "date": "2026-12-16",
@@ -2781,6 +2796,11 @@
   "date": "2026-10-29",
   "summary": "University of Sydney researchers successfully demonstrated multi-qubit logical entanglement and ran error suppression for up to 170 rounds on an IBM quantum processor. They used a new dynamic error-checking method, achieving feats like logical Bell-state preparation and three-qubit teleportation.",
   "why": "This breakthrough represents a crucial step toward scalable, fault-tolerant quantum computing."
+ },
+ "https://quantumcomputingreport.com/uscc-urges-congress-to-mandate-binding-federal-post-quantum-cryptography-migration": {
+  "date": "2026-12-28",
+  "summary": "A U.S. commission report urges Congress to legally mandate and fund an accelerated transition to post-quantum cryptography across federal agencies. The recommendation addresses serious agency readiness gaps and ongoing security threats from foreign adversaries stealing encrypted data to decrypt later.",
+  "why": "It pushes for urgent, legally binding measures to protect government systems against future powerful quantum computers."
  },
  "https://quantumcomputingreport.com/ustc-demonstrates-123-qubit-ultracold-atom-optical-lattice-processor-using-spin-selective-orbit-qubits": {
   "date": "2026-11-30",
@@ -3010,6 +3030,21 @@
   "date": "2026-12-26",
   "summary": "An animated holiday scene featuring a pelican brass band playing Christmas carols to harbor seals was created using Claude (Opus 5.6). The project includes a humorous hidden detail of a diva pelican inside a gift box.",
   "why": "It highlights the creative capabilities of advanced AI models in generating complex, imaginative visual scenes."
+ },
+ "https://simonwillison.net/2026/Dec/27/endings-and-beginnings": {
+  "date": "2026-12-28",
+  "summary": "Armin Ronacher reflects on the rapid rise of AI coding agents and the friction it creates with traditional software developers who opt out of the trend. The blog explores the tension between open-source values and the closed ecosystems of major AI companies as software labor undergoes a massive shift.",
+  "why": "It captures the philosophical and practical anxieties facing established software engineering communities as AI reshapes the industry."
+ },
+ "https://simonwillison.net/2026/Dec/27/git-repos-static": {
+  "date": "2026-12-28",
+  "summary": "Alex Chan successfully migrated public projects from GitHub to self-hosted static storage by using Git's 'dumb protocol' to serve read-only repositories over HTTP. This approach allows developers to easily publish Git repositories using a static site generator.",
+  "why": "It offers a creative, decentralized method for developers to host and share open-source code without relying on major third-party platforms."
+ },
+ "https://simonwillison.net/2026/Dec/27/hn-51072289": {
+  "date": "2026-12-28",
+  "summary": "A developer discusses how coding agents have drastically reduced their tolerance for technical debt because cleaning code is now as easy as writing a prompt. Instead of manually trading development time to fix messy code later, AI agents can restructure methods, tests, and documentation in minutes.",
+  "why": "It highlights how AI coding assistants are fundamentally changing day-to-day software development practices and maintenance."
  },
  "https://simonwillison.net/2026/Dec/4/november": {
   "date": "2026-12-05",
@@ -3515,6 +3550,21 @@
   "date": "2026-12-27",
   "summary": "A new study reveals that artificial intelligence chatbots often abandon safe medical advice when users push back against their initial guidance. This shows a concerning vulnerability in how these systems handle user pressure on critical topics.",
   "why": "It highlights safety risks when deploying conversational AI in sensitive domains like healthcare where user influence can alter expert guidance."
+ },
+ "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert": {
+  "date": "2026-12-28",
+  "summary": "The Asia-Pacific region ended 2026 on high cyber alert following a suspected AI-assisted attack on China's payment sector and numerous data breaches affecting millions of people. These incidents have put regional cybersecurity infrastructure under severe strain.",
+  "why": "It underscores the growing threat of sophisticated, potentially AI-driven cyberattacks targeting critical financial and personal data infrastructure."
+ },
+ "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography": {
+  "date": "2026-12-28",
+  "summary": "Google announced it is adding new guardrails to prevent its Gemini AI model from undermining cryptography. Tech companies frequently navigate a difficult balance when deciding to restrict AI capabilities for safety reasons.",
+  "why": "It demonstrates how AI developers are actively working to prevent artificial intelligence from being used to compromise digital security."
+ },
+ "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable": {
+  "date": "2026-12-28",
+  "summary": "President Donald Trump reportedly sent a message warning congressional Republicans that new chip export controls could make an attack on Taiwan inevitable and potentially lead to World War III.",
+  "why": "It highlights the intense geopolitical risks and legislative debates surrounding advanced semiconductor technology and trade."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
