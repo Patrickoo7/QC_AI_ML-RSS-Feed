@@ -1703,6 +1703,97 @@
   "brief": "This paper constructs a classical obfuscator for polynomial-size quantum circuits using post-quantum one-way functions, allowing quantum channels to be evaluated securely via classical programs and superposition queries.",
   "date": "2026-12-26"
  },
+ "https://arxiv.org/abs/2612.41723": {
+  "date": "2026-12-30",
+  "summary": "Researchers analyzed a pilot program where university students used course-bound AI agents for homework in calculus classes. Students who actively used the AI scored higher on exams and had lower rates of poor grades or course withdrawals compared to non-users. However, the study is observational, as students chose whether to use the AI tool rather than being randomly assigned.",
+  "why": "It provides early real-world data on how integrating AI homework assistants into gateway mathematics courses might impact student performance and retention."
+ },
+ "https://arxiv.org/abs/2612.41816": {
+  "date": "2026-12-30",
+  "summary": "Researchers studied how frequently measuring quantum-chaotic systems affects the time it takes to first detect a target state. Using random-matrix theory and simulations, they discovered universal algebraic decay laws governing these detection probabilities, driven by the underlying system's symmetry.",
+  "why": "This bridges the gap between quantum chaos theory and the behavior of monitored quantum systems, shedding light on universal dynamics in complex quantum environments."
+ },
+ "https://arxiv.org/abs/2612.41927": {
+  "date": "2026-12-30",
+  "summary": "Researchers introduced AutoSE, an open-source software engineering agent designed to run locally on small, open-weight artificial intelligence models rather than large cloud-hosted ones. The tool manages limited local context windows, routes tasks based on complexity, verifies task completion using an external requirements ledger, and matches the performance of larger hosted agents on specific benchmarks.",
+  "why": "It enables developers with privacy constraints or limited budgets to effectively use smaller, local AI models for complex software engineering tasks."
+ },
+ "https://arxiv.org/abs/2612.41979": {
+  "date": "2026-12-30",
+  "summary": "Scientists developed a new reliability theory for bosonic quantum error correction, a method of protecting quantum information using continuous systems like light oscillators. By defining code reliability through survival probabilities and monitoring times, they connected code structure directly to the logical lifetime of a quantum memory under repeated correction cycles.",
+  "why": "This provides a crucial quantitative tool to design more resilient bosonic quantum memories and accurately predict their operational lifespans."
+ },
+ "https://arxiv.org/abs/2612.42235": {
+  "brief": "Researchers propose a quantum communication protocol for modular surface codes that halves the required syndrome-extraction rounds and uses fewer noisy links while preserving fault-tolerance distance.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.42953": {
+  "brief": "Researchers use code symmetries and seed size bounds to design high-rate quantum LDPC error-correcting codes with verified minimum distances.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.43112": {
+  "date": "2026-12-30",
+  "summary": "Researchers evaluated general-purpose tabular foundation models on predicting critical heat flux across various fluids and geometries by supplying the data directly as context. The general-purpose models outperformed both domain-specific foundation models and traditional tuned deep-learning models by achieving lower prediction errors. Specifically, a model called Nori 1.5 cut the prediction error nearly in half compared to the domain-specific baseline.",
+  "why": "It highlights the surprising versatility of frozen, general-purpose tabular AI models over specialized domain models in complex engineering and physics applications."
+ },
+ "https://arxiv.org/abs/2612.43791": {
+  "brief": "A new streaming syndrome-based technique estimates logical ambiguity in fault-tolerant quantum computing without decoding or training, significantly reducing logical error rates.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.43855": {
+  "brief": "The authors show that the entanglement cost of a bipartite state bounds the quantum communication it can save in error recovery.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.44008": {
+  "brief": "An entangled network of spatially distributed quantum memories can use quantum interference and gravitational redshift to probe spacetime curvature.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.44030": {
+  "brief": "Researchers construct asymptotically good quantum low-density parity-check codes that support a linear number of individually addressable transversal gates from the diagonal Clifford hierarchy.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.44122": {
+  "brief": "Researchers derive optimal stopping rules and release times for quantum error correction syndrome extraction in two planar non-Pauli codes.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.44210": {
+  "date": "2026-12-30",
+  "summary": "Researchers investigated whether quantum nonlocal correlations (spooky connections between particles) can be protected from noise using fewer resources than full quantum error correction. They proved that protecting a maximal Bell score from local noise inherently requires encoding the target state in a way that allows errors to be corrected, such as using five physical qubits per laboratory for CHSH experiments.",
+  "why": "This deepens our theoretical understanding of how quantum error correction naturally emerges from nonlocality tests, guiding resource-efficient quantum hardware design."
+ },
+ "https://arxiv.org/abs/2612.44297": {
+  "brief": "The authors determine the maximum fraction of balanced bipartitions across which a single pure state can be maximally entangled, asymptotic to about 68.85%.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.44488": {
+  "brief": "A new surface-code architecture uses integer fluxonium qubits and a passive leakage reduction unit to achieve low logical error rates in quantum memory.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.44965": {
+  "brief": "A unified fault-tolerant cost analysis compares the physical qubit and runtime resources required to break 256-bit elliptic curve cryptography across various published circuits.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.44978": {
+  "brief": "Researchers prove that storing quantum error-correcting codes on a two-dimensional square lattice requires physical resources that scale cubically with the block length.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.45092": {
+  "date": "2026-12-30",
+  "summary": "FlashCodeReview is a new automated code review system that uses a breadth-first approach to examine code changes and their dependencies in parallel. By gathering all related context upfront and using specialized agents, it significantly reduces token usage while outperforming existing methods on benchmarks. It achieves a 7.3x speedup and uses 97.1% fewer tokens per pull request compared to state-of-the-art baselines.",
+  "why": "It demonstrates how shifting AI reasoning strategies from depth-first to breadth-first can drastically lower the computational cost and time of automated software engineering tasks."
+ },
+ "https://arxiv.org/abs/2612.45178": {
+  "brief": "A new spacetime decoding scheme called Pauli-frame adjudication significantly lowers circuit-level logical error rates in high-rate quantum low-density parity-check codes.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.45339": {
+  "brief": "Researchers prove a tight time-space lower bound showing that learning an unknown string from random linear equations requires quantum memory scaling quadratically with the string length.",
+  "date": "2026-12-30"
+ },
+ "https://arxiv.org/abs/2612.45393": {
+  "brief": "Researchers construct new qudit holographic error-correcting codes from graph states that achieve more uniform boundary reconstruction fractions and better holographic properties than the HaPPY model.",
+  "date": "2026-12-30"
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -1762,6 +1853,11 @@
   "date": "2026-12-06",
   "summary": "Anthropic released its pretraining curve data, joining companies like OpenAI and MAI. The announcement was briefly noted with a reference to training loss trends.",
   "why": "Sharing pretraining curves offers visibility into how model performance scales with compute and data over time."
+ },
+ "https://latent.space/p/ainews-declaude": {
+  "date": "2026-12-30",
+  "summary": "Developer sentiment toward Anthropic hit a low point, prompting reactions like uninstalling the Claude Desktop app amid broader discussions on Hacker News. Meanwhile, financial metrics for the company reached the milestone of passing $2 trillion.",
+  "why": "It illustrates the tension between surging commercial valuation and friction within the developer community over product behavior."
  },
  "https://latent.space/p/ainews-google-admits-ai-mode-hurts-search-revenue-15-500b-drop-worst-since-2004-ipo-ai-bear-market-c": {
   "date": "2026-11-01",
@@ -2513,6 +2609,11 @@
   "summary": "Israel is investing NIS 250 million ($75 million) to build a national quantum computing center in Jerusalem. Set to finish by late 2027, the facility will provide commercial-grade infrastructure to help the country catch up with global competitors.",
   "why": "This national initiative will bolster Israel's domestic infrastructure and capabilities in the competitive quantum computing landscape."
  },
+ "https://quantumcomputingreport.com/israel-innovation-authority-and-bank-of-israel-launch-quantum-financial-regulatory-sandbox": {
+  "date": "2026-12-30",
+  "summary": "The Israel Innovation Authority and the Bank of Israel launched a regulatory sandbox allowing tech companies to pilot quantum technologies in a controlled financial environment. Participants can test projects in two main tracks: Quantum-Safe Security and Quantum Financial Optimization.",
+  "why": "This initiative provides a structured environment for testing how quantum technologies can be securely and effectively integrated into the financial sector."
+ },
  "https://quantumcomputingreport.com/jpmorganchase-and-infleqtion-test-30-logical-qubits-on-a-mortgage-pooling-problem": {
   "date": "2026-12-14",
   "summary": "JPMorganChase and Infleqtion tested a 30-logical-qubit circuit on a neutral-atom processor to tackle a residential mortgage pooling problem. By combining a classical training workflow with error mitigation, the team achieved strong optimization results.",
@@ -2716,6 +2817,11 @@
   "date": "2026-12-14",
   "summary": "RhymeQ has joined the QuEra Quantum Alliance to create circuit-free software tools for QuEra's upcoming Libra neutral-atom quantum system. This partnership will use the Rhyme Python layer to let chemists and materials scientists run quantum tasks without manual circuit programming.",
   "why": "This collaboration aims to make advanced quantum hardware more accessible to domain scientists by removing low-level programming barriers."
+ },
+ "https://quantumcomputingreport.com/rigetti-108-qubit-cepheus-class-system-passes-customer-acceptance-at-indias-c-dac": {
+  "date": "2026-12-30",
+  "summary": "Rigetti Computing installed its 108-qubit Cepheus-class quantum computer at India's C-DAC facility in Bengaluru, successfully passing customer acceptance. The $8.4 million modular system is now the largest operational quantum computer in India.",
+  "why": "This marks a major milestone for international quantum technology deployment, establishing a powerful new hardware resource for researchers in India."
  },
  "https://quantumcomputingreport.com/rigetti-computing-research-shows-qaoa-navigates-spin-glass-optimization-landscapes-without-exploiting-classical-parisi-structure": {
   "date": "2026-12-07",
@@ -3070,6 +3176,11 @@
   "date": "2026-12-28",
   "summary": "A developer discusses how coding agents have drastically reduced their tolerance for technical debt because cleaning code is now as easy as writing a prompt. Instead of manually trading development time to fix messy code later, AI agents can restructure methods, tests, and documentation in minutes.",
   "why": "It highlights how AI coding assistants are fundamentally changing day-to-day software development practices and maintenance."
+ },
+ "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective": {
+  "date": "2026-12-30",
+  "summary": "The creator of Datasette reflects on a 25-day video advent calendar project for December 2026, where short daily demos of tool features were published. The project successfully addressed a documentation gap for new features while helping the author overcome personal friction around video creation through daily repetition.",
+  "why": "It highlights practical strategies for software developers to improve project documentation and build new communication skills using AI tools and coding agents."
  },
  "https://simonwillison.net/2026/Dec/4/november": {
   "date": "2026-12-05",
@@ -3605,6 +3716,21 @@
   "date": "2026-12-29",
   "summary": "A venture capitalist and two tech executives compiled five strategic lessons for AI startup founders competing against massive players like OpenAI and Anthropic as they expand into new markets. The advice is designed to help smaller companies stay competitive.",
   "why": "It offers valuable survival strategies for AI startups navigating rapid market shifts driven by industry giants."
+ },
+ "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027": {
+  "date": "2026-12-30",
+  "summary": "AI investors and founders predict that by 2027, using artificial intelligence will become cheaper while building the underlying infrastructure will grow more expensive. This shift is expected to cause consolidation and change how companies compete and invest.",
+  "why": "It highlights the evolving economic and competitive landscape of the AI industry over the next few years."
+ },
+ "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments": {
+  "date": "2026-12-30",
+  "summary": "Nvidia has invested its growing financial resources into more than 100 AI startups since 2023. These investments span various areas from artificial intelligence laboratories to robotics.",
+  "why": "It shows how Nvidia uses its dominant market position to shape and fund the broader AI and robotics ecosystem."
+ },
+ "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026": {
+  "date": "2026-12-30",
+  "summary": "A publication highlighted its favorite investigative scoops from 2026, covering topics such as cybersecurity, defense, artificial intelligence, electric vehicles, venture capital, and climate tech.",
+  "why": "It offers a retrospective look at the key investigative journalism stories that shaped the tech and defense landscapes in 2026."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -4211,6 +4337,21 @@
   "summary": "The Quantum Insider gathered predictions from global experts to forecast where the quantum technology industry is heading in 2027. This tradition has expanded significantly over the years, collecting diverse forecasts from numerous professionals in the field.",
   "why": "It provides a collective look into industry expectations and upcoming milestones for quantum technology."
  },
+ "https://thequantuminsider.com/2026/12/29/error-correction-method-cuts-impact-of-atom-loss-in-quantum-computing-simulations": {
+  "date": "2026-12-30",
+  "summary": "Researchers developed a new error-correction algorithm for neutral-atom quantum computers. In simulations where atom loss was the only source of error, the method reduced logical error rates by up to 78 times.",
+  "why": "This helps overcome physical hardware flaws, making quantum computers significantly more reliable for complex calculations."
+ },
+ "https://thequantuminsider.com/2026/12/29/israel-launches-regulatory-sandbox-for-quantum-technologies-in-finance": {
+  "date": "2026-12-30",
+  "summary": "The Israel Innovation Authority and the Bank of Israel launched a regulatory sandbox to let local companies test quantum computing and security tools in a controlled financial setting. The pilot projects will focus on post-quantum cryptography and quantum key distribution.",
+  "why": "This initiative helps financial institutions safely prepare their systems for emerging quantum cybersecurity threats."
+ },
+ "https://thequantuminsider.com/2026/12/29/quantum-computer-errors-are-down-to-five-in-a-million-will-they-ever-reach-zero": {
+  "date": "2026-12-30",
+  "summary": "Quantinuum reported an error rate of about five per million on its Helios quantum computer, though external factors like cosmic rays still cause disruptions. Experts note that even this low rate is too high for the long calculations businesses want to run.",
+  "why": "It underscores the ongoing challenge of achieving the near-zero error rates required for large-scale commercial quantum computing."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -4335,6 +4476,11 @@
   "date": "2026-12-29",
   "summary": "President Donald Trump announced he will not sign a new export control bill that restricts China's access to advanced AI chips, calling the legislation misguided. Despite refusing to sign it, he will allow the bill to become law anyway.",
   "why": "This legislative move impacts international semiconductor trade and geopolitical relations regarding critical AI technology."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner": {
+  "date": "2026-12-30",
+  "summary": "Anthropic removed an undisclosed feature from the Claude Desktop app that silently gathered information about users' devices. The module, dubbed \"Umber Finch,\" was taken out after receiving backlash and criticism for operating like spyware.",
+  "why": "This highlights growing developer and user sensitivity regarding privacy practices and transparency in AI desktop software."
  },
  "https://theverge.com/column/1039139/vibe-coding-gadgets-tv-camera": {
   "date": "2026-11-23",
