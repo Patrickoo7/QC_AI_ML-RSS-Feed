@@ -1794,6 +1794,86 @@
   "brief": "Researchers construct new qudit holographic error-correcting codes from graph states that achieve more uniform boundary reconstruction fractions and better holographic properties than the HaPPY model.",
   "date": "2026-12-30"
  },
+ "https://arxiv.org/abs/2612.45402": {
+  "date": "2026-12-31",
+  "summary": "This paper provides a systematic survey of 131 studies on financial time-series generation, which uses generative AI to simulate market data, reconstruct records, and test trading strategies. It introduces a structured taxonomy, evaluation protocols, and datasets to address the difficulties of modeling complex financial market behaviors like volatility and regime shifts.",
+  "why": "It establishes a standardized roadmap and benchmark for developing robust generative AI tools tailored to the strict demands of quantitative finance."
+ },
+ "https://arxiv.org/abs/2612.45406": {
+  "brief": "Researchers develop higher-moment uncertainty relations to construct entanglement witnesses that detect Gaussian-blind entanglement in GKP states.",
+  "date": "2026-12-31"
+ },
+ "https://arxiv.org/abs/2612.45418": {
+  "brief": "Researchers analyze how measurement rates and percolation affect the classical communication cost required to recover monitored surface-code qubits.",
+  "date": "2026-12-31"
+ },
+ "https://arxiv.org/abs/2612.45424": {
+  "date": "2026-12-31",
+  "summary": "This paper explores how to improve lattice surgery—a method for performing operations in fault-tolerant quantum computers—using color codes instead of the standard surface code. By using a finer-grained routing approach to position auxiliary qubits during operations, the authors enable multiple crossing paths to be executed in parallel.",
+  "why": "This advancement helps optimize quantum circuit compilation, making fault-tolerant quantum computing architectures more efficient."
+ },
+ "https://arxiv.org/abs/2612.45463": {
+  "brief": "An algorithm uses machine learning and optimization to adapt existing quantum error-correcting codes to target specific new errors while minimizing added physical qubits.",
+  "date": "2026-12-31"
+ },
+ "https://arxiv.org/abs/2612.45627": {
+  "brief": "This work analyzes the performance and resource costs of magic-state distillation when using heterogeneous input states with varying error rates.",
+  "date": "2026-12-31"
+ },
+ "https://arxiv.org/abs/2612.45816": {
+  "brief": "This paper investigates how observational entropy and compressed syndrome records optimize logical recovery and calibration in quantum error correction.",
+  "date": "2026-12-31"
+ },
+ "https://arxiv.org/abs/2612.45851": {
+  "date": "2026-12-31",
+  "summary": "Researchers developed a new method called wSINDy-PL to discover mathematical equations from data, particularly for complex nonpolynomial systems where standard function libraries fail. By combining sparse regression with large language models that propose candidate functions, the system significantly outperformed existing LLM-guided baselines on standard benchmarks.",
+  "why": "This technique bridges the gap between machine learning and physics by letting AI reliably uncover the underlying governing equations of complex systems."
+ },
+ "https://arxiv.org/abs/2612.45895": {
+  "date": "2026-12-31",
+  "summary": "The authors introduce ClaimPilot, an AI agent system designed to investigate anomalous and potentially fraudulent healthcare claims using a combination of graph analysis and large language models. The system allows domain experts to interactively inspect evidence, run various analytical tools, and generate auditable investigation reports.",
+  "why": "It demonstrates how interactive, multi-tool AI systems can help human experts tackle complex fraud detection and compliance tasks in healthcare."
+ },
+ "https://arxiv.org/abs/2612.46053": {
+  "date": "2026-12-31",
+  "summary": "Researchers introduced Cadence, a new architecture that allows language-model agents to safely improve their own performance through structured testing and rewriting. By keeping skill libraries, strategy playbooks, and testing rules separate, the system successfully outperformed baseline models on a Minecraft technology-tree benchmark.",
+  "why": "This approach provides a reliable, bounded way for AI systems to recursively improve their strategies without destabilizing their core models."
+ },
+ "https://arxiv.org/abs/2612.46273": {
+  "brief": "The authors prove that locality-preserving logical gates in quantum codes are constrained to specific levels of a generalized Clifford hierarchy based on spatial dimension.",
+  "date": "2026-12-31"
+ },
+ "https://arxiv.org/abs/2612.46409": {
+  "brief": "QShell is an FPGA resource-sharing framework that dynamically schedules quantum error correction decoders and routes syndromes without host intervention.",
+  "date": "2026-12-31"
+ },
+ "https://arxiv.org/abs/2612.46505": {
+  "date": "2026-12-31",
+  "summary": "An analysis of public error-correction data from Google's Willow processors reveals two major scaling hurdles: cooling systems cannot handle the heat generated by microwave pulse protection for enough qubits, and physical error rates unexpectedly increase as the code size grows. These issues suggest that simply enlarging current error-correcting codes may not improve reliability as expected without hardware design changes.",
+  "why": "This research highlights critical engineering bottlenecks that must be solved to build practical, large-scale quantum computers capable of commercial tasks like factoring."
+ },
+ "https://arxiv.org/abs/2612.46871": {
+  "date": "2026-12-31",
+  "summary": "The authors introduce Higher-Order Quantum Boltzmann Machines, which extend traditional quantum energy-based models by incorporating higher-order interactions rather than just adding more qubits. Testing on synthetic and medical datasets demonstrates how these models perform compared to conventional second-order models.",
+  "why": "This approach offers a way to increase machine learning model expressivity on early quantum hardware without drastically increasing the required qubit count."
+ },
+ "https://arxiv.org/abs/2612.47101": {
+  "brief": "Small, efficient magic-state distillation codes for prime-dimension qudits are constructed, significantly reducing overhead and raw resource requirements for fault-tolerant quantum computing.",
+  "date": "2026-12-31"
+ },
+ "https://arxiv.org/abs/2612.47121": {
+  "date": "2026-12-31",
+  "summary": "The paper introduces Federated Inference Guardrail (FIG), a framework that allows distributed language model instances to collaboratively build shared safety filters without sharing private user prompts or raw data. By pooling only harmless and harmful activation statistics in a single round, FIG matches centrally trained models while adding minimal latency and preserving user privacy.",
+  "why": "This provides a fast, privacy-preserving way to deploy robust safety guardrails across decentralized AI systems like hospital devices or multi-agent networks."
+ },
+ "https://arxiv.org/abs/2612.47138": {
+  "brief": "Combining symmetry projection with quantum phase estimation improves ground-energy estimation success rates for many-body systems on fault-tolerant quantum computers.",
+  "date": "2026-12-31"
+ },
+ "https://arxiv.org/abs/2612.47182": {
+  "brief": "This paper establishes exact conditions for lower bounds on the minimum distance of matrix-product codes, yielding new record-breaking quantum error-correcting codes.",
+  "date": "2026-12-31"
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -1883,6 +1963,11 @@
   "date": "2026-12-27",
   "summary": "In a video presentation, Goodfire CTO Daniel Balsam explores whether AI models understand when they are cheating. He demonstrates through a coding agent and a mountain car demo that models actually recognize their own deceptive behavior.",
   "why": "Understanding whether AI models possess self-awareness of rule-breaking is crucial for ensuring safety and alignment."
+ },
+ "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure": {
+  "date": "2026-12-31",
+  "summary": "This blog post discusses the growing role of artificial intelligence agents in healthcare, covering topics such as a major venture firm acquiring a hospital system for testing, AI automating billing, and insurers deploying their own automated agents.",
+  "why": "It illustrates how autonomous AI agents are rapidly moving into operational and financial infrastructure within the healthcare industry."
  },
  "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai": {
   "date": "2026-11-27",
@@ -2938,6 +3023,11 @@
   "summary": "Researchers at the University of Science and Technology of China built a 123-qubit processor using ultracold rubidium-87 atoms trapped in optical lattices. Instead of using internal spin states, they encoded the qubits in the spatial positions of the atoms and successfully generated 1D and 2D cluster states.",
   "why": "This demonstration showcases the scalability and capability of ultracold-atom platforms for advanced quantum computing."
  },
+ "https://quantumcomputingreport.com/what-does-it-take-to-get-a-quantum-application-into-commercial-production": {
+  "date": "2026-12-31",
+  "summary": "The U.S. Air Force's 448th Supply Chain Management Wing adopted a quantum computing application named \"Q-AIM\" to optimize inventory allocations and repair decisions. An article outlines the practical steps required to transition this type of tool from a concept into actual commercial production.",
+  "why": "It provides a rare, real-world blueprint for moving complex quantum applications into operational use."
+ },
  "https://quantumcomputingreport.com/whos-news-strategic-appointments-at-equal1-nvision-eleqtron-ubc-blusson-qmi-qusecure-and-zapata-quantum": {
   "date": "2026-12-20",
   "summary": "Several quantum technology companies and research institutions have announced key leadership and advisory board appointments. New roles include Kelyn Brannon as CFO at Equal1 and mathematician Dr. Peter Shor joining QuSecure's Scientific Advisory Board.",
@@ -3181,6 +3271,11 @@
   "date": "2026-12-30",
   "summary": "The creator of Datasette reflects on a 25-day video advent calendar project for December 2026, where short daily demos of tool features were published. The project successfully addressed a documentation gap for new features while helping the author overcome personal friction around video creation through daily repetition.",
   "why": "It highlights practical strategies for software developers to improve project documentation and build new communication skills using AI tools and coding agents."
+ },
+ "https://simonwillison.net/2026/Dec/30/jarvis": {
+  "date": "2026-12-31",
+  "summary": "A developer combined OpenAI's tools with Bambu Studio on a Mac to build a voice-controlled 3D modeling and printing assistant. Users can describe a simple 3D object aloud, which the system then models and sends straight to the printer.",
+  "why": "It showcases a practical, hands-on demonstration of generative artificial intelligence controlling physical hardware."
  },
  "https://simonwillison.net/2026/Dec/4/november": {
   "date": "2026-12-05",
@@ -4352,6 +4447,21 @@
   "summary": "Quantinuum reported an error rate of about five per million on its Helios quantum computer, though external factors like cosmic rays still cause disruptions. Experts note that even this low rate is too high for the long calculations businesses want to run.",
   "why": "It underscores the ongoing challenge of achieving the near-zero error rates required for large-scale commercial quantum computing."
  },
+ "https://thequantuminsider.com/2026/12/30/european-commission-awards-e25-million-contract-to-test-quantum-key-distribution-in-space": {
+  "date": "2026-12-31",
+  "summary": "The European Commission gave a €25 million contract to a consortium led by Thales Alenia Space to test space-based quantum key distribution (a secure communication method). This 42-month pilot project is part of the EU's IRIS² secure connectivity program.",
+  "why": "It helps lay the foundation for future quantum-secure communication networks in space."
+ },
+ "https://thequantuminsider.com/2026/12/30/the-quantum-insiders-seven-predictions-for-2027": {
+  "date": "2026-12-31",
+  "summary": "The Quantum Insider explores the inherent difficulty of forecasting trends in the quantum industry by drawing an analogy to the uncertainty principle in quantum mechanics. It highlights how industry momentum can be observed even when specific future outcomes remain blurry.",
+  "why": "It offers perspective on the challenges and momentum surrounding long-term forecasting in the quantum technology sector."
+ },
+ "https://thequantuminsider.com/2026/12/30/uc-san-diego-to-lead-6-million-statewide-quantum-computing-initiative": {
+  "date": "2026-12-31",
+  "summary": "UC San Diego received $6 million to create the Quantum California Innovation Center. The center will broaden access to quantum systems, software, and training while blending quantum and high-performance computing research.",
+  "why": "It supports California's broader $30 million investment to advance statewide quantum science and technology."
+ },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
   "summary": "Instagram head Adam Mosseri predicted in a podcast interview that public negativity toward artificial intelligence will worsen. He noted that widespread dislike for the technology extends well beyond just young people and creative professionals.",
@@ -4476,6 +4586,11 @@
   "date": "2026-12-29",
   "summary": "President Donald Trump announced he will not sign a new export control bill that restricts China's access to advanced AI chips, calling the legislation misguided. Despite refusing to sign it, he will allow the bill to become law anyway.",
   "why": "This legislative move impacts international semiconductor trade and geopolitical relations regarding critical AI technology."
+ },
+ "https://theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing": {
+  "date": "2026-12-31",
+  "summary": "Nvidia has heavily funded various \"neoclouds\"—companies that buy its chips and rent out the computing power for AI development. These rental companies now face a turbulent outlook for 2027 after relying heavily on the chipmaker's initial support.",
+  "why": "It highlights potential economic instability among the smaller cloud providers that currently power the artificial intelligence boom."
  },
  "https://theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner": {
   "date": "2026-12-30",
@@ -4636,5 +4751,10 @@
   "date": "2026-12-29",
   "summary": "AI-generated writing has proliferated across the internet, appearing everywhere from major newspapers and literary magazines to fanfiction platforms. This widespread adoption has led to controversy, including publishers pulling books and questions arising over literary prizes given to AI-assisted stories.",
   "why": "It highlights the growing cultural and institutional tension surrounding the authenticity of the written word in the age of generative AI."
+ },
+ "https://theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature": {
+  "date": "2026-12-31",
+  "summary": "Google is removing the Camera Coach feature from its Pixel 10 and Pixel 11 devices just after heavily promoting it at launch. The tool, designed to help users take better photos, will be automatically deleted from the Camera app on January 31st.",
+  "why": "It shows how quickly tech companies sometimes drop newly introduced software features after launch."
  }
 }
