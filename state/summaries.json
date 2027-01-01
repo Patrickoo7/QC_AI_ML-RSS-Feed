@@ -1874,6 +1874,78 @@
   "brief": "This paper establishes exact conditions for lower bounds on the minimum distance of matrix-product codes, yielding new record-breaking quantum error-correcting codes.",
   "date": "2026-12-31"
  },
+ "https://arxiv.org/abs/2612.47304": {
+  "date": "2027-01-01",
+  "summary": "Researchers demonstrated MemProp, an attack where a single malicious prompt is injected into a collaborating multi-agent system and propagates through persistent memory. The hidden payload remains dormant until triggered, successfully bypassing existing safety monitors across different language models.",
+  "why": "It exposes a critical security vulnerability in how multi-agent AI systems share and rely on persistent memory."
+ },
+ "https://arxiv.org/abs/2612.47383": {
+  "brief": "This paper compares classical and quantum error-correcting codes for transmitting compressed medical images over noisy quantum channels at equal qubit costs.",
+  "date": "2027-01-01"
+ },
+ "https://arxiv.org/abs/2612.47544": {
+  "brief": "This paper shows that gauge-invariant states in Abelian lattice gauge theories can be merged at constant depth using lattice surgery to prepare large ground states.",
+  "date": "2027-01-01"
+ },
+ "https://arxiv.org/abs/2612.47623": {
+  "brief": "This paper introduces a cycle-level simulator to model and evaluate system-level architectures and trade-offs for fault-tolerant quantum computers.",
+  "date": "2027-01-01"
+ },
+ "https://arxiv.org/abs/2612.47748": {
+  "brief": "A graph neural network calibrates error probabilities on a per-shot basis, significantly improving both the accuracy and speed of quantum low-density parity-check decoders.",
+  "date": "2027-01-01"
+ },
+ "https://arxiv.org/abs/2612.47978": {
+  "date": "2027-01-01",
+  "summary": "This paper proposes a three-party quantum contract-signing protocol using entangled quantum states known as GHZ states. The protocol allows two signers to verify a contract with delayed activation without revealing its contents to the activating party, using error correction to handle noise. The authors mathematically prove the security limits of these states under specific noise levels.",
+  "why": "It introduces a secure cryptographic protocol leveraging quantum mechanics to handle sensitive, delayed-activation contracts among multiple parties."
+ },
+ "https://arxiv.org/abs/2612.48234": {
+  "brief": "Researchers calculate fault-tolerant resource estimates for the complete orbital spaces of complex molecules like Cytochrome P450 and FeMoco without forming dense four-index tensors.",
+  "date": "2027-01-01"
+ },
+ "https://arxiv.org/abs/2612.48250": {
+  "date": "2027-01-01",
+  "summary": "Researchers developed a hybrid approach called HyPhAICC that combines physics with artificial intelligence to predict short-term cloud cover, known as nowcasting. By enforcing physical laws as constraints on a deep learning model, the system outperformed traditional AI methods and standard forecasting models while using only one-third of the training data.",
+  "why": "This demonstrates that integrating established physical laws into AI models can significantly improve accuracy and data efficiency for complex environmental forecasting tasks."
+ },
+ "https://arxiv.org/abs/2612.48402": {
+  "date": "2027-01-01",
+  "summary": "Researchers tested whether general-purpose large language models (LLMs) could outperform specialized biological models in designing protein circular permutation, a challenging protein engineering task. Evaluating 21 configurations from major LLM families, they found that GPT-6.3-astra achieved the best overall rank across four metrics, outperforming specialized predictors like AlphaFold 3 and ESMFold2. This demonstrates that general-purpose AI can surpass domain-specific tools in complex structural biology challenges.",
+  "why": "It highlights the surprising versatility and growing dominance of general-purpose large language models in specialized scientific discovery tasks like protein engineering."
+ },
+ "https://arxiv.org/abs/2612.48434": {
+  "brief": "The theta-cache uses a reusable catalyst state to reduce the number of expensive T gates needed for quantum rotation circuits.",
+  "date": "2027-01-01"
+ },
+ "https://arxiv.org/abs/2612.48554": {
+  "brief": "Researchers analyze how logical information decays exponentially under thermal noise in the two-dimensional toric code.",
+  "date": "2027-01-01"
+ },
+ "https://arxiv.org/abs/2612.48678": {
+  "date": "2027-01-01",
+  "summary": "This paper explores how 'magic gates' (special quantum operations) can reduce the number of measurements needed in quantum error correction. The authors established mathematical lower bounds showing a fundamental trade-off between the number of measurements and magic gates required for error recovery. They also defined a recovery complexity metric that helps classify how different error-correcting codes manage these resources.",
+  "why": "Understanding the limits of trading measurements for magic gates helps optimize how fault-tolerant quantum computers are physically built and operated."
+ },
+ "https://arxiv.org/abs/2612.48722": {
+  "brief": "This work demonstrates that an exponential memory hierarchy persists in quantum learning tasks even when unlimited qubit resets are allowed.",
+  "date": "2027-01-01"
+ },
+ "https://arxiv.org/abs/2612.48724": {
+  "date": "2027-01-01",
+  "summary": "Researchers developed AIGENT, a framework that uses host-level telemetry outside of virtual machines to classify machine learning workloads without invading user privacy. Using advanced neural networks, the system identifies model and task categories with high accuracy and low latency, aiding regulatory compliance and workload scheduling.",
+  "why": "It enables cloud operators to verify AI governance and compliance properties securely without inspecting container contents."
+ },
+ "https://arxiv.org/abs/2612.49029": {
+  "date": "2027-01-01",
+  "summary": "Researchers compared quantum error detection (adding check gates and discarding faulty runs) with probabilistic error cancellation to see which uses fewer physical gates for Hamiltonian simulation. They found that combining error detection with a targeted error-cancellation method cuts costs by nearly 4x on certain models by stopping failed runs early. However, the hybrid approach loses to unencoded methods when local fields make the circuits too large.",
+  "why": "This research provides a more efficient way to handle noise in near-term quantum processors without the massive hardware overhead of full error correction."
+ },
+ "https://arxiv.org/abs/2612.49083": {
+  "date": "2027-01-01",
+  "summary": "Researchers introduced Meta-Rubrics, a framework that allows language model agents to infer evaluation criteria and reward functions during deployment in open-ended environments. By generating natural-language rubrics, the system can rank responses and guide policy adaptation without pre-existing task evaluators.",
+  "why": "It helps AI agents successfully adapt and learn in unconstrained settings where success criteria are initially undefined."
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -2559,10 +2631,20 @@
   "summary": "Paris-based quantum startup C12 reported three major milestones in developing its carbon nanotube spin-qubit technology, including low charge noise and high coherence. At the same time, the company exited France's PROQCIMA sovereign quantum program because its next major hardware demonstration timeline does not align with the program's Phase 1 deadlines.",
   "why": "It highlights both technical progress in alternative qubit materials and the shifting strategic partnerships in national quantum development programs."
  },
+ "https://quantumcomputingreport.com/california-announces-30-million-quantum-infrastructure-package-under-quantum-california": {
+  "date": "2027-01-01",
+  "summary": "California announced a $30 million quantum infrastructure package to celebrate the first anniversary of the Quantum California initiative. The funds distribute $23.5 million to the 10 University of California campuses and $6.5 million to GO-Biz, bringing the state's total quantum investment to nearly $250 million.",
+  "why": "This funding supports shared research facilities, workforce development, and quantum testbeds to expand the state's quantum ecosystem."
+ },
  "https://quantumcomputingreport.com/canada-announces-proposed-200m-cad-139-2m-usd-phase-2-of-the-canadian-quantum-champions-program": {
   "date": "2026-12-22",
   "summary": "Canada proposed a $200 million CAD Phase 2 for its Quantum Champions Program to help domestic quantum hardware companies build fault-tolerant systems. Run through the Defence Industrial Strategy, the funding targets previous participants who have met technical milestones. The initiative is designed to keep quantum manufacturing, talent, and intellectual property within Canada.",
   "why": "It highlights continued government investment in scaling fault-tolerant quantum hardware and retaining sovereign technology capabilities."
+ },
+ "https://quantumcomputingreport.com/canton-network-and-zcash-activate-post-quantum-digital-signatures-on-mainnet": {
+  "date": "2027-01-01",
+  "summary": "In December 2026, the Canton Network and Zcash became the first major blockchain networks to deploy post-quantum digital signatures on their mainnets. Canton integrated standardized ML-DSA-65 keys, while Zcash introduced custom Bonsai hash-based signatures to protect against future quantum computing attacks. Both networks plan further cryptographic upgrades through 2027.",
+  "why": "This marks a major real-world milestone in safeguarding active blockchain financial infrastructure against the eventual threat of powerful quantum computers."
  },
  "https://quantumcomputingreport.com/cnrs-physics-laboratories-awarded-two-erc-consolidator-grants-for-chiral-spin-photon-interfaces-and-quantum-matter-dynamics": {
   "date": "2026-12-13",
@@ -2748,6 +2830,11 @@
   "date": "2026-12-02",
   "summary": "NVIDIA showcased its Groq 3 LPX accelerator achieving up to 5x higher accuracy and 14x faster runtime in quantum error correction decoding. The company also expanded partnerships with several quantum firms to integrate their technologies with NVIDIA platforms.",
   "why": "This progress supports the development of fault-tolerant quantum computers and aligns with government targets for quantum scaling."
+ },
+ "https://quantumcomputingreport.com/ojanvu-quantum-labs-opens-cloud-access-to-336-qubit-room-temperature-photonic-system-planck-2": {
+  "date": "2027-01-01",
+  "summary": "Ojanvu Quantum Labs has made Planck 2, a 336-qubit room-temperature photonic processor that operates without extreme cooling, accessible via the cloud. Although it supports standard software tools, independent audits currently show no performance advantage over traditional computers.",
+  "why": "It broadens cloud access to large-scale photonic hardware while paving the way for more advanced entanglement features in future roadmaps."
  },
  "https://quantumcomputingreport.com/orca-computing-closes-32-40-9m-usd-million-series-b-appoints-graham-cairns-as-cto-and-advances-proqure-nonlinear-photonic-system": {
   "date": "2026-12-18",
@@ -3276,6 +3363,16 @@
   "date": "2026-12-31",
   "summary": "A developer combined OpenAI's tools with Bambu Studio on a Mac to build a voice-controlled 3D modeling and printing assistant. Users can describe a simple 3D object aloud, which the system then models and sends straight to the printer.",
   "why": "It showcases a practical, hands-on demonstration of generative artificial intelligence controlling physical hardware."
+ },
+ "https://simonwillison.net/2026/Dec/31/grok-5-river-1": {
+  "date": "2027-01-01",
+  "summary": "SpaceX Super Intelligence announced Grok 5, a massive 1.8-trillion-parameter AI model trained on a cluster of 220,000 GPUs in just 11 days. Internal benchmarks rank it highly against other frontier models, though it is currently in a closed beta.",
+  "why": "It showcases massive compute scaling and architectural shifts in training state-of-the-art frontier AI models."
+ },
+ "https://simonwillison.net/2026/Dec/31/unkernel": {
+  "date": "2027-01-01",
+  "summary": "A developer created unkernel, which compiles a real Linux kernel into WebAssembly to run directly in browsers and server-side environments. The project offers a smaller, faster mechanism than traditional computer emulation by handling system calls natively.",
+  "why": "It provides a robust, lightweight sandboxing mechanism for running Linux micro-VMs in languages like Python and Rust."
  },
  "https://simonwillison.net/2026/Dec/4/november": {
   "date": "2026-12-05",
@@ -3826,6 +3923,11 @@
   "date": "2026-12-30",
   "summary": "A publication highlighted its favorite investigative scoops from 2026, covering topics such as cybersecurity, defense, artificial intelligence, electric vehicles, venture capital, and climate tech.",
   "why": "It offers a retrospective look at the key investigative journalism stories that shaped the tech and defense landscapes in 2026."
+ },
+ "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it": {
+  "date": "2027-01-01",
+  "summary": "This article provides a running list of artificial intelligence projects and startups that failed or missed expectations, ranging from Apple's repeatedly delayed Siri AI to OpenAI's messy super app launch.",
+  "why": "It offers a cautionary look at the high rate of missteps and cancellations in the fast-moving AI industry."
  },
  "https://technologyreview.com/2026/10/28/1147709/creating-ai-value-with-enterprise-context": {
   "date": "2026-10-29",
@@ -4461,6 +4563,16 @@
   "date": "2026-12-31",
   "summary": "UC San Diego received $6 million to create the Quantum California Innovation Center. The center will broaden access to quantum systems, software, and training while blending quantum and high-performance computing research.",
   "why": "It supports California's broader $30 million investment to advance statewide quantum science and technology."
+ },
+ "https://thequantuminsider.com/2026/12/31/french-national-quantum-update-december-2026": {
+  "date": "2027-01-01",
+  "summary": "France's quantum sector concluded 2026 with €163 million in new private financing and an additional €108 million government commitment for quantum computer development. The country also scaled up its domestic manufacturing capabilities and ambitions.",
+  "why": "It highlights continued heavy national investment and commercial momentum in Europe's quantum technology landscape."
+ },
+ "https://thequantuminsider.com/2026/12/31/hong-kong-polyu-establishes-150-kilometer-quantum-encryption-network": {
+  "date": "2027-01-01",
+  "summary": "Hong Kong Polytechnic University, in partnership with telecommunications firms, built a 150-kilometer quantum-secured communication network across the region. The network combines quantum key distribution (which uses physics to secure data keys), post-quantum cryptography, and standard encryption.",
+  "why": "It demonstrates a practical deployment of advanced multi-layered quantum and post-quantum encryption over a long metropolitan distance."
  },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
