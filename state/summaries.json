@@ -1946,6 +1946,103 @@
   "summary": "Researchers introduced Meta-Rubrics, a framework that allows language model agents to infer evaluation criteria and reward functions during deployment in open-ended environments. By generating natural-language rubrics, the system can rank responses and guide policy adaptation without pre-existing task evaluators.",
   "why": "It helps AI agents successfully adapt and learn in unconstrained settings where success criteria are initially undefined."
  },
+ "https://arxiv.org/abs/2612.49167": {
+  "date": "2027-01-02",
+  "summary": "Researchers analyzed thousands of GitHub issues across seven major language model inference engines to study defects caused by sliding-window attention and attention sinks. They found that most bugs occur in memory cache management and integration glue code rather than core attention code, with many resulting in silent, incorrect outputs rather than crashes.",
+  "why": "Highlighting these hidden software flaws can help developers build more reliable and robust engines for running large language models."
+ },
+ "https://arxiv.org/abs/2612.49247": {
+  "date": "2027-01-02",
+  "summary": "The paper evaluates ZizkaDB, an agent-native compliance database designed to help organizations meet strict legal rules like the EU AI Act, DORA, and GDPR. Through eleven experiments, the authors tested its tamper resistance, personal data erasure, human oversight controls, and verification performance. The system successfully tracked actions, met deprovisioning timelines, and enabled offline verification of millions of events, though several early defects were identified and fixed.",
+  "why": "It offers a practical architectural solution and evaluation framework for auditing and governing autonomous AI agents under heavy regulatory constraints."
+ },
+ "https://arxiv.org/abs/2612.49403": {
+  "brief": "iQuantum2 is an integrated simulation toolkit combining multi-architecture quantum processing units, quantum networking, and fault-tolerance modeling.",
+  "date": "2027-01-02"
+ },
+ "https://arxiv.org/abs/2612.49591": {
+  "brief": "This chapter explores photonic quantum computing architectures, optical implementations of quantum information, sources of error, and error correction.",
+  "date": "2027-01-02"
+ },
+ "https://arxiv.org/abs/2612.49868": {
+  "date": "2027-01-02",
+  "summary": "The authors provided a counterexample to a specific conjecture regarding the universality of certain neural networks by examining a particular permutation group acting on unordered pairs. They proved that certain graph structures cannot be separated or approximated well by first-order invariant neural networks.",
+  "why": "This theoretical finding refines our mathematical understanding of the expressive limits and capabilities of invariant neural networks."
+ },
+ "https://arxiv.org/abs/2612.49942": {
+  "brief": "This review organizes and compares architectures for fault-tolerant photonic quantum computing based on their information carriers, encodings, and error-correction strategies.",
+  "date": "2027-01-02"
+ },
+ "https://arxiv.org/abs/2612.50010": {
+  "brief": "A stratified syndrome sampling method improves the training of neural quantum decoders by avoiding biases from oversampling rare fault histories.",
+  "date": "2027-01-02"
+ },
+ "https://arxiv.org/abs/2612.50028": {
+  "date": "2027-01-02",
+  "summary": "This review traces the evolution of boson sampling from early theoretical concepts to physical implementations using photonic hardware. It highlights how Gaussian boson sampling has helped achieve milestones in quantum computational advantage while driving parallel improvements in classical simulation algorithms. The paper also outlines pathways for scaling these systems into fault-tolerant quantum computers.",
+  "why": "It provides a comprehensive overview of how specialized photonic hardware is pushing the boundaries of computational capability beyond classical limits."
+ },
+ "https://arxiv.org/abs/2612.50099": {
+  "brief": "Researchers construct a stabilizer code family that achieves universal logical gates with bounded error propagation as the code distance grows.",
+  "date": "2027-01-02"
+ },
+ "https://arxiv.org/abs/2612.50298": {
+  "date": "2027-01-02",
+  "summary": "Researchers introduced new thermodynamic measures called Clifford ergotropic gap and capacity to analyze quantum states and operations. They proved that these measures can identify the specific locations and types of error qubits in stabilizer codes when combined with standard measurements. This establishes a direct connection between thermodynamics and quantum error correction.",
+  "why": "It offers a new method to detect and diagnose quantum errors that single-shot measurements alone cannot catch."
+ },
+ "https://arxiv.org/abs/2612.50397": {
+  "brief": "A new message-passing machine learning decoder estimates fault configurations to lower logical error rates and provide accurate feedforward information.",
+  "date": "2027-01-02"
+ },
+ "https://arxiv.org/abs/2612.50492": {
+  "brief": "This work introduces partial Bell sampling, a quantum memory protocol that reduces the number of copies needed to estimate Pauli expectations by trading off quantum memory usage.",
+  "date": "2027-01-02"
+ },
+ "https://arxiv.org/abs/2612.50631": {
+  "brief": "Researchers determine the optimal size and lifetime of the two-dimensional toric code at low temperatures under specific error rates.",
+  "date": "2027-01-02"
+ },
+ "https://arxiv.org/abs/2612.50728": {
+  "date": "2027-01-02",
+  "summary": "The authors introduce LFO-BTG, an approach that uses modern vision-language models to handle complex robotic planning and execution separately. Instead of relying on human demonstrations for every task, a single vision-language agent directly composes first-principles robotic skills into structured workflows. Experiments show the agent can successfully execute tasks like bottle transfers and handle self-debugging using closed-loop video feedback.",
+  "why": "It reduces the data cost and non-determinism of deploying vision-language models in real-world robotics by grounding them in rigorous physics-based skill libraries."
+ },
+ "https://arxiv.org/abs/2612.50799": {
+  "brief": "The AtomLossFEED decoder handles delayed atom-loss errors in neutral-atom quantum computers by using an effective energy calculation, significantly lowering logical error rates compared to existing methods.",
+  "date": "2027-01-02"
+ },
+ "https://arxiv.org/abs/2612.50839": {
+  "date": "2027-01-02",
+  "summary": "Researchers analyzed self-correcting quantum memories, which are error-correcting codes that passively protect quantum data from environmental noise. They proved that three major families of these codes maintain long memory times under various small perturbations and thermal dynamics. This stability holds uniformly down to zero temperature, demonstrating that such memories form robust phases of quantum matter.",
+  "why": "This proves that passive quantum information storage is robust against realistic physical imperfections, paving the way for more reliable quantum hardware."
+ },
+ "https://arxiv.org/abs/2612.50897": {
+  "brief": "This paper analyzes the amount of quantum memory and sample cost required to train a qubit decoder.",
+  "date": "2027-01-02"
+ },
+ "https://arxiv.org/abs/2612.50904": {
+  "brief": "This paper investigates the maximum size of quantum codes formed by the common fixed space of noncommuting products of single-qubit unitaries.",
+  "date": "2027-01-02"
+ },
+ "https://arxiv.org/abs/2612.50919": {
+  "date": "2027-01-02",
+  "summary": "This paper introduces a new accuracy theory for certifying transformer neural networks, which are powerful AI models used in language processing. The researchers developed mathematical tools using conic programming to measure how close a model's safety guarantees are to the worst-case scenario, addressing limitations in current verification methods. Tests on synthetic networks and GPT-2 show that the theoretical predictions match practical measurements closely.",
+  "why": "It provides a more rigorous way to prove the reliability and safety of complex AI models like transformers against input perturbations."
+ },
+ "https://arxiv.org/abs/2612.51020": {
+  "brief": "SOFT v3 is an exact simulator for fault-tolerant quantum circuits under coherent noise, achieving significant speedups over existing tools.",
+  "date": "2027-01-02"
+ },
+ "https://arxiv.org/abs/2612.51058": {
+  "date": "2027-01-02",
+  "summary": "Researchers introduced a new metric called generalization surprise to measure how unexpectedly an AI system performs on unfamiliar problems compared to standard benchmarks. Using a new benchmark suite, they showed that this metric can identify models that generalize better, penalize inflated scores, and detect hidden failure patterns.",
+  "why": "This approach could improve how AI systems are tested, helping prevent misleading benchmark results and unexpected failures."
+ },
+ "https://arxiv.org/abs/2612.51143": {
+  "brief": "This paper connects conference key distillation from stabilizer codes to zero-sum combinatorics, resolving conjectures on genuinely entangled stabilizer subspaces and providing explicit distillation protocols.",
+  "date": "2027-01-02"
+ },
  "https://bair.berkeley.edu/blog/2026/12/02/fcs2": {
   "date": "2026-12-03",
   "summary": "The authors created FrontierCS 2, a benchmark of 48 open-ended computer science tasks where AI agents must rewrite missing key contributions from published papers and beat the original authors' code. Testing across 20 models showed that top AI agents successfully completed up to 28 of the 48 tasks.",
@@ -2020,6 +2117,11 @@
   "date": "2026-12-20",
   "summary": "OpenAI, Google, and Thinking Machines each released new live interaction models over a three-day period in December 2026. These voice-like live Duplex AI models allow for real-time conversation.",
   "why": "It marks a rapid escalation in real-time conversational artificial intelligence capabilities from major tech developers."
+ },
+ "https://latent.space/p/ainews-grok-5": {
+  "date": "2027-01-02",
+  "summary": "A blog post highlights the release of Grok 5, stating it reached number three overall on FrontierRSI and number one in knowledge work and AI research. The post also questions how the model would perform if specific tasks were removed.",
+  "why": "It showcases rapid shifts and competition among top-tier artificial intelligence models on evaluation leaderboards."
  },
  "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07": {
   "date": "2026-12-13",
@@ -4573,6 +4675,11 @@
   "date": "2027-01-01",
   "summary": "Hong Kong Polytechnic University, in partnership with telecommunications firms, built a 150-kilometer quantum-secured communication network across the region. The network combines quantum key distribution (which uses physics to secure data keys), post-quantum cryptography, and standard encryption.",
   "why": "It demonstrates a practical deployment of advanced multi-layered quantum and post-quantum encryption over a long metropolitan distance."
+ },
+ "https://thequantuminsider.com/2027/01/01/hybrid-quantum-sensor-improves-detection-of-magnetic-field-strength-and-direction": {
+  "date": "2027-01-02",
+  "summary": "Researchers at the Hebrew University of Jerusalem created a hybrid sensor that merges diamond defects with rubidium vapor. Laboratory tests demonstrated that this combined system roughly doubled magnetic field strength sensitivity and tripled direction sensitivity compared to using a diamond sensor alone.",
+  "why": "This advancement could lead to more precise magnetic field measurements for navigation and scientific instruments."
  },
  "https://theverge.com/ai-artificial-intelligence/1021644/adam-mosseri-instagram-ai-negativity": {
   "date": "2026-10-29",
